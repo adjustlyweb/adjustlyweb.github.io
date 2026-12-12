@@ -34,6 +34,7 @@
    Advocates get it as lead-intake.html?ref=THEIRCODE ; the team can use it without a code. */
 const { Button, Field } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
+const C = A.COMPLIANCE;
 
 const STATES = ['','Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
 const LOSSES = ['','Water','Fire','Smoke','Wind','Hail','Storm / hurricane','Roof','Frozen pipes','Mold','Lightning','Tree damage','Theft / vandalism','Collapse','Vehicle impact','Business interruption','Other'];
@@ -99,6 +100,7 @@ function LeadForm(){
       <div className="adj-leadform__actions">
         <Button type="submit" variant="primary" size="lg" fullWidth icon="send" iconPosition="right">Submit lead</Button>
         <p className="adj-leadform__note">Internal intake for Adjustly advocates and team. Please don't share this page publicly.</p>
+        <p className="discnote">{C.D1_SHORT} <a href={C.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
       </div>
     </form>
   );

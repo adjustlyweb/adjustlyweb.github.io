@@ -475,7 +475,8 @@ const CSS = `
 .adj-disc__title { font-family: var(--font-sans); font-weight: 600; color: var(--text-brand);
   font-size: var(--fs-sm); margin: 0 0 3px; }
 .adj-disc p { margin: 0; }
-.adj-disc a { color: var(--blue-500); }
+.adj-disc a { color: var(--blue-500); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 480px){ .adj-disc { padding: var(--space-4); gap: var(--space-2); } .adj-disc__icon { display: none; } }
 .adj-disc--info { border-left-color: var(--blue-500); }
 .adj-disc--info .adj-disc__icon { color: var(--blue-500); }
 .adj-disc--warning { border-left-color: var(--warning-600); background: var(--warning-100); }
@@ -720,8 +721,8 @@ const CSS = `
 .adj-leadform__actions { margin-top: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
 .adj-leadform__note { font-size: var(--fs-xs); color: var(--slate-500); line-height: 1.5; }
 .adj-leadform--inverse .adj-leadform__note { color: var(--text-on-inverse-muted); }
-.adj-leadform__note a { color: var(--blue-500); }
-.adj-leadform--inverse .adj-leadform__note a { color: var(--sky-300); }
+.adj-leadform__note a { color: var(--blue-500); text-decoration: underline; text-underline-offset: 2px; }
+.adj-leadform--inverse .adj-leadform__note a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 560px){ .adj-leadform__grid { grid-template-columns: 1fr; } }
 `;
 if (typeof document !== 'undefined' && !document.getElementById('adj-leadform-css')) {
@@ -819,7 +820,7 @@ function LeadForm({
     optional: true,
     inverse: inverse,
     placeholder: "A storm took part of the roof last night and water is coming into the upstairs bedrooms\u2026",
-    hint: "The more detail you share, the better we can prepare."
+    hint: "The more detail you share, the better we can match you with the right firm."
   }))), /*#__PURE__*/React.createElement("div", {
     className: "adj-leadform__actions"
   }, /*#__PURE__*/React.createElement(__ds_scope.Button, {
@@ -831,7 +832,7 @@ function LeadForm({
     iconPosition: "right"
   }, submitLabel), /*#__PURE__*/React.createElement("p", {
     className: "adj-leadform__note"
-  }, note || /*#__PURE__*/React.createElement(React.Fragment, null, "Free and no obligation. Adjustly is a referral service and does not adjust or negotiate claims. By submitting you agree to our ", /*#__PURE__*/React.createElement("a", {
+  }, note || /*#__PURE__*/React.createElement(React.Fragment, null, "Free and no obligation. Adjustly connects you with licensed firms and does not file, handle, adjust or negotiate claims. By submitting you agree to our ", /*#__PURE__*/React.createElement("a", {
     href: "#"
   }, "privacy policy"), ". This is not legal advice."))));
 }
@@ -854,7 +855,8 @@ const CSS = `
   transition: transform var(--dur-base) var(--ease-out), background var(--dur-fast), border-color var(--dur-fast); }
 .adj-faq__icon svg { width: 18px; height: 18px; }
 .adj-faq__item--open .adj-faq__icon { transform: rotate(45deg); background: var(--ice-100); border-color: var(--sky-300); }
-.adj-faq__panel { overflow: hidden; height: 0; transition: height var(--dur-base) var(--ease-out); }
+.adj-faq__panel { overflow: hidden; height: 0; visibility: hidden; transition: height var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base); }
+.adj-faq__item--open .adj-faq__panel { visibility: visible; transition-delay: 0s; }
 .adj-faq__panel-inner { padding: 0 calc(30px + var(--space-4)) var(--space-5) 0; color: var(--slate-600);
   font-size: var(--fs-base); line-height: 1.62; max-width: 64ch; }
 .adj-faq__panel-inner p { margin: 0 0 0.7em; }
@@ -1058,7 +1060,7 @@ const DEFAULT_COLS = [{
   links: [['About', 'about.html'], ['FAQ', 'faq.html'], ['Contact', 'contact.html']]
 }];
 
-/** Navy site footer using the white logo lockup, with a verifiable license badge + disclaimer. */
+/** Navy site footer using the white logo lockup, with the compliance disclaimer (no license badge: Adjustly is not a public adjuster). */
 function SiteFooter({
   logoSrc = 'assets/logo/adjustly-logo-white.png',
   tagline = 'Adjustly connects property owners with licensed public adjusting firms and vetted contractors after property damage. Free for property owners.',
@@ -1637,13 +1639,13 @@ if (typeof document !== 'undefined' && !document.getElementById('adj-trustbar-cs
 }
 const DEFAULT_ITEMS = [{
   icon: 'shield-check',
-  label: 'Licensed public adjusting firms'
+  label: 'Licensed firms in our network'
 }, {
   icon: 'hard-hat',
   label: 'Vetted, insured contractors'
 }, {
   icon: 'map-pin',
-  label: 'Growing Advocate network'
+  label: 'Advocate network'
 }, {
   icon: 'hand-coins',
   label: 'Free for property owners'

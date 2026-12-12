@@ -20,9 +20,9 @@ if (typeof document !== 'undefined' && !document.getElementById('adj-trustbar-cs
 }
 
 const DEFAULT_ITEMS = [
-  { icon: 'shield-check', label: 'Licensed public adjusting firms' },
+  { icon: 'shield-check', label: 'Licensed firms in our network' },
   { icon: 'hard-hat', label: 'Vetted, insured contractors' },
-  { icon: 'map-pin', label: 'Growing Advocate network' },
+  { icon: 'map-pin', label: 'Advocate network' },
   { icon: 'hand-coins', label: 'Free for property owners' },
 ];
 

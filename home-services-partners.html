@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Adjustly connects property owners with vetted, insured contractors in its Advocate network — emergency services and repairs including roofing, plumbing, water mitigation, fire and mold restoration, HVAC, electrical and general contracting. Contractor Advocates are independent businesses, not Adjustly employees.">
-<title>Contractors — Adjustly</title>
+<title>Find a Vetted Contractor — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
 <script src="https://unpkg.com/lucide@latest"></script>
@@ -32,18 +32,19 @@
 <script type="text/babel">
 const { SiteHeader, SiteFooter, TrustBar, Badge, Button, Field, DisclaimerCallout } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
+const C = A.COMPLIANCE;
 
 // Contractor categories — sourced from the professional network list (Adjustly_Info_dump.txt, "Our Professional
 // Network Includes"). These are independent Contractor Advocates in the Advocate network — NOT Adjustly
 // employees, and no outcome is guaranteed by a referral. (Compliance rewrite 2026-12-12.)
 const TRADES = [
-  ['house','Roofing','Storm, hail, wind, and fire roof damage — inspection, repair, and full replacement specialists who document conditions thoroughly for your claim.'],
-  ['wrench','Plumbing','Licensed plumbers for burst pipes, supply-line failures, sewer backups, and water-loss source repair when fast action protects your property.'],
+  ['house','Roofing','Storm, hail, wind, and fire roof damage — inspection, repair, and full replacement specialists.'],
+  ['wrench','Plumbing','Plumbers for burst pipes, supply-line failures, sewer backups, and water-loss source repair when fast action protects your property.'],
   ['droplets','Water Mitigation','Emergency water extraction, structural drying, and moisture control to help prevent secondary damage after a water loss.'],
   ['flame','Fire & Smoke Restoration','Soot, smoke, and char cleanup, odor remediation, and structural restoration after a fire loss.'],
   ['biohazard','Mold Remediation','Containment, removal, and remediation of mold conditions that often follow water intrusion or hidden leaks.'],
   ['thermometer','HVAC','Heating, ventilation, and air-conditioning professionals for systems damaged by fire, water, smoke, or storm events.'],
-  ['zap','Electrical','Licensed electricians to assess and repair wiring, panels, and systems affected by water, fire, or storm damage.'],
+  ['zap','Electrical','Electricians to assess and repair wiring, panels, and systems affected by water, fire, or storm damage.'],
   ['hard-hat','General Contracting','Full-scope rebuild and repair contractors to coordinate restoration from demolition through final finishes.'],
   ['construction','Emergency Board-Up & Tarp','Rapid board-up, roof tarping, and temporary protection to secure your property and limit further damage.'],
   ['tree-pine','Tree Removal','Removal of fallen and hazardous trees and limbs after storms, and cleanup of resulting property damage.'],
@@ -72,7 +73,7 @@ function ReferralForm(){
       </div>
       <div className="adj-leadform__actions">
         <Button type="submit" variant="inverse" size="lg" fullWidth icon="arrow-right" iconPosition="right">Request a referral</Button>
-        <p className="adj-leadform__note">Free to you, no obligation. Contractor Advocates are independent businesses, not Adjustly employees; any contract, work and payment are between you and the contractor. <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'inherit'}}>Disclosures</a>.</p>
+        <p className="adj-leadform__note">Free to you, no obligation. {C.D2_SHORT} <a href={C.DISCLOSURES_HREF} style={{color:'inherit',textDecoration:'underline'}}>Disclosures</a>.</p>
       </div>
     </form>
   );
@@ -89,8 +90,8 @@ function App(){
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
           <div>
-            <span className="phero__crumb"><a href="index.html">Adjustly</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Contractors</span>
-            <h1>One trusted network, from the day damage occurs.</h1>
+            <span className="phero__crumb"><a href="index.html">Adjustly</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Find a Vetted Contractor</span>
+            <h1>Need emergency help or repairs? Get connected with a vetted contractor.</h1>
             <p className="phero__lead">Recovering from property damage often takes a whole team. Adjustly connects property owners with vetted, insured contractors in our Advocate network for emergency services and repairs across the full restoration process, so you have one place to start, from first damage to fully restored.</p>
             <div style={{display:'flex',gap:'10px',flexWrap:'wrap',marginBottom:'18px'}}>
               <Badge variant="brand" icon="users">Vetted Contractor Advocates</Badge>
@@ -137,9 +138,12 @@ function App(){
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--disc">
         <div className="wrap--narrow">
-          <DisclaimerCallout title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2} {A.COMPLIANCE.NO_GUARANTEE} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
+          <div className="discstack">
+            <DisclaimerCallout variant="default" title={C.D2_TITLE}>{C.D2} <a href={C.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
+            <p className="discnote">Need help with an insurance claim too? {C.D1_SHORT} <a href={C.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
+          </div>
         </div>
       </section>
 
@@ -147,7 +151,7 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
           <h2>Are you a contractor who does right by property owners?</h2>
-          <p>We're growing our network of Contractor Advocates: roofing, restoration, contracting and trade businesses that share our standard of doing right by property owners. Approved Contractor Advocates can earn referral fees on qualifying referrals and receive emergency and repair opportunities.</p>
+          <p>We're looking for Contractor Advocates: roofing, restoration, contracting and trade businesses that share our standard of doing right by property owners. Approved Contractor Advocates can earn referral fees on qualifying referrals and receive emergency and repair opportunities.</p>
           <div className="ctaband__cta">
             <Button variant="inverse" size="lg" href="become-an-advocate.html#contractor" icon="arrow-right" iconPosition="right">Become a Contractor Advocate</Button>
             <Button variant="secondary" size="lg" href="#request">Request a referral</Button>

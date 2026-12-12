@@ -85,7 +85,7 @@ function App(){
       <section className="phero">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="education.html">Education Center</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Free resource</span>
+          <span className="phero__crumb"><a href="education.html">Education Center</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Free resource</span>
           <h1>Insurance Claim Documentation Guide</h1>
           <p className="phero__lead">How to photograph, inventory, and log your loss so your claim file tells the full story. Free to keep, print, or save.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
@@ -115,16 +115,14 @@ function App(){
 
           <div className="res__block">
             <h2>Need a hand getting organized?</h2>
-            <p>Pulling all of this together while you're recovering from a loss is a lot. This is where Adjustly's free claim preparation help comes in: we can help you gather your photos, videos, receipts, inventories and the basic facts of the loss, and explain how the claim process works. When you're ready, we connect you with an independent, licensed public adjusting firm in our Advocate network, and your organized file lets the firm take it from there.</p>
+            <p>Pulling all of this together while you're recovering from a loss is a lot. This is where Adjustly's free help getting organized comes in: we can help you gather your photos, videos, receipts, inventories and the basic facts of the loss, and explain how the claim process works. When you're ready, we connect you with an independent, licensed public adjusting firm in our Advocate network, and your organized file lets the firm take it from there.</p>
             <p>Adjustly does not prepare estimates, value your loss, interpret your coverage, or present your claim to your insurer. That work is done by the licensed public adjusting firm you choose, which represents you and handles your claim directly with you.</p>
           </div>
 
-          <div style={{margin:'2em 0 0'}}>
-            <DisclaimerCallout title="Educational, not legal advice">This guide is free general information for property owners. Every policy and loss is different. {A.COMPLIANCE.NO_GUARANTEE} For documentation specific to your situation, consult a licensed professional.</DisclaimerCallout>
+          <div className="discstack" style={{marginTop:'2em'}}>
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'inherit',textDecoration:'underline'}}>Read our full disclosures</a>.</DisclaimerCallout>
           </div>
-          <div style={{margin:'14px 0 0'}}>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
-          </div>
+          <p className="discnote">This guide is free general information for property owners; every policy and loss is different. {A.COMPLIANCE.NO_GUARANTEE} For documentation specific to your situation, consult a licensed professional.</p>
 
           <p style={{marginTop:'1.6em'}}>
             <Button variant="primary" icon="download" onClick={()=>window.print()}>Print / Save as PDF</Button>

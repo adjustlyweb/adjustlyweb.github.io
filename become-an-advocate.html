@@ -28,28 +28,25 @@
   /* "Who pays Adjustly" table */
   .revtable { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface-card);
     border: var(--border-1); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
-  .revtable caption { caption-side: top; text-align: left; padding: 0 0 12px; font-family: var(--font-mono);
-    font-size: var(--fs-xs); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--blue-700); }
   .revtable thead th { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase;
     font-weight: 500; color: var(--slate-600); text-align: left; padding: 16px 22px; border-bottom: 2px solid var(--sky-300); background: var(--surface-tint); }
   .revtable tbody th, .revtable tbody td { text-align: left; vertical-align: top; padding: 18px 22px; line-height: 1.55; }
-  .revtable tbody tr + tr th, .revtable tbody tr + tr td { border-top: 1px solid var(--slate-200); }
+  .revtable tbody tr + tr th, .revtable tbody tr + tr td { border-top: 1px solid var(--line-200); }
   .revtable tbody th { font-family: var(--font-sans); font-weight: 600; color: var(--navy-700); font-size: var(--fs-base); width: 32%; }
   .revtable tbody th svg { width: 18px; height: 18px; color: var(--blue-500); vertical-align: -3px; margin-right: 8px; }
   .revtable tbody td { color: var(--slate-600); font-size: var(--fs-base); }
   /* 375px: each row becomes a card; column names move into small labels */
   @media (max-width: 640px){
-    .revtable, .revtable caption, .revtable tbody, .revtable tr, .revtable th, .revtable td { display: block; width: auto; }
+    .revtable, .revtable tbody, .revtable tr, .revtable th, .revtable td { display: block; width: auto; }
     .revtable { background: transparent; border: 0; box-shadow: none; border-radius: 0; }
-    .revtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .revtable thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
     .revtable tbody tr { background: var(--surface-card); border: var(--border-1); border-top: 2px solid var(--sky-300);
       border-radius: var(--radius-md); padding: 4px 0; margin-bottom: 12px; }
     .revtable tbody tr + tr th, .revtable tbody tr + tr td { border-top: 0; }
     .revtable tbody th, .revtable tbody td { padding: 10px 18px; width: auto; }
-    .revtable tbody th::before, .revtable tbody td::before { content: attr(data-label); display: block; font-family: var(--font-mono);
+    .revtable tbody th::before, .revtable tbody td::before { content: attr(data-label); content: attr(data-label) / ""; display: block; font-family: var(--font-mono);
       font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate-600); margin-bottom: 4px; }
   }
-  .disc-stack { display: grid; gap: 14px; }
 </style>
 </head>
 <body>
@@ -62,6 +59,7 @@
 <script type="text/babel">
 const { SiteHeader, SiteFooter, Badge, Button, Field, DisclaimerCallout } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
+const C = A.COMPLIANCE;
 
 const STATES = ['','Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
 const TRADES = ['Emergency water mitigation','Fire & smoke restoration','Mold remediation','Board-up & tarping','Roofing','Plumbing','Electrical','HVAC','General contracting / rebuild','Tree removal','Other'];
@@ -102,6 +100,7 @@ function ApplicationForm(){
   const [type, setType] = React.useState(initialType);
   const [done, setDone] = React.useState(false);
   React.useEffect(()=>{ window.lucide && window.lucide.createIcons(); });
+  React.useEffect(()=>{ if(['claim','contractor','both'].includes(location.hash.slice(1))){ const el=document.getElementById('apply'); if(el) el.scrollIntoView(); } },[]);
   React.useEffect(()=>{
     const onHash = ()=>{ setType(initialType()); setDone(false); };
     window.addEventListener('hashchange', onHash);
@@ -145,7 +144,7 @@ function ApplicationForm(){
         <div className="adj-span2"><Field label="Website or social link" name="website_url" optional placeholder="https://" /></div>
 
         <div hidden={!showClaim} className="adj-span2" style={{display: showClaim ? 'contents' : undefined}}>
-          <p className="adj-formsec">Property owner referrals</p>
+          <p className="adj-formsec">Claim Referral Advocate: property owner referrals</p>
           <div className="adj-span2"><Field label="How do you come into contact with property owners who have damage?" name="contact_method" as="textarea" required placeholder="e.g. I'm a roofer and see storm damage daily; I'm a property manager…" /></div>
           <div className="adj-span2"><Field label="Areas you cover (states, counties or cities)" name="claim_areas" required placeholder="e.g. Bucks & Montgomery County, PA" /></div>
           <Field label="Insurance-related licenses you hold" name="licenses_held" optional placeholder="e.g. adjuster, agent, contractor — or none" />
@@ -187,16 +186,16 @@ function ApplicationForm(){
 
 function RevenueTable(){
   return (
-    <table className="revtable">
-      <caption>Who pays Adjustly, and for what</caption>
-      <thead>
-        <tr><th scope="col">Who pays Adjustly</th><th scope="col">What generates compensation</th></tr>
+    <table className="revtable" role="table">
+      <caption className="adj-sr">Who pays Adjustly, and for what</caption>
+      <thead role="rowgroup">
+        <tr role="row"><th scope="col" role="columnheader">Who pays Adjustly</th><th scope="col" role="columnheader">What generates compensation</th></tr>
       </thead>
-      <tbody>
+      <tbody role="rowgroup">
         {REVENUE.map((r,i)=>(
-          <tr key={i}>
-            <th scope="row" data-label="Who pays Adjustly"><i data-lucide={r[0]} aria-hidden="true"></i>{r[1]}</th>
-            <td data-label="What generates compensation">{r[2]}</td>
+          <tr key={i} role="row">
+            <th scope="row" role="rowheader" data-label="Who pays Adjustly"><i data-lucide={r[0]} aria-hidden="true"></i>{r[1]}</th>
+            <td role="cell" data-label="What generates compensation">{r[2]}</td>
           </tr>
         ))}
       </tbody>
@@ -271,7 +270,7 @@ function App(){
         <div className="wrap split">
           <div className="split__aside">
             <span className="u-eyebrow">Requirements to join</span>
-            <h2 style={{marginTop:'8px'}}>What we confirm before you join.</h2>
+            <h2 style={{marginTop:'8px'}}>What it takes to join.</h2>
             <p>Every Advocate is reviewed before approval. Licenses, insurance and bonds are confirmed at onboarding. After that, each Advocate is responsible for keeping them current. Adjustly does not provide ongoing oversight.</p>
           </div>
           <div>
@@ -294,7 +293,7 @@ function App(){
         <div className="wrap wrap--text">
           <div className="shead shead--plain"><span className="u-eyebrow">Transparency</span>
             <h2>How Adjustly earns revenue.</h2>
-            <p>Adjustly's help is free for property owners. Adjustly is paid by the public adjusting firms and contractors in its network.</p>
+            <p>{C.PAYMENT}</p>
           </div>
           <RevenueTable />
           <p className="fineprint">Separately, Adjustly pays approved Contractor Advocates a Claim Prep &amp; Lead Generation fee on qualifying referrals, as described above. Fee terms are set out in each Advocate's written agreement.</p>
@@ -317,10 +316,10 @@ function App(){
           <div><ApplicationForm /></div>
         </div>
         <div className="wrap">
-          <div className="discrow disc-stack" style={{marginInline:'auto'}}>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
-            <DisclaimerCallout title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2}</DisclaimerCallout>
-            <p className="fineprint" style={{margin:'4px 0 0'}}>See all <a href={A.COMPLIANCE.DISCLOSURES_HREF}>disclosures</a>.</p>
+          <div className="discrow discstack">
+            <DisclaimerCallout variant="default" title={C.D1_TITLE}>{C.D1}</DisclaimerCallout>
+            <DisclaimerCallout variant="default" title={C.D2_TITLE}>{C.D2}</DisclaimerCallout>
+            <p className="fineprint" style={{margin:'4px 0 0'}}>See all <a href={C.DISCLOSURES_HREF}>disclosures</a>.</p>
           </div>
         </div>
       </section>

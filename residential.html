@@ -19,14 +19,7 @@
 const { SiteHeader, SiteFooter, TrustBar, Badge, Button, DisclaimerCallout } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
 
-// Compact DISCLAIMER 1 next to the hero claim CTA; the full text is in the disclaimer section below.
-function HeroNote(){
-  return (
-    <p style={{color:'var(--text-on-inverse-muted)',fontSize:'var(--fs-xs)',lineHeight:1.5,margin:'14px 0 0'}}>
-      Claim representation is provided only by independent, licensed public adjusting firms in our Advocate network, not by Adjustly. <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'var(--sky-300)'}}>Disclosures</a>
-    </p>
-  );
-}
+const C = A.COMPLIANCE;
 
 const LOSSES = ['Wind','Hail','Fire','Smoke','Water Damage','Burst Pipes','Frozen Pipes','Roof Damage','Storm','Hurricane','Tornado','Lightning','Tree Impact','Ice Damage','Collapse','Mold','Hidden Water Damage'];
 
@@ -50,7 +43,7 @@ function App(){
               <Badge variant="outline" icon="gift" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Free for homeowners</Badge>
             </div>
             <TrustBar inverse bordered={false} separators items={[
-              {icon:'briefcase', label:'Licensed public adjusting firms'},
+              {icon:'briefcase', label:'Licensed firms in our network'},
               {icon:'hand-coins', label:'Free, no-obligation review'},
             ]} />
           </div>
@@ -59,7 +52,8 @@ function App(){
               <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right" fullWidth>Get a free claim review</Button>
               <Button variant="secondary" size="lg" href="risk-assessment.html" fullWidth>Free Property Risk Assessment</Button>
             </div>
-            <HeroNote />
+            {/* Compact DISCLAIMER 1 next to the hero claim CTA; full text in the disclaimer section below. */}
+            <p className="discnote">{C.D1_SHORT} <a href={C.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
           </div>
         </div>
       </section>
@@ -80,8 +74,8 @@ function App(){
       <section className="section section--tint">
         <div className="wrap">
           <div className="shead shead--plain"><span className="u-eyebrow">Types of residential losses</span>
-            <h2>Home damage we can help with.</h2>
-            <p>Whatever caused the damage, the question is the same: is your claim being valued fairly? These are common residential losses homeowners come to us with.</p>
+            <h2>Common home losses.</h2>
+            <p>These are common residential losses homeowners ask us about.</p>
           </div>
           <div className="pills" style={{marginTop:'8px'}}>{LOSSES.map((t,i)=>(<span className="pill" key={i}>{t}</span>))}</div>
         </div>
@@ -92,18 +86,18 @@ function App(){
           <div>
             <span className="u-eyebrow">Before a loss</span>
             <h2 style={{marginTop:'8px'}}>Free Property Risk Assessment.</h2>
-            <p style={{color:'var(--slate-600)',marginTop:'14px',maxWidth:'46ch'}}>The best time to understand your policy is before you need it. Through the free assessment, a qualified professional from our Advocate network can review your coverage, look for hidden risks and help you document your property, so you're prepared if disaster ever strikes.</p>
+            <p style={{color:'var(--slate-600)',marginTop:'14px',maxWidth:'46ch'}}>The best time to understand your policy is before you need it. Through the free assessment, a qualified professional from our Advocate network can help you list questions about your policy, look for hidden risks and document your property, so you're prepared if disaster ever strikes.</p>
             <div style={{marginTop:'18px'}}><Button variant="primary" href="risk-assessment.html" icon="arrow-right" iconPosition="right">Schedule a free assessment</Button></div>
           </div>
           <div>
             <span className="u-eyebrow">After a loss</span>
-            <h2 style={{marginTop:'8px'}}>Public adjusting for your claim.</h2>
+            <h2 style={{marginTop:'8px'}}>Public adjusting firms for your claim.</h2>
             <p style={{color:'var(--slate-600)',marginTop:'14px',maxWidth:'46ch'}}>If your home has already been damaged, Adjustly can connect you with a licensed public adjusting firm in our Advocate network. The firm can represent you through the entire claims process, from inspection and documentation to negotiation and resolution. What the firm handles:</p>
             <ul className="checklist" style={{marginTop:'18px'}}>
-              <li><i data-lucide="check"></i><span>Property inspection and damage documentation</span></li>
-              <li><i data-lucide="check"></i><span>Policy review and coverage interpretation</span></li>
-              <li><i data-lucide="check"></i><span>Detailed claim preparation and estimating</span></li>
-              <li><i data-lucide="check"></i><span>Negotiation with your insurance carrier</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Property inspection and damage documentation</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Policy review and coverage interpretation</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Preparing and presenting the claim, including estimates</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Negotiation with your insurance carrier</span></li>
             </ul>
             <div style={{marginTop:'18px'}}><Button variant="secondary" href="services-public-adjusting.html" icon="arrow-right" iconPosition="right">How public adjusting works</Button></div>
           </div>
@@ -119,12 +113,11 @@ function App(){
         </div>
       </section>
 
-      <section className="section section--tint">
+      <section className="section section--tint section--disc">
         <div className="wrap--narrow">
-          <div style={{display:'grid',gap:'14px'}}>
-            <DisclaimerCallout title="Educational, not legal advice">This page is general information for homeowners. Coverage and outcomes depend on your specific policy and the facts of your loss. {A.COMPLIANCE.NO_GUARANTEE}</DisclaimerCallout>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
-            <DisclaimerCallout title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
+          <div className="discstack discstack--2">
+            <DisclaimerCallout variant="default" title={C.D1_TITLE}>{C.D1}</DisclaimerCallout>
+            <DisclaimerCallout variant="default" title={C.D2_TITLE}>{C.D2} <a href={C.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
           </div>
         </div>
       </section>

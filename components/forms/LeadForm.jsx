@@ -21,8 +21,8 @@ const CSS = `
 .adj-leadform__actions { margin-top: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
 .adj-leadform__note { font-size: var(--fs-xs); color: var(--slate-500); line-height: 1.5; }
 .adj-leadform--inverse .adj-leadform__note { color: var(--text-on-inverse-muted); }
-.adj-leadform__note a { color: var(--blue-500); }
-.adj-leadform--inverse .adj-leadform__note a { color: var(--sky-300); }
+.adj-leadform__note a { color: var(--blue-500); text-decoration: underline; text-underline-offset: 2px; }
+.adj-leadform--inverse .adj-leadform__note a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 560px){ .adj-leadform__grid { grid-template-columns: 1fr; } }
 `;
 if (typeof document !== 'undefined' && !document.getElementById('adj-leadform-css')) {
@@ -64,13 +64,13 @@ export function LeadForm({
         <div className="adj-field--full" style={{gridColumn:'1 / -1'}}>
           <Field label="Tell us what happened" name="details" as="textarea" optional inverse={inverse}
             placeholder="A storm took part of the roof last night and water is coming into the upstairs bedrooms…"
-            hint="The more detail you share, the better we can prepare." />
+            hint="The more detail you share, the better we can match you with the right firm." />
         </div>
       </div>
       <div className="adj-leadform__actions">
         <Button type="submit" variant={inverse ? 'inverse' : 'primary'} size="lg" fullWidth icon="arrow-right" iconPosition="right">{submitLabel}</Button>
         <p className="adj-leadform__note">
-          {note || <>Free and no obligation. Adjustly is a referral service and does not adjust or negotiate claims. By submitting you agree to our <a href="#">privacy policy</a>. This is not legal advice.</>}
+          {note || <>Free and no obligation. Adjustly connects you with licensed firms and does not file, handle, adjust or negotiate claims. By submitting you agree to our <a href="#">privacy policy</a>. This is not legal advice.</>}
         </p>
       </div>
     </form>

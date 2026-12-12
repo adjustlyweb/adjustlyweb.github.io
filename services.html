@@ -34,7 +34,7 @@ const PROCESS = [
   ['Adjustly','Get connected','We introduce you to an independent, licensed public adjusting firm in our Advocate network.'],
   ['The firm','Free review','The firm reviews your situation, free and with no obligation. You decide whether to hire it.'],
   ['The firm','Inspection & documentation','The firm inspects and documents the loss, including damage that may not be immediately visible.'],
-  ['The firm','Policy review & claim','The firm reviews your policy, prepares the claim with supporting reports and estimates, and files it.'],
+  ['The firm','Policy review & claim','The firm reviews your policy, prepares and presents the claim with supporting reports and estimates, and negotiates directly with your insurer.'],
   ['The firm','Negotiation & settlement','The firm deals with your insurance company on your behalf, working toward a fair resolution based on your coverage and the documented loss.'],
   ['Adjustly','Repairs, if you need them','Adjustly can also connect you with Contractor Advocates: independent, vetted, insured contractors for emergency services and repairs.'],
 ];
@@ -49,18 +49,19 @@ function App(){
       <section className="phero" id="top">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="index.html">Home</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Services</span>
+          <span className="phero__crumb"><a href="index.html">Home</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Services</span>
           <h1>Our services — connecting you with licensed help after property damage.</h1>
-          <p className="phero__lead">Your insurance company has adjusters working its side of the claim. Adjustly helps you find licensed professionals for yours. We don't adjust, file, or negotiate claims: we connect you with independent, licensed public adjusting firms in our Advocate network, and the firm you choose represents you directly. Our help is free to property owners.</p>
+          <p className="phero__lead">Adjustly helps you find the right help. We connect you with an independent, licensed public adjusting firm in our Advocate network, and the firm represents you directly. Our help is free to property owners.</p>
           <div className="phero__cta">
             <Button variant="primary" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Get a Free Claim Review</Button>
             <Button variant="secondary" size="lg" href="#how">See how it works</Button>
           </div>
+          <p className="discnote">{A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
           <div style={{marginTop:'22px'}}>
             <TrustBar inverse bordered={false} separators items={[
               {icon:'badge-check', label:'Licensed firms only'},
               {icon:'gift', label:'Free to property owners'},
-              {icon:'file-check', label:'Residential & commercial claims'},
+              {icon:'file-check', label:'Residential & commercial owners'},
             ]} />
           </div>
         </div>
@@ -72,11 +73,11 @@ function App(){
             <h2>Six kinds of help, from licensed firms in our network.</h2>
           </div>
           <div className="grid grid-3" style={{marginTop:'28px'}}>
-            <ServiceCard icon="file-check" title="Public Adjusting" href="services-public-adjusting.html">Get connected with a licensed public adjusting firm that represents you from inspection through settlement.</ServiceCard>
-            <ServiceCard icon="scale" title="Damage Appraisal" href="services-damage-appraisal.html">Learn how the appraisal clause works, and get connected with a licensed firm or qualified, independent appraiser in our network.</ServiceCard>
-            <ServiceCard icon="gavel" title="Umpire Services" href="services-umpire.html">Understand the neutral umpire's role in appraisal, and get connected with a licensed firm that can guide the process.</ServiceCard>
+            <ServiceCard icon="file-check" title="Public Adjusting Firms" href="services-public-adjusting.html">Get connected with a licensed public adjusting firm that represents you from inspection through settlement.</ServiceCard>
+            <ServiceCard icon="scale" title="The Appraisal Process" href="services-damage-appraisal.html">Learn how the appraisal clause works, and get connected with a licensed firm or qualified, independent appraiser in our network.</ServiceCard>
+            <ServiceCard icon="gavel" title="The Umpire's Role" href="services-umpire.html">Understand the neutral umpire's role in appraisal. Adjustly does not supply umpires, but can connect you with a licensed firm that can guide the process.</ServiceCard>
             <ServiceCard icon="search" title="Property Damage Consultation" href="services-consultation.html">Not sure if you have damage? Get free guidance on your options and, if it makes sense, a connection to a licensed firm.</ServiceCard>
-            <ServiceCard icon="file-search" title="Claim Review" href="services-claim-review.html">Already received a settlement? A licensed public adjusting firm in our network can review it, free and with no obligation.</ServiceCard>
+            <ServiceCard icon="file-search" title="Settlement Review" href="services-claim-review.html">Already received a settlement? A licensed public adjusting firm in our network can review it, free and with no obligation.</ServiceCard>
             <ServiceCard icon="building-2" title="Commercial Claims" href="services-commercial.html">Get connected with licensed public adjusting firms for business interruption, income loss, and complex commercial claims.</ServiceCard>
           </div>
         </div>
@@ -104,12 +105,10 @@ function App(){
         </div>
       </section>
 
-      <section className="section section--tint">
-        <div className="wrap--narrow" style={{display:'grid',gap:'14px'}}>
-          <DisclaimerCallout title={A.COMPLIANCE.PAYMENT_TITLE}>{A.COMPLIANCE.PAYMENT}</DisclaimerCallout>
-          <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
-          <DisclaimerCallout title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2}</DisclaimerCallout>
-          <DisclaimerCallout title="Educational, not legal advice">{A.COMPLIANCE.NO_GUARANTEE} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
+      <section className="section section--tint section--disc">
+        <div className="wrap--narrow discstack">
+          <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
+          <DisclaimerCallout variant="info" icon="hand-coins" title={A.COMPLIANCE.PAYMENT_TITLE}>{A.COMPLIANCE.PAYMENT}</DisclaimerCallout>
         </div>
       </section>
 

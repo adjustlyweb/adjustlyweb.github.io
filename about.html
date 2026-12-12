@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="About Adjustly — we connect property owners with independent, licensed public adjusting firms and vetted, insured contractors in our Advocate network. Founded by a Pennsylvania-licensed public adjuster; Adjustly itself does not perform public adjusting.">
+<meta name="description" content="About Adjustly — we connect property owners with independent, licensed public adjusting firms and vetted, insured contractors in our Advocate network. Founded by a member of a second-generation family of public adjusters; Adjustly itself does not perform public adjusting.">
 <title>About — Adjustly Property Damage Advocacy Group</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -22,7 +22,6 @@
   .step h3 { font-size: var(--fs-h5); margin: 6px 0 4px; }
   .step p { color: var(--text-on-inverse-muted); font-size: var(--fs-sm); line-height: 1.5; margin: 0; }
   .founderbox { background: var(--surface-tint); border: var(--border-1); border-radius: var(--radius-lg); padding: clamp(22px,2.4vw,32px); }
-  .disclist { display: grid; gap: 16px; }
 </style></head>
 <body>
 <div id="root"></div>
@@ -37,11 +36,9 @@ const A = window.ADJUSTLY;
 const C = A.COMPLIANCE;
 
 const NETWORK = [
-  'Licensed Public Adjusting Firms','Damage Appraisers','Insurance Appraisal Umpires','General Contractors',
-  'Roofing Specialists','Water Mitigation','Fire Restoration','Mold Remediation','HVAC','Plumbers',
-  'Electricians','Structural Engineers','Home Inspectors','Commercial Restoration','Mortgage Professionals',
-  'Real Estate Professionals','Attorneys (when appropriate)','Financial Professionals','Contents Restoration',
-  'Temporary Housing','Disaster Recovery',
+  'Public Adjusting Firms','General Contractors','Roofing Specialists','Water Mitigation','Fire Restoration',
+  'Mold Remediation','HVAC','Plumbers','Electricians','Commercial Restoration','Contents Restoration',
+  'Disaster Recovery',
 ];
 
 /* Adjustly's role vs. the firm's role. Adjustly: listen, explain, help you get organized (non-licensed
@@ -97,22 +94,22 @@ function App(){
         </div>
       </section>
 
-      {/* FOUNDER STORY — the ONLY place on the site Don's personal license may appear (per SPEC M6). */}
+      {/* FOUNDER STORY — no license number anywhere on the site (Dan, 2026-12-12). */}
       <section className="section section--tint">
         <div className="wrap split">
           <div className="split__aside">
             <span className="u-eyebrow">Our founder</span>
             <h2 style={{marginTop:'8px'}}>From a second-generation family of public adjusters.</h2>
             <div className="prose" style={{marginTop:'16px'}}>
-              <p>Adjustly was founded by <strong>Don Martin Jr.</strong>, a Pennsylvania-licensed public adjuster (Pennsylvania Public Adjuster #{A.LICENSE.number}) from a second-generation family of public adjusters with [YEARS]+ years of combined experience advocating for property owners.</p>
-              <p>That license is Don Jr.'s personal credential. Adjustly itself does not perform public adjusting: it is a lead generation, marketing and advertising company that connects property owners with independent, licensed public adjusting firms, which provide the claim representation. Adjustly is a brand-new, independent company; the experience behind it belongs to Don Jr. and his family, not to the company.</p>
+              <p>Adjustly was founded by <strong>Don Martin Jr.</strong>, who comes from a second-generation family of public adjusters with [YEARS]+ years of combined experience advocating for property owners.</p>
+              <p>Adjustly is a new, independent company built on that family's years helping property owners.</p>
             </div>
           </div>
           <div className="founderbox">
             <span className="u-eyebrow">Before you sign</span>
             <h3 style={{margin:'8px 0 16px'}}>How to verify any public adjuster's license.</h3>
             <p style={{color:'var(--slate-600)', fontSize:'var(--fs-base)', lineHeight:1.6, marginTop:0}}>Public adjusters are licensed by the state insurance department where the property is located. Before you sign a contract with any public adjusting firm — including one in our Advocate network — confirm its adjuster's current license. In Pennsylvania, use the &ldquo;Find Insurance Professional&rdquo; lookup at insurance.pa.gov.</p>
-            <a className="verify-link" href={A.LICENSE.verifyUrl} target="_blank" rel="noopener"><i data-lucide="external-link"></i>Look up a license at the PA Insurance Department</a>
+            <a className="verify-link" href={A.LICENSE.verifyUrl} target="_blank" rel="noopener"><i data-lucide="external-link" aria-hidden="true"></i>Look up a license at the PA Insurance Department<span className="adj-sr"> (opens in a new tab)</span></a>
           </div>
         </div>
       </section>
@@ -129,7 +126,7 @@ function App(){
           <div className="split split--even">
             <div className="split__aside">
               <span className="u-eyebrow">Our mission</span>
-              <p>To educate property owners about their rights under their insurance policies, help them get organized after a loss, and connect them with independent, licensed public adjusting firms and vetted contractors they can trust.</p>
+              <p>To educate property owners about their rights under their insurance policies, help them get organized after a loss, and connect them with independent, licensed public adjusting firms and vetted contractors.</p>
             </div>
             <div className="split__aside">
               <span className="u-eyebrow">Our vision</span>
@@ -162,7 +159,7 @@ function App(){
           </div>
           <div className="prose">
             <p>Property damage is local — every loss happens in a specific home or building, governed by a specific policy and local conditions. But recovering often takes resources a single office can't provide alone. Adjustly pairs local knowledge with a broader network of independent professionals, and coordinates the introduction so you aren't starting from scratch with each one.</p>
-            <p>The licensed public adjusting firm you choose represents you and handles your claim directly with you. Contractors do emergency and repair work directly for you. Adjustly's job is to help you get organized, get connected, and stay informed along the way.</p>
+            <p>Adjustly's job is to help you get organized, get connected, and stay informed along the way.</p>
           </div>
         </div>
       </section>
@@ -191,12 +188,14 @@ function App(){
       </section>
 
       {/* DISCLOSURES */}
-      <section className="section section--tint">
-        <div className="wrap--narrow disclist">
-          <DisclaimerCallout title={C.PAYMENT_TITLE} variant="default" icon="hand-coins">{C.PAYMENT}</DisclaimerCallout>
-          <DisclaimerCallout title={C.D1_TITLE} variant="default">{C.D1}</DisclaimerCallout>
-          <DisclaimerCallout title={C.D2_TITLE} variant="default">{C.D2}</DisclaimerCallout>
-          <DisclaimerCallout title="On experience" variant="default">Adjustly is a new, independent company. Experience referenced on this site belongs personally to our founder and to his family of public adjusters, not to Adjustly as a company. {C.NO_GUARANTEE} Every claim is different. <a href={C.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
+      <section className="section section--tint section--disc">
+        <div className="wrap--narrow">
+          <div className="discstack">
+            <DisclaimerCallout title={C.PAYMENT_TITLE} variant="info" icon="hand-coins">{C.PAYMENT}</DisclaimerCallout>
+            <DisclaimerCallout title="On experience" variant="default">Adjustly is a brand-new, independent company. Experience referenced on this site belongs personally to our founder and to his family of public adjusters, not to Adjustly as a company. Every claim is different.</DisclaimerCallout>
+          </div>
+          <p className="discnote">{C.D1_SHORT}</p>
+          <p className="discnote">{C.D2_SHORT} <a href={C.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
         </div>
       </section>
 

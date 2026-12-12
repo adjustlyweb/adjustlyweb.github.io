@@ -23,14 +23,7 @@
 const { SiteHeader, SiteFooter, TrustBar, Badge, Button, SpecialtyCard, DisclaimerCallout } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
 
-// Compact DISCLAIMER 1 next to the hero claim CTA; the full text is in the disclaimer section below.
-function HeroNote(){
-  return (
-    <p style={{color:'var(--text-on-inverse-muted)',fontSize:'var(--fs-xs)',lineHeight:1.5,margin:'14px 0 0'}}>
-      Claim representation is provided only by independent, licensed public adjusting firms in our Advocate network, not by Adjustly. <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'var(--sky-300)'}}>Disclosures</a>
-    </p>
-  );
-}
+const C = A.COMPLIANCE;
 
 const COVERAGES = [
   ['trending-down','Lost business income','The net income your business would have earned, plus normal operating expenses that continue while operations are suspended or reduced during a covered loss.','What it covers'],
@@ -63,7 +56,7 @@ function App(){
             </div>
             <TrustBar inverse bordered={false} separators items={[
               {icon:'shield-check', label:'On the owner\u2019s side, never the insurer\u2019s'},
-              {icon:'briefcase', label:'Licensed public adjusting firms'},
+              {icon:'briefcase', label:'Licensed firms in our network'},
             ]} />
           </div>
           <div className="formcol">
@@ -71,7 +64,8 @@ function App(){
               <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right" fullWidth>Get a free claim review</Button>
               <Button variant="secondary" size="lg" href="services-commercial.html" fullWidth>Explore commercial claims</Button>
             </div>
-            <HeroNote />
+            {/* Compact DISCLAIMER 1 next to the hero claim CTA; full text in the disclaimer section below. */}
+            <p className="discnote">{C.D1_SHORT} <a href={C.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
           </div>
         </div>
       </section>
@@ -83,7 +77,7 @@ function App(){
           </div>
           <div className="prose">
             <p>When a covered loss — fire, water, storm, or other peril named in your policy — forces a business to suspend or reduce operations, the policy may cover more than just the repair of the building. Business interruption coverage is designed to address the financial fallout: the income the business would have earned, the operating expenses that continue while it's closed, and the extra costs of getting back to normal.</p>
-            <p>Because these claims turn on financial records, policy definitions, and a carefully measured period of restoration, they are frequently underpaid or overlooked entirely. A public adjuster can help a business owner understand what the policy may provide and assemble the documentation a thorough claim requires. Adjustly can help you get organized first, gathering financial records, receipts and the basic facts of the loss, and then connect you with a licensed firm in our Advocate network.</p>
+            <p>Because these claims turn on financial records, policy definitions, and a carefully measured period of restoration, they can be hard to document and easy to overlook. A public adjuster can help a business owner understand what the policy may provide and assemble the documentation a thorough claim requires. Adjustly can help you get organized first, gathering financial records, receipts and the basic facts of the loss, and then connect you with a licensed firm in our Advocate network.</p>
           </div>
         </div>
       </section>
@@ -136,11 +130,10 @@ function App(){
         </div>
       </section>
 
-      <section className="section section--tint">
+      <section className="section section--tint section--disc">
         <div className="wrap--narrow">
-          <div style={{display:'grid',gap:'14px'}}>
-            <DisclaimerCallout title="Educational, not legal advice">This page explains business interruption coverage in general terms and is not financial or insurance advice. Coverage depends on the specific terms of your policy and the facts of your loss. {A.COMPLIANCE.NO_GUARANTEE}</DisclaimerCallout>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
+          <div className="discstack">
+            <DisclaimerCallout variant="default" title={C.D1_TITLE}>{C.D1} <a href={C.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
           </div>
         </div>
       </section>

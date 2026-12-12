@@ -80,7 +80,7 @@ function Calculator(){
         </div>
         <div className="calc__discwrap">
           <DisclaimerCallout title="Not an estimate" variant="warning">
-            This calculator is for illustration and education only. Its results are not an estimate, an offer, advice, or a guarantee of any settlement amount from Adjustly. Actual claim outcomes depend on your specific policy, the facts of the loss, and your insurer's determination.
+            This calculator is for illustration and education only. Its results are not an estimate, an offer, advice, or a guarantee of any settlement amount from Adjustly. Actual claim outcomes depend on your specific policy, the facts of the loss, and your insurer's determination. Using this page creates no client relationship.
           </DisclaimerCallout>
         </div>
       </div>
@@ -108,6 +108,7 @@ function Calculator(){
 
         <div className="calc__cta">
           <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right" fullWidth>Connect with a licensed public adjusting firm</Button>
+          <p className="discnote" style={{color:'var(--text-on-inverse-muted)'}}>{A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'#fff'}}>Read our disclosures</a>.</p>
         </div>
       </div>
     </div>
@@ -124,7 +125,7 @@ function App(){
       <section className="phero">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="education.html">Education Center</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Claim Settlement Calculator</span>
+          <span className="phero__crumb"><a href="education.html">Education Center</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Claim Settlement Calculator</span>
           <h1>Claim Settlement Calculator</h1>
           <p className="phero__lead">A simple, illustrative tool to help you understand how a deductible and depreciation can affect a property claim — and the difference between Actual Cash Value and Replacement Cost. It does not estimate your claim or predict any outcome.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
@@ -148,14 +149,11 @@ function App(){
           </div>
           <div className="prose">
             <p>Real property claims are rarely as simple as "cost minus deductible." A complete claim can involve hidden damage, matching issues, code and ordinance upgrades, business interruption, additional living expenses, recoverable depreciation, sublimits, and endorsements — none of which a quick calculator can account for.</p>
-            <p>That's exactly why this tool deliberately shows only a rough illustration. The figures above are not a quote, an estimate, or anything your insurer is obligated to pay. The only way to understand what you may be owed is to review your actual policy and the facts of your loss with a licensed professional — for example, a licensed public adjusting firm in our Advocate network.</p>
+            <p>That's exactly why this tool deliberately shows only a rough illustration. The figures above are not a quote, an estimate, or anything your insurer is obligated to pay. The only way to understand how your claim may be valued is to review your actual policy and the facts of your loss with a licensed professional — for example, a licensed public adjusting firm in our Advocate network.</p>
           </div>
-          <div style={{marginTop:'22px'}}>
-            <DisclaimerCallout title="Educational, not advice" variant="default">
-              The results above are illustrative only — not an estimate, valuation, or coverage advice from Adjustly — and this page creates no client relationship. {A.COMPLIANCE.NO_GUARANTEE}
-            </DisclaimerCallout>
+          <div className="discstack" style={{marginTop:'var(--space-5)'}}>
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
           </div>
-          <div style={{marginTop:'16px'}}><DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout></div>
         </div>
       </section>
 

@@ -19,14 +19,7 @@
 const { SiteHeader, SiteFooter, TrustBar, Badge, Button, SpecialtyCard, DisclaimerCallout } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
 
-// Compact DISCLAIMER 1 next to the hero claim CTA; the full text is in the disclaimer section below.
-function HeroNote(){
-  return (
-    <p style={{color:'var(--text-on-inverse-muted)',fontSize:'var(--fs-xs)',lineHeight:1.5,margin:'14px 0 0'}}>
-      Claim representation is provided only by independent, licensed public adjusting firms in our Advocate network, not by Adjustly. <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'var(--sky-300)'}}>Disclosures</a>
-    </p>
-  );
-}
+const C = A.COMPLIANCE;
 
 const PROPERTIES = [
   ['building','Apartment Complexes','Multi-unit residential properties where a single loss can affect many tenants and units.'],
@@ -54,14 +47,14 @@ function App(){
           <div>
             <span className="phero__crumb"><a href="who-we-serve.html">Who We Serve</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Commercial</span>
             <h1>Commercial losses are bigger. So is the imbalance.</h1>
-            <p className="phero__lead">Commercial claims involve larger losses, complex policies and real income on the line. Adjustly connects commercial property owners with licensed public adjusting firms in our Advocate network, including firms that handle large-loss and business interruption claims, and with vetted contractors for emergency services and repairs. We're on the owner's side, never the insurer's.</p>
+            <p className="phero__lead">Commercial claims involve larger losses, complex policies and real income on the line. Adjustly connects commercial property owners with licensed public adjusting firms in our Advocate network for commercial, large-loss and business interruption claims, and with vetted contractors for emergency services and repairs. We're on the owner's side, never the insurer's.</p>
             <div style={{display:'flex',gap:'10px',flexWrap:'wrap',marginBottom:'18px'}}>
               <Badge variant="brand" icon="building-2">Commercial owners</Badge>
               <Badge variant="accent" icon="shield-check">Owners, not insurers</Badge>
               <Badge variant="outline" icon="trending-down" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Large &amp; complex losses</Badge>
             </div>
             <TrustBar inverse bordered={false} separators items={[
-              {icon:'briefcase', label:'Licensed public adjusting firms'},
+              {icon:'briefcase', label:'Licensed firms in our network'},
               {icon:'building-2', label:'Large & complex commercial losses'},
             ]} />
           </div>
@@ -70,7 +63,8 @@ function App(){
               <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right" fullWidth>Get a free claim review</Button>
               <Button variant="secondary" size="lg" href="services-commercial.html" fullWidth>Explore commercial claims</Button>
             </div>
-            <HeroNote />
+            {/* Compact DISCLAIMER 1 next to the hero claim CTA; full text in the disclaimer section below. */}
+            <p className="discnote">{C.D1_SHORT} <a href={C.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
           </div>
         </div>
       </section>
@@ -82,7 +76,7 @@ function App(){
           </div>
           <div className="prose">
             <p>Commercial property claims are rarely simple. Policies run hundreds of pages, losses can reach into the millions, and a covered event often does more than damage a building — it interrupts the income the property generates. Insurance carriers bring teams of adjusters, engineers, and consultants to evaluate these claims. Commercial owners deserve experienced professionals of their own.</p>
-            <p>Adjustly connects commercial property owners with licensed public adjusting firms in our Advocate network. The firm represents you and handles your claim directly with you through the full claims process (inspection, documentation, policy interpretation, claim preparation and negotiation), always working for the owner, never the insurance company. Adjustly helps you get organized for that first conversation and, when you need them, introduces you to vetted contractors for emergency services and repairs.</p>
+            <p>Adjustly connects commercial property owners with licensed public adjusting firms in our Advocate network. The firm represents you and handles your claim directly with you through the full claims process (inspection, documentation, policy interpretation, preparing and presenting the claim, and negotiation), always working for the owner, never the insurance company. Adjustly helps you get organized for that first conversation and, when you need them, introduces you to vetted contractors for emergency services and repairs.</p>
           </div>
         </div>
       </section>
@@ -111,7 +105,7 @@ function App(){
           </div>
           <div>
             <span className="u-eyebrow">Scale and complexity</span>
-            <h2 style={{marginTop:'8px'}}>Large-loss expertise.</h2>
+            <h2 style={{marginTop:'8px'}}>Firms with large-loss expertise.</h2>
             <p style={{color:'var(--slate-600)',marginTop:'14px',maxWidth:'46ch'}}>Large commercial losses demand detailed estimating, thorough documentation and disciplined negotiation. Adjustly connects you with licensed public adjusting firms that handle this kind of complexity. What the firm typically handles:</p>
             <ul className="checklist" style={{marginTop:'18px'}}>
               <li><i data-lucide="check"></i><span>Detailed scoping and professional estimating</span></li>
@@ -133,12 +127,11 @@ function App(){
         </div>
       </section>
 
-      <section className="section section--tint">
+      <section className="section section--tint section--disc">
         <div className="wrap--narrow">
-          <div style={{display:'grid',gap:'14px'}}>
-            <DisclaimerCallout title="Educational, not legal advice">This page is general information for commercial property owners and is not financial or insurance advice. Coverage and outcomes depend on your specific policy and the facts of your loss. {A.COMPLIANCE.NO_GUARANTEE}</DisclaimerCallout>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
-            <DisclaimerCallout title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
+          <div className="discstack discstack--2">
+            <DisclaimerCallout variant="default" title={C.D1_TITLE}>{C.D1}</DisclaimerCallout>
+            <DisclaimerCallout variant="default" title={C.D2_TITLE}>{C.D2} <a href={C.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
           </div>
         </div>
       </section>

@@ -33,8 +33,8 @@ function App(){
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
           <div>
-            <span className="phero__crumb"><a href="who-we-serve.html">Who We Serve</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Types of Losses</span>
-            <h1>If it damaged your property, we can help you document it.</h1>
+            <span className="phero__crumb"><a href="who-we-serve.html">Who We Serve</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Types of Losses</span>
+            <h1>Whatever damaged your property, we'll help you find the right help.</h1>
             <p className="phero__lead">From a single storm to a major commercial fire, property losses come in many forms — and so do the policies that cover them. Whatever the peril, residential or commercial, Adjustly helps you get organized and connects you with a licensed public adjusting firm or vetted contractor in our Advocate network. We're on the owner's side, never the insurer's.</p>
             <div style={{display:'flex',gap:'10px',flexWrap:'wrap',marginBottom:'18px'}}>
               <Badge variant="brand" icon="shield-check">Owners, not insurers</Badge>
@@ -51,7 +51,7 @@ function App(){
               <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right" fullWidth>Get a free claim review</Button>
               <Button variant="secondary" size="lg" href="risk-assessment.html" fullWidth>Free Property Risk Assessment</Button>
             </div>
-            <p style={{marginTop:'12px',fontSize:'var(--fs-xs)',lineHeight:'1.5',color:'var(--text-on-inverse-muted)'}}>Claim reviews are provided by independent, licensed public adjusting firms in our Advocate network, not by Adjustly. <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'var(--sky-300)'}}>Disclosures</a></p>
+            <p className="discnote">Claim reviews are provided by independent, licensed public adjusting firms in our Advocate network, not by Adjustly. {A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
           </div>
         </div>
       </section>
@@ -59,10 +59,10 @@ function App(){
       <section className="section">
         <div className="wrap wrap--text">
           <div className="shead shead--plain"><span className="u-eyebrow">Common types of losses</span>
-            <h2>Many causes, one question: is your claim being valued fairly?</h2>
+            <h2>Many causes, one first step: get organized and get connected.</h2>
           </div>
           <div className="prose">
-            <p>Property damage takes many forms — sudden and dramatic, or slow and hidden. Whatever the cause, the challenge for property owners is the same: understanding what the policy covers and making sure the loss is fully documented. Below are the types of losses homeowners and commercial owners commonly bring to us. If you don't see your situation, reach out — this list isn't exhaustive.</p>
+            <p>Property damage takes many forms — sudden and dramatic, or slow and hidden. Whatever the cause, the challenge for property owners is the same: understanding what the policy covers and making sure the loss is fully documented. Below are the types of losses homeowners and commercial owners ask us about. If you don't see your situation, reach out — this list isn't exhaustive.</p>
           </div>
         </div>
       </section>
@@ -104,12 +104,10 @@ function App(){
         </div>
       </section>
 
-      <section className="section section--tint">
+      <section className="section section--tint section--disc">
         <div className="wrap--narrow">
-          <DisclaimerCallout title="Educational, not legal advice">This page lists common types of property losses in general terms and is not insurance advice. Whether any particular loss is covered depends on your specific policy and the facts of the loss. {A.COMPLIANCE.NO_GUARANTEE} {A.COMPLIANCE.ROLE}</DisclaimerCallout>
-          <div style={{marginTop:'14px'}}>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
-          </div>
+          <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
+          <p className="discnote">This page lists common types of property losses in general terms and is not insurance advice. Whether any particular loss is covered depends on your specific policy and the facts of the loss.</p>
         </div>
       </section>
 

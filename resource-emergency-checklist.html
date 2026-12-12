@@ -54,7 +54,7 @@ function App(){
       <section className="phero">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="education.html">Education Center</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Free resource</span>
+          <span className="phero__crumb"><a href="education.html">Education Center</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Free resource</span>
           <h1>Property Damage Emergency Checklist</h1>
           <p className="phero__lead">What to do in the first 48 hours after a loss — to stay safe, limit the damage, and protect your claim. Free to keep, print, or save.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
@@ -77,23 +77,19 @@ function App(){
               <h3><span className="res__n">{i+1}</span>{t}</h3>
               <p>{d}</p>
               {disc==='d2' && (
-                <DisclaimerCallout title={A.COMPLIANCE.D2_TITLE}>Contractor Advocates are independent businesses, not Adjustly employees or agents. Any contract, work and payment are between you and the contractor. <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
+                <p className="discnote">{A.COMPLIANCE.D2_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
               )}
               {disc==='d1' && (
-                <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>Public Adjusting Advocates are independent, licensed public adjusting firms, not Adjustly employees or agents. <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
+                <p className="discnote">{A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
               )}
             </div>
           ))}
 
-          <div style={{margin:'2em 0 0'}}>
-            <DisclaimerCallout title="Educational, not legal advice">This checklist is free general guidance for property owners. Every policy and loss is different. {A.COMPLIANCE.NO_GUARANTEE} When in doubt, prioritize your safety and consult a licensed professional.</DisclaimerCallout>
+          <div className="discstack discstack--2" style={{marginTop:'2em'}}>
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2} <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'inherit',textDecoration:'underline'}}>Read our full disclosures</a>.</DisclaimerCallout>
           </div>
-          <div style={{margin:'14px 0 0'}}>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
-          </div>
-          <div style={{margin:'14px 0 0'}}>
-            <DisclaimerCallout title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
-          </div>
+          <p className="discnote">This checklist is free general guidance for property owners; every policy and loss is different. {A.COMPLIANCE.NO_GUARANTEE} When in doubt, prioritize your safety and consult a licensed professional.</p>
 
           <p style={{marginTop:'1.6em'}}>
             <Button variant="primary" icon="download" onClick={()=>window.print()}>Print / Save as PDF</Button>

@@ -40,7 +40,7 @@ const A = window.ADJUSTLY;
 const HELP = [
   'Inspect and document your property damage thoroughly',
   'Review your insurance policy and explain your coverage',
-  'Prepare a detailed, professional claim and estimate',
+  'Prepare and present a detailed claim, including estimates',
   'Communicate and negotiate with your insurance carrier',
   'Identify hidden or overlooked damage',
   'Pursue a fair resolution based on your policy',
@@ -57,7 +57,7 @@ function App(){
       <section className="phero">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="coverage-map.html">Where We Help</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> [STATE]</span>
+          <span className="phero__crumb"><a href="coverage-map.html">Where We Help</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> [STATE]</span>
           <h1>[STATE] Property Damage Help.</h1>
           <p className="phero__lead">When property damage strikes in [STATE], you don't have to face your insurance company alone. Adjustly connects [STATE] property owners with licensed public adjusting firms in our Advocate network — firms that represent owners, never insurers — and with vetted contractors when repairs are needed. Getting connected is free, with no obligation.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
@@ -68,6 +68,7 @@ function App(){
           <div style={{marginTop:'26px'}}>
             <Button variant="primary" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get connected with a licensed firm</Button>
           </div>
+          <p className="discnote">{A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
         </div>
       </section>
 
@@ -119,15 +120,13 @@ function App(){
             <h2>A note on licensing.</h2>
           </div>
           <div className="prose">
-            <p>Public adjusters are licensed at the state level. Adjustly does not perform public adjusting services; claim representation is provided only by the licensed public adjusting firm you choose. Our Advocate network is growing — tell us where your [STATE] property is and we'll look for a licensed firm that serves your area. Confirmed states served by network firms: [STATES_SERVED].</p>
+            <p>Public adjusters are licensed at the state level. Adjustly does not perform public adjusting services; claim representation is provided only by the licensed public adjusting firm you choose. Tell us where your [STATE] property is and we'll look for a licensed firm that serves your area. Confirmed states served by network firms: [STATES_SERVED].</p>
+            <p>This page does not mean a firm in our Advocate network is licensed in [STATE] unless [STATE] is among the confirmed states. Before signing any contract, you can verify a public adjuster's current license with the [STATE] insurance department.</p>
           </div>
-          <div style={{marginTop:'22px'}}>
-            <DisclaimerCallout title="Licensing is state-specific" variant="warning">
-              This page does not mean a firm in our Advocate network is licensed in [STATE] unless [STATE] is among the confirmed states — [STATES_SERVED]. Before signing any contract, you can verify a public adjuster's current license with the [STATE] insurance department. {A.COMPLIANCE.NO_GUARANTEE}
-            </DisclaimerCallout>
+          <div className="discstack discstack--2" style={{marginTop:'var(--space-5)'}}>
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2}</DisclaimerCallout>
           </div>
-          <div style={{marginTop:'16px'}}><DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout></div>
-          <div style={{marginTop:'16px'}}><DisclaimerCallout title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2}</DisclaimerCallout></div>
         </div>
       </section>
 

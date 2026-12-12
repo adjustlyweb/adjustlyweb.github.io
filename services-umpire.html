@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="What an insurance appraisal umpire does and why the umpire is neutral. Adjustly helps you understand the process and connects you with a licensed public adjusting firm in our Advocate network that can guide your appraisal.">
-<title>Umpire Services — The Umpire's Role in Appraisal | Adjustly</title>
+<title>The Umpire's Role in Appraisal | Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
 <script src="https://unpkg.com/lucide@latest"></script>
@@ -39,7 +39,7 @@ const STEPS = [
 const FAQS = [
   ['What does an umpire do?',"An umpire is a neutral third party in the insurance appraisal process. When the policyholder's appraiser and the insurer's appraiser cannot agree on the amount of a loss, the umpire impartially resolves the remaining differences. An agreement by any two of the three parties is binding on the amount."],
   ['Is the umpire on my side?','No — and that is the point. The umpire is neutral by design and does not advocate for the policyholder or the insurer. If you want a professional on your side, that is the role of your appraiser or a licensed public adjusting firm.'],
-  ['Does Adjustly provide or act as the umpire?','No. Adjustly does not serve as an umpire or appoint one. We can help you understand how appraisal works and connect you with a licensed public adjusting firm in our Advocate network that can guide you through the appraisal process, including the umpire step.'],
+  ['Does Adjustly provide or act as the umpire?','No. Adjustly does not act as, supply, or appoint umpires. Umpires are typically selected by the two appraisers (or as the policy provides). We can help you understand how appraisal works and connect you with a licensed public adjusting firm in our Advocate network that can guide you through the appraisal process, including the umpire step.'],
   ['When is an umpire needed?',"An umpire is engaged when appraisal has been invoked and the two appointed appraisers reach a deadlock on the amount of the loss. The policy's appraisal clause typically provides for the appointment of an umpire in that situation."],
 ];
 
@@ -53,8 +53,8 @@ function App(){
       <section className="phero" id="top">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="services.html">Services</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Umpire Services</span>
-          <h1>Umpire Services — neutral resolution for appraisal disputes.</h1>
+          <span className="phero__crumb"><a href="services.html">Services</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> The Umpire's Role</span>
+          <h1>How an appraisal umpire works.</h1>
           <p className="phero__lead">When two appraisers reach a deadlock, an umpire resolves the difference. The umpire is an impartial third party, on neither your side nor the insurer's. Adjustly can help you understand the process and connect you with a licensed public adjusting firm in our Advocate network that can guide you through appraisal.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap',margin:'4px 0 22px'}}>
             <Badge variant="brand" icon="scale">Neutral &amp; impartial</Badge>
@@ -64,6 +64,7 @@ function App(){
             <Button variant="primary" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get connected with a licensed firm</Button>
             <Button variant="secondary" size="lg" href="services-damage-appraisal.html">Learn about appraisal</Button>
           </div>
+          <p className="discnote">{A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
         </div>
       </section>
 
@@ -84,7 +85,7 @@ function App(){
           <div className="shead shead--plain"><span className="u-eyebrow">How it works</span>
             <h2>How an umpire resolves a deadlock.</h2>
           </div>
-          <div className="steps" style={{marginTop:'24px'}}>
+          <div className="steps" style={{marginTop:'var(--space-5)'}}>
             {STEPS.map(([t,d],i)=>(
               <div className="step" key={i}>
                 <div className="step__n">Step {String(i+1).padStart(2,'0')}</div>
@@ -106,9 +107,8 @@ function App(){
             <h2>Umpires, explained.</h2>
           </div>
           <FaqAccordion items={FAQS.map(([q,a])=>({q,a}))} defaultOpen={[0]} />
-          <div className="discrow" style={{display:'grid',gap:'14px'}}>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
-            <DisclaimerCallout title="Educational, not legal advice">The umpire role is a neutral one; an umpire does not represent either side. {A.COMPLIANCE.NO_GUARANTEE}</DisclaimerCallout>
+          <div className="discrow discstack">
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
           </div>
         </div>
       </section>

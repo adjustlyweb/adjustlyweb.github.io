@@ -25,14 +25,7 @@
 const { SiteHeader, SiteFooter, TrustBar, Badge, Button, DisclaimerCallout } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
 
-// Compact DISCLAIMER 1 next to the hero claim CTA; the full text is in the disclaimer section below.
-function HeroNote(){
-  return (
-    <p style={{color:'var(--text-on-inverse-muted)',fontSize:'var(--fs-xs)',lineHeight:1.5,margin:'14px 0 0'}}>
-      Claim representation is provided only by independent, licensed public adjusting firms in our Advocate network, not by Adjustly. <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'var(--sky-300)'}}>Disclosures</a>
-    </p>
-  );
-}
+const C = A.COMPLIANCE;
 
 const AUDIENCES = [
   ['home','Homeowners'],
@@ -72,7 +65,7 @@ function App(){
               <Badge variant="outline" icon="building-2" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Commercial</Badge>
             </div>
             <TrustBar inverse bordered={false} separators items={[
-              {icon:'briefcase', label:'Licensed public adjusting firms'},
+              {icon:'briefcase', label:'Licensed firms in our network'},
               {icon:'hard-hat', label:'Vetted, insured contractors'},
             ]} />
           </div>
@@ -81,7 +74,8 @@ function App(){
               <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right" fullWidth>Get a free claim review</Button>
               <Button variant="secondary" size="lg" href="risk-assessment.html" fullWidth>Free Property Risk Assessment</Button>
             </div>
-            <HeroNote />
+            {/* Compact DISCLAIMER 1 next to the hero claim CTA; full text in the disclaimer section below. */}
+            <p className="discnote">{C.D1_SHORT} <a href={C.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
           </div>
         </div>
       </section>
@@ -122,12 +116,11 @@ function App(){
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--disc">
         <div className="wrap--narrow">
-          <div style={{display:'grid',gap:'14px'}}>
-            <DisclaimerCallout title="Educational, not legal advice">This page is general information about the property owners Adjustly serves. Coverage and outcomes depend on your specific policy and the facts of your loss. {A.COMPLIANCE.NO_GUARANTEE}</DisclaimerCallout>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
-            <DisclaimerCallout title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
+          <div className="discstack discstack--2">
+            <DisclaimerCallout variant="default" title={C.D1_TITLE}>{C.D1}</DisclaimerCallout>
+            <DisclaimerCallout variant="default" title={C.D2_TITLE}>{C.D2} <a href={C.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
           </div>
         </div>
       </section>

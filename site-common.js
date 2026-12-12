@@ -184,7 +184,7 @@ window.ADJUSTLY = (function () {
     { title: 'Company', links: [
       ['About', 'about.html'], ['FAQ', 'faq.html'], ['Contact', 'contact.html'],
       ['Education Center', 'education.html'], ['Find a Contractor', 'home-services-partners.html'],
-      ['Become an Advocate', 'become-an-advocate.html'], ['Disclosures', 'disclosures.html'] ] },
+      ['Become an Advocate', 'become-an-advocate.html'] ] },
   ];
   // ---- Brand assets ----
   var LOGO_NAVY = L + 'adjustly-logo-navy.png';
@@ -205,7 +205,7 @@ window.ADJUSTLY = (function () {
 
   // ---- License (REAL, verifiable — Don Martin Jr., CLAUDE.md §1.5) ----
   var LICENSE = {
-    number: '1289230',
+    // License number removed from the public site (Act 77 of 2026 review, Dan 2026-12-12).
     label: 'Pennsylvania Public Adjuster',
     // PA Insurance Department public license lookup ("Find Insurance Professional").
     verifyUrl: 'https://www.insurance.pa.gov',
@@ -221,6 +221,8 @@ window.ADJUSTLY = (function () {
     D2: 'Contractor Advocates are independent businesses, not Adjustly employees or agents. Adjustly confirmed each contractor\u2019s licensing (where required), insurance and bonding at the time the contractor joined our Advocate network, and requires every Contractor Advocate to comply with applicable home improvement consumer protection laws, including Pennsylvania\u2019s Home Improvement Consumer Protection Act. Adjustly does not provide ongoing oversight of these qualifications and is not liable if a contractor does not maintain them after that time. Any contract, work and payment are between you and the contractor.',
     PAYMENT_TITLE: 'How Adjustly is paid',
     PAYMENT: 'Adjustly\u2019s help is free for property owners. We are paid by the public adjusting firms and contractors in our network, for marketing, lead generation and claim preparation services, never by you. Any fee for claim representation or repair work is set in your own written agreement with that firm or contractor.',
+    D1_SHORT: 'Firms in our Advocate network are independent, licensed public adjusting firms. Adjustly confirmed each firm\u2019s license and bond when it joined, not afterward, so verify a firm\u2019s current license with your state insurance department before you sign.',
+    D2_SHORT: 'Contractors in our Advocate network are independent businesses. Adjustly confirmed each contractor\u2019s licensing (where required), insurance and bonding when it joined, not afterward. Any contract, work and payment are between you and the contractor.',
     NO_GUARANTEE: 'Content on this site is educational and is not legal advice. Adjustly does not guarantee any claim or repair outcome.',
     DISCLOSURES_HREF: 'disclosures.html',
   };

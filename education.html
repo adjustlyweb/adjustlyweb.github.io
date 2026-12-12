@@ -31,9 +31,9 @@ const ARTICLES = [
   ['Claims','Public adjuster vs. insurance adjuster: who works for whom','The most important distinction in your claim — who each adjuster actually answers to, and why it changes everything.','5 min read'],
   ['Coverage','Replacement Cost vs. Actual Cash Value explained','Two ways your loss can be valued, and how the difference can mean thousands of dollars on the same claim.','7 min read'],
   ['Coverage','How depreciation works in a property claim','Why insurers subtract for age and wear — and how recoverable depreciation may be paid back to you.','6 min read'],
-  ['Guide','What to do in the first 48 hours after water damage','Document first, mitigate second, call your adjuster third — in that order, and why the order matters.','6 min read'],
+  ['Guide','What to do in the first 48 hours after water damage','Document first, mitigate second, get professional help third — in that order, and why the order matters.','6 min read'],
   ['Disputes','How the insurance appraisal process works','When you and your insurer disagree on the amount of a loss, appraisal is a path forward. Here is how it unfolds.','8 min read'],
-  ['Before a loss','Reading your homeowners policy before storm season','The four sections that quietly decide what you are actually owed when the wind picks up.','8 min read'],
+  ['Before a loss','Reading your homeowners policy before storm season','The four sections that shape how a claim is handled when the wind picks up.','8 min read'],
 ];
 
 function App(){
@@ -46,7 +46,7 @@ function App(){
       <section className="phero">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="index.html">Home</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Education Center</span>
+          <span className="phero__crumb"><a href="index.html">Home</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Education Center</span>
           <h1>Learn before you need us.</h1>
           <p className="phero__lead">One of Adjustly's core missions is education. The more you understand the claims process, the better protected you are — whether or not you ever need help from our Advocate network.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap',marginBottom:'18px'}}>
@@ -115,11 +115,10 @@ function App(){
         </div>
       </section>
 
-      <section className="section section--tint">
+      <section className="section section--tint section--disc">
         <div className="wrap--narrow">
-          <DisclaimerCallout title="Educational, not legal advice">The Education Center is provided for general information only. Every policy and loss is different. {A.COMPLIANCE.NO_GUARANTEE} {A.COMPLIANCE.ROLE}</DisclaimerCallout>
-          <div style={{marginTop:'14px'}}>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
+          <div className="discstack">
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'inherit',textDecoration:'underline'}}>Read our full disclosures</a>.</DisclaimerCallout>
           </div>
         </div>
       </section>

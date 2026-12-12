@@ -29,7 +29,7 @@ const A = window.ADJUSTLY;
 // What a licensed public adjusting firm does (educational). Adjustly performs none of these steps.
 const STEPS = [
   ['The firm documents & values the loss',"The firm inspects the property, captures the full scope of damage, including damage that isn't immediately visible, and prepares a detailed, professionally estimated valuation of the loss."],
-  ['The firm prepares & files the claim','The firm reviews your policy, identifies the coverages that may apply, and assembles the claim with the reports, inventories, and supporting documentation the carrier needs to evaluate it properly.'],
+  ['The firm prepares & presents the claim','The firm reviews your policy, identifies the coverages that may apply, and prepares and presents the claim with the reports, inventories, and supporting documentation the carrier needs to evaluate it properly.'],
   ['The firm negotiates toward resolution','The firm deals directly with your insurance company on your behalf and negotiates toward a fair settlement based on your policy and the documented facts of the loss.'],
 ];
 
@@ -49,7 +49,7 @@ const WHO = [
 ];
 
 const FAQS = [
-  ['What is a public adjuster?',"A public adjuster is a licensed insurance claims professional who represents the policyholder, not the insurance company. The insurer's adjuster works for the insurer. A public adjuster works for you, documenting, valuing, preparing, filing, and negotiating your claim."],
+  ['What is a public adjuster?',"A public adjuster is a licensed insurance claims professional who represents the policyholder, not the insurance company. The insurer's adjuster works for the insurer. A public adjuster works for you, documenting and valuing the loss, preparing and presenting the claim, and negotiating it."],
   ['How is this different from the adjuster my insurance company sends?',"The carrier's adjuster is paid by and answers to the insurance company. A public adjuster answers to you. The same loss can be documented and valued very differently depending on who is doing the work and whose interests they represent."],
   ['Is Adjustly a public adjuster?','No. Adjustly is a lead generation, marketing and advertising company. We do not file, handle, adjust, or negotiate claims. We connect you with an independent, licensed public adjusting firm in our Advocate network, and that firm represents you and handles your claim directly with you.'],
   ['Do I really need representation for my claim?','Most people file only a few claims in a lifetime, while insurers handle thousands every year. You have the right to professional representation. Whether it makes sense for your situation is what a free, no-obligation review by a licensed public adjusting firm in our Advocate network is designed to help you decide.'],
@@ -66,9 +66,9 @@ function App(){
       <section className="phero" id="top">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="services.html">Services</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Public Adjusting</span>
+          <span className="phero__crumb"><a href="services.html">Services</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Public Adjusting</span>
           <h1>Public Adjusting — get connected with a licensed firm on your side.</h1>
-          <p className="phero__lead">A licensed public adjuster represents the policyholder, not the insurance company. Adjustly doesn't adjust claims. We connect you with an independent, licensed public adjusting firm in our Advocate network, and the firm represents you directly, from first inspection through final settlement.</p>
+          <p className="phero__lead">Adjustly helps you find the right help. We connect you with an independent, licensed public adjusting firm in our Advocate network, and the firm represents you directly, from first inspection through final settlement. A licensed public adjuster works for the policyholder, not the insurance company.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap',margin:'4px 0 22px'}}>
             <Badge variant="brand" icon="badge-check">Licensed firms only</Badge>
             <Badge variant="outline" icon="gift" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Free to property owners</Badge>
@@ -77,6 +77,7 @@ function App(){
             <Button variant="primary" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Get a Free Claim Review</Button>
             <Button variant="secondary" size="lg" href="contact.html#start">Get connected with a licensed firm</Button>
           </div>
+          <p className="discnote">{A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
         </div>
       </section>
 
@@ -87,7 +88,7 @@ function App(){
           </div>
           <div className="prose">
             <p>When you file an insurance claim, the company sends its own adjuster to evaluate your loss. That adjuster is paid by, and answers to, the insurance company. A <strong>public adjuster</strong> is a licensed claims professional who represents the other side of the table — the policyholder.</p>
-            <p>A public adjusting firm documents the damage, reviews your policy, prepares a detailed and professionally estimated claim, files it, and negotiates with the carrier on your behalf. The goal is that your covered loss is fully investigated, properly documented, and fairly resolved based on what your policy actually provides.</p>
+            <p>A public adjusting firm documents the damage, reviews your policy, prepares and presents a detailed, professionally estimated claim, and negotiates with the carrier on your behalf. The goal is that your covered loss is fully investigated, properly documented, and fairly resolved based on what your policy actually provides.</p>
             <p><strong>Where Adjustly fits:</strong> Adjustly is not a public adjuster. We help you get organized — photos, documents, receipts, and the basic facts of the loss — explain how the process works, and introduce you to a licensed public adjusting firm in our Advocate network. From there, the firm works with you directly.</p>
           </div>
         </div>
@@ -98,7 +99,7 @@ function App(){
           <div className="shead shead--plain"><span className="u-eyebrow">What the firm does</span>
             <h2>Three things a public adjuster does for you.</h2>
           </div>
-          <div className="steps" style={{marginTop:'24px'}}>
+          <div className="steps" style={{marginTop:'var(--space-5)'}}>
             {STEPS.map(([t,d],i)=>(
               <div className="step" key={i}>
                 <div className="step__n">Step {String(i+1).padStart(2,'0')}</div>
@@ -107,10 +108,10 @@ function App(){
               </div>
             ))}
           </div>
-          <div className="shead shead--plain" style={{marginTop:'48px'}}><span className="u-eyebrow">How Adjustly helps</span>
+          <div className="shead shead--plain" style={{marginTop:'var(--space-7)'}}><span className="u-eyebrow">How Adjustly helps</span>
             <h2>How we connect you with a licensed firm.</h2>
           </div>
-          <div className="steps" style={{marginTop:'24px'}}>
+          <div className="steps" style={{marginTop:'var(--space-5)'}}>
             {CONNECT.map(([t,d],i)=>(
               <div className="step" key={i}>
                 <div className="step__n">{String(i+1).padStart(2,'0')}</div>
@@ -128,7 +129,7 @@ function App(){
             <h2>Is public adjusting right for you?</h2>
           </div>
           <ul className="checklist checklist--2" style={{marginTop:'8px'}}>
-            {WHO.map((t,i)=>(<li key={i}><i data-lucide="user-check"></i><span>{t}</span></li>))}
+            {WHO.map((t,i)=>(<li key={i}><i data-lucide="user-check" aria-hidden="true"></i><span>{t}</span></li>))}
           </ul>
         </div>
       </section>
@@ -139,9 +140,8 @@ function App(){
             <h2>Public adjusting, explained.</h2>
           </div>
           <FaqAccordion items={FAQS.map(([q,a])=>({q,a}))} defaultOpen={[0]} />
-          <div className="discrow" style={{display:'grid',gap:'14px'}}>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
-            <DisclaimerCallout title="Educational, not legal advice">{A.COMPLIANCE.NO_GUARANTEE}</DisclaimerCallout>
+          <div className="discrow discstack">
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
           </div>
         </div>
       </section>

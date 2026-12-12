@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Already received a settlement? Adjustly connects you with a licensed public adjusting firm in our Advocate network that will review your claim documentation, free and with no obligation.">
-<title>Claim Review — Free Review by a Licensed Firm | Adjustly</title>
+<title>Settlement Review: A Free Second Look by a Licensed Firm | Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
 <script src="https://unpkg.com/lucide@latest"></script>
@@ -43,7 +43,7 @@ const WHO = [
 
 const FAQS = [
   ['I already got paid — can my claim really be reopened?',"Many owners assume a claim is final once a payment arrives. That isn't always true. Depending on your policy, the facts of the loss, and applicable deadlines, additional benefits or a supplemental claim may still be possible. A review by a licensed public adjusting firm is how you find out."],
-  ["What's the difference between Claim Review and the Settlement Audit?","They're closely related. The free Claim Settlement Audit is a structured, point-by-point examination of a completed settlement, performed by a licensed public adjusting firm in our Advocate network. Claim Review is the broader look at your documentation to determine whether additional benefits may still be available, and it often starts with that audit."],
+  ["What's the difference between Settlement Review and the Claim Settlement Audit?","They're closely related. The free Claim Settlement Audit is a structured, point-by-point examination of a completed settlement, performed by a licensed public adjusting firm in our Advocate network. Settlement Review is the broader look at your documentation to determine whether additional benefits may still be available, and it often starts with that audit."],
   ['Is the review free?',"Yes. A licensed public adjusting firm in our Advocate network will review your documentation free and with no obligation, and Adjustly's help is free to property owners. If additional recovery looks possible, the firm will explain your options before you decide anything. Any fee for representation is set in your own written agreement with the firm."],
   ['Does Adjustly review or reopen my claim?','No. Adjustly does not review, adjust, file, or negotiate claims. We help you gather your documents and connect you with an independent, licensed public adjusting firm in our Advocate network, which handles the review and any next steps directly with you.'],
 ];
@@ -58,7 +58,7 @@ function App(){
       <section className="phero" id="top">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="services.html">Services</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Claim Review</span>
+          <span className="phero__crumb"><a href="services.html">Services</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Settlement Review</span>
           <h1>Already received a settlement? Get it reviewed.</h1>
           <p className="phero__lead">A payment doesn't always mean the claim is finished. Adjustly connects you with a licensed public adjusting firm in our Advocate network that will review your documentation, free and with no obligation, to see whether additional benefits may still be available.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap',margin:'4px 0 22px'}}>
@@ -66,20 +66,21 @@ function App(){
             <Badge variant="brand" icon="badge-check">Licensed firms only</Badge>
           </div>
           <div className="phero__cta">
-            <Button variant="primary" size="lg" href="settlement-audit.html" icon="arrow-right" iconPosition="right">Request a Free Settlement Audit</Button>
+            <Button variant="primary" size="lg" href="settlement-audit.html" icon="arrow-right" iconPosition="right">Request a Free Claim Settlement Audit</Button>
             <Button variant="secondary" size="lg" href="contact.html#start">Get connected with a licensed firm</Button>
           </div>
+          <p className="discnote">{A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap wrap--text">
           <div className="shead shead--plain"><span className="u-eyebrow">What it is</span>
-            <h2>What is a Claim Review?</h2>
+            <h2>What is a Settlement Review?</h2>
           </div>
           <div className="prose">
             <p>Insurance claims are complex, and settlements aren't always complete. Damage gets overlooked, estimates come in short, depreciation is miscalculated, and policy benefits that should have applied sometimes never make it into the final number. Once the check arrives, most people assume the matter is closed.</p>
-            <p>A Claim Review takes a careful second look. A licensed public adjusting firm in our Advocate network examines your claim documentation against your policy and the documented loss to determine whether additional benefits may still be available. Adjustly's part is to help you gather your documents and make the introduction. For a completed settlement, a natural starting point is the free <a href="settlement-audit.html">Claim Settlement Audit</a> — a point-by-point look at what was paid versus what your loss actually involved.</p>
+            <p>A Settlement Review takes a careful second look. A licensed public adjusting firm in our Advocate network examines your claim documentation against your policy and the documented loss to determine whether additional benefits may still be available. Adjustly's part is to help you gather your documents and make the introduction. For a completed settlement, a natural starting point is the free <a href="settlement-audit.html">Claim Settlement Audit</a> — a point-by-point look at what was paid versus what your loss actually involved.</p>
           </div>
         </div>
       </section>
@@ -89,7 +90,7 @@ function App(){
           <div className="shead shead--plain"><span className="u-eyebrow">How it works</span>
             <h2>From "claim closed" to a clear answer.</h2>
           </div>
-          <div className="steps" style={{marginTop:'24px'}}>
+          <div className="steps" style={{marginTop:'var(--space-5)'}}>
             {STEPS.map(([t,d],i)=>(
               <div className="step" key={i}>
                 <div className="step__n">Step {String(i+1).padStart(2,'0')}</div>
@@ -104,10 +105,10 @@ function App(){
       <section className="section">
         <div className="wrap--narrow">
           <div className="shead shead--plain"><span className="u-eyebrow">Who it's for</span>
-            <h2>Is a Claim Review right for you?</h2>
+            <h2>Is a Settlement Review right for you?</h2>
           </div>
           <ul className="checklist checklist--2" style={{marginTop:'8px'}}>
-            {WHO.map((t,i)=>(<li key={i}><i data-lucide="user-check"></i><span>{t}</span></li>))}
+            {WHO.map((t,i)=>(<li key={i}><i data-lucide="user-check" aria-hidden="true"></i><span>{t}</span></li>))}
           </ul>
         </div>
       </section>
@@ -115,12 +116,11 @@ function App(){
       <section className="section section--tint">
         <div className="wrap--narrow">
           <div className="shead shead--plain"><span className="u-eyebrow">Common questions</span>
-            <h2>Claim Review, explained.</h2>
+            <h2>Settlement Review, explained.</h2>
           </div>
           <FaqAccordion items={FAQS.map(([q,a])=>({q,a}))} defaultOpen={[0]} />
-          <div className="discrow" style={{display:'grid',gap:'14px'}}>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
-            <DisclaimerCallout title="Educational, not legal advice">{A.COMPLIANCE.NO_GUARANTEE} Every claim is different and no additional recovery can be guaranteed.</DisclaimerCallout>
+          <div className="discrow discstack">
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
           </div>
         </div>
       </section>

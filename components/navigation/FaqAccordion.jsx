@@ -14,7 +14,8 @@ const CSS = `
   transition: transform var(--dur-base) var(--ease-out), background var(--dur-fast), border-color var(--dur-fast); }
 .adj-faq__icon svg { width: 18px; height: 18px; }
 .adj-faq__item--open .adj-faq__icon { transform: rotate(45deg); background: var(--ice-100); border-color: var(--sky-300); }
-.adj-faq__panel { overflow: hidden; height: 0; transition: height var(--dur-base) var(--ease-out); }
+.adj-faq__panel { overflow: hidden; height: 0; visibility: hidden; transition: height var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base); }
+.adj-faq__item--open .adj-faq__panel { visibility: visible; transition-delay: 0s; }
 .adj-faq__panel-inner { padding: 0 calc(30px + var(--space-4)) var(--space-5) 0; color: var(--slate-600);
   font-size: var(--fs-base); line-height: 1.62; max-width: 64ch; }
 .adj-faq__panel-inner p { margin: 0 0 0.7em; }

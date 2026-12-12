@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="How the insurance appraisal clause works when you and your insurer disagree on the amount of a loss, and how Adjustly connects you with a licensed public adjusting firm or qualified, independent appraiser in our Advocate network.">
-<title>Damage Appraisal — How It Works | Adjustly</title>
+<title>The Appraisal Process — How It Works | Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
 <script src="https://unpkg.com/lucide@latest"></script>
@@ -65,24 +65,25 @@ function App(){
       <section className="phero" id="top">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="services.html">Services</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Damage Appraisal</span>
-          <h1>Damage Appraisal — when you and your insurer disagree on the amount.</h1>
+          <span className="phero__crumb"><a href="services.html">Services</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> The Appraisal Process</span>
+          <h1>The Appraisal Process — when you and your insurer disagree on the amount.</h1>
           <p className="phero__lead">When you and your insurer can't agree on the amount of a covered loss, the policy's appraisal clause may provide a path forward. Adjustly helps you understand the process and connects you with a licensed public adjusting firm or qualified, independent appraiser in our Advocate network.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap',margin:'4px 0 22px'}}>
-            <Badge variant="brand" icon="badge-check">Licensed firms only</Badge>
+            <Badge variant="brand" icon="badge-check">Independent professionals</Badge>
             <Badge variant="outline" icon="gift" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Free to property owners</Badge>
           </div>
           <div className="phero__cta">
             <Button variant="primary" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Get a Free Claim Review</Button>
             <Button variant="secondary" size="lg" href="contact.html#start">Get connected with a licensed firm</Button>
           </div>
+          <p className="discnote">{A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap wrap--text">
           <div className="shead shead--plain"><span className="u-eyebrow">What it is</span>
-            <h2>What is damage appraisal?</h2>
+            <h2>What is the appraisal process?</h2>
           </div>
           <div className="prose">
             <p>Sometimes the disagreement on a claim isn't about <em>whether</em> the loss is covered — it's about <em>how much</em> the loss is worth. Most property insurance policies anticipate this with an <strong>appraisal clause</strong>: a built-in process for resolving disputes over the amount of a covered loss.</p>
@@ -97,7 +98,7 @@ function App(){
           <div className="shead shead--plain"><span className="u-eyebrow">How it works</span>
             <h2>How the appraisal process unfolds.</h2>
           </div>
-          <div className="steps" style={{marginTop:'24px'}}>
+          <div className="steps" style={{marginTop:'var(--space-5)'}}>
             {STEPS.map(([t,d],i)=>(
               <div className="step" key={i}>
                 <div className="step__n">Step {String(i+1).padStart(2,'0')}</div>
@@ -106,10 +107,10 @@ function App(){
               </div>
             ))}
           </div>
-          <div className="shead shead--plain" style={{marginTop:'48px'}}><span className="u-eyebrow">How Adjustly helps</span>
+          <div className="shead shead--plain" style={{marginTop:'var(--space-7)'}}><span className="u-eyebrow">How Adjustly helps</span>
             <h2>How we connect you with the right professional.</h2>
           </div>
-          <div className="steps" style={{marginTop:'24px'}}>
+          <div className="steps" style={{marginTop:'var(--space-5)'}}>
             {CONNECT.map(([t,d],i)=>(
               <div className="step" key={i}>
                 <div className="step__n">{String(i+1).padStart(2,'0')}</div>
@@ -127,7 +128,7 @@ function App(){
             <h2>Could appraisal apply to your claim?</h2>
           </div>
           <ul className="checklist checklist--2" style={{marginTop:'8px'}}>
-            {WHO.map((t,i)=>(<li key={i}><i data-lucide="user-check"></i><span>{t}</span></li>))}
+            {WHO.map((t,i)=>(<li key={i}><i data-lucide="user-check" aria-hidden="true"></i><span>{t}</span></li>))}
           </ul>
         </div>
       </section>
@@ -135,13 +136,13 @@ function App(){
       <section className="section section--tint">
         <div className="wrap--narrow">
           <div className="shead shead--plain"><span className="u-eyebrow">Common questions</span>
-            <h2>Damage appraisal, explained.</h2>
+            <h2>The appraisal process, explained.</h2>
           </div>
           <FaqAccordion items={FAQS.map(([q,a])=>({q,a}))} defaultOpen={[0]} />
-          <div className="discrow" style={{display:'grid',gap:'14px'}}>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
-            <DisclaimerCallout title="Educational, not legal advice">{A.COMPLIANCE.NO_GUARANTEE} Whether appraisal is available depends on your specific policy language.</DisclaimerCallout>
+          <div className="discrow discstack">
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
           </div>
+          <p className="discnote">Whether appraisal is available depends on your specific policy language.</p>
         </div>
       </section>
 

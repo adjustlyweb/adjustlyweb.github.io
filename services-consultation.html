@@ -34,9 +34,7 @@ const STEPS = [
 ];
 
 const WHO = [
-  'Homeowners who notice possible damage but aren\'t sure it\'s "claim-worthy"',
-  "Owners after a storm, leak, or other event who don't know if they have a covered loss",
-  'Anyone told by a contractor that they "might have a claim"',
+  "Owners who noticed damage and aren't sure what to do next.",
   'People who want to talk it through before contacting their insurer',
   'Property owners who simply want to understand their options first',
 ];
@@ -58,8 +56,8 @@ function App(){
       <section className="phero" id="top">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="services.html">Services</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Property Damage Consultation</span>
-          <h1>Not sure if you have damage? Let's talk it through.</h1>
+          <span className="phero__crumb"><a href="services.html">Services</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Property Damage Consultation</span>
+          <h1>Not sure where to start after damage? Let's help you get organized.</h1>
           <p className="phero__lead">A free, no-obligation conversation to help you get organized and understand your options before you decide what to do next. If it makes sense, we'll connect you with a licensed public adjusting firm in our Advocate network for a closer look.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap',margin:'4px 0 22px'}}>
             <Badge variant="accent" icon="gift">Free to property owners</Badge>
@@ -69,6 +67,7 @@ function App(){
             <Button variant="primary" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get free guidance</Button>
             <Button variant="secondary" size="lg" href="risk-assessment.html">Get a Free Risk Assessment</Button>
           </div>
+          <p className="discnote">{A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
         </div>
       </section>
 
@@ -89,7 +88,7 @@ function App(){
           <div className="shead shead--plain"><span className="u-eyebrow">How it works</span>
             <h2>From "is this anything?" to a clear next step.</h2>
           </div>
-          <div className="steps" style={{marginTop:'24px'}}>
+          <div className="steps" style={{marginTop:'var(--space-5)'}}>
             {STEPS.map(([t,d],i)=>(
               <div className="step" key={i}>
                 <div className="step__n">Step {String(i+1).padStart(2,'0')}</div>
@@ -107,7 +106,7 @@ function App(){
             <h2>Is a consultation right for you?</h2>
           </div>
           <ul className="checklist checklist--2" style={{marginTop:'8px'}}>
-            {WHO.map((t,i)=>(<li key={i}><i data-lucide="user-check"></i><span>{t}</span></li>))}
+            {WHO.map((t,i)=>(<li key={i}><i data-lucide="user-check" aria-hidden="true"></i><span>{t}</span></li>))}
           </ul>
         </div>
       </section>
@@ -118,9 +117,8 @@ function App(){
             <h2>Consultations, explained.</h2>
           </div>
           <FaqAccordion items={FAQS.map(([q,a])=>({q,a}))} defaultOpen={[0]} />
-          <div className="discrow" style={{display:'grid',gap:'14px'}}>
-            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
-            <DisclaimerCallout title="Educational, not legal advice">Adjustly does not sell insurance. {A.COMPLIANCE.NO_GUARANTEE}</DisclaimerCallout>
+          <div className="discrow discstack">
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
           </div>
         </div>
       </section>
