@@ -144,98 +144,58 @@ function Hero(){
   React.useEffect(()=>{ const t=setTimeout(()=>setOn(true),60); return ()=>clearTimeout(t); },[]);
   const r = (d, base='')=>({ className:`${base?base+' ':''}adj-reveal${on?' adj-reveal--on':''}`, 'data-delay':String(d) });
 
-  // Device/motion-aware hero background. Pure DOM/classList control (no React re-render):
-  //  • reduced-motion → residential still only, no video, no mp4 loaded
-  //  • ≤900px (mobile) → crossfade the two stills, never request an mp4
-  //  • >900px (desktop) → crossfade residential ↔ commercial video, loop, pause when tab hidden
+  // Hero background follows the Property type switch in the header (html[data-audience]):
+  //  • Residential (default) → kitchen video, looping   • Commercial → commercial video, looping
+  //  • ≤900px or reduced motion → the matching still only, no mp4 requested
+  //  Switching crossfades to the other clip; the hidden clip is paused. Pauses when the tab is hidden.
   React.useEffect(()=>{
     const RS=resStill.current, CS=comStill.current, RV=resVid.current, CV=comVid.current;
     if(!RS||!CS||!RV||!CV) return;
-    const FADE_STILL=800, HOLD_STILL=4000, VID_FADE=1000, TAIL=1.0; // TAIL = seconds before clip end
-    let timers=[], interval=null, desktopCleanup=null;
-    const clearTimers=()=>{ timers.forEach(clearTimeout); timers=[]; if(interval){clearInterval(interval); interval=null;} };
-
-    // Raise `inc` above `out` and fade it in; once covered, drop `out`. Only `inc` animates → no dip.
-    const swap=(inc,out,fadeMs)=>{
+    const FADE=900;
+    let timers=[];
+    const mode=()=>document.documentElement.getAttribute('data-audience')==='commercial'?'com':'res';
+    const play=v=>{ const p=v.play(); if(p&&p.catch)p.catch(()=>{}); };
+    const show=(inc,others)=>{                       // bring `inc` to the front, then drop the rest
       inc.classList.add('is-front','is-active');
-      timers.push(setTimeout(()=>{ if(out){ out.classList.remove('is-active','is-front'); } }, fadeMs));
+      others.forEach(o=>o.classList.remove('is-front'));
+      timers.push(setTimeout(()=>others.forEach(o=>o.classList.remove('is-active')), FADE));
     };
-    const reset=()=>{
-      clearTimers();
-      if(desktopCleanup){ desktopCleanup(); desktopCleanup=null; }
-      [RS,CS,RV,CV].forEach(el=>el.classList.remove('is-active','is-front'));
-      RS.classList.add('is-active','is-front');          // residential still is the resting base
-      [RV,CV].forEach(v=>{ try{ v.pause(); }catch(e){} });
-    };
-
-    const startMobile=()=>{
-      RV.removeAttribute('src'); CV.removeAttribute('src'); // guarantee zero mp4 network requests
-      let showingRes=true;
-      interval=setInterval(()=>{
-        if(document.hidden) return;
-        if(showingRes) swap(CS,RS,FADE_STILL); else swap(RS,CS,FADE_STILL);
-        showingRes=!showingRes;
-      }, HOLD_STILL+FADE_STILL);
-    };
-
-    const startDesktop=()=>{
-      RV.muted=true; CV.muted=true;
-      let switching=false;
-      const play=v=>{ const p=v.play(); if(p&&p.catch)p.catch(()=>{}); };
-      if(RV.getAttribute('src')!==VIDEO_RES) RV.src=VIDEO_RES;
-      const onResReady=()=>swap(RV,RS,VID_FADE);          // fade video in over the still once it paints
-      RV.addEventListener('playing', onResReady, {once:true});
-      RV.currentTime=0; play(RV);
-
-      const toCom=()=>{
-        if(switching || !RV.duration || RV.currentTime < RV.duration-TAIL) return;
-        switching=true;
-        if(CV.getAttribute('src')!==VIDEO_COM) CV.src=VIDEO_COM;
-        CV.currentTime=0; play(CV);
-        const go=()=>{ swap(CV,RV,VID_FADE);
-          timers.push(setTimeout(()=>{ try{RV.pause();RV.currentTime=0;}catch(e){} switching=false; }, VID_FADE)); };
-        if(CV.readyState>=2) go(); else CV.addEventListener('playing', go, {once:true});
-      };
-      const toRes=()=>{
-        if(switching || !CV.duration || CV.currentTime < CV.duration-TAIL) return;
-        switching=true;
-        RV.currentTime=0; play(RV);
-        swap(RV,CV,VID_FADE);
-        timers.push(setTimeout(()=>{ try{CV.pause();CV.currentTime=0;}catch(e){} switching=false; }, VID_FADE));
-      };
-      RV.addEventListener('timeupdate', toCom);
-      CV.addEventListener('timeupdate', toRes);
-      const onVis=()=>{ if(document.hidden){ try{RV.pause();}catch(e){} try{CV.pause();}catch(e){} }
-        else { play(CV.classList.contains('is-active')?CV:RV); } };
-      document.addEventListener('visibilitychange', onVis);
-      desktopCleanup=()=>{
-        RV.removeEventListener('timeupdate', toCom); CV.removeEventListener('timeupdate', toRes);
-        RV.removeEventListener('playing', onResReady); document.removeEventListener('visibilitychange', onVis);
-      };
-    };
-
     const reduceMQ=window.matchMedia('(prefers-reduced-motion: reduce)');
     const mobileMQ=window.matchMedia('(max-width: 900px)');
+    const stillOnly=()=>reduceMQ.matches||mobileMQ.matches;
+
     const apply=()=>{
-      reset();
-      if(reduceMQ.matches){ RV.removeAttribute('src'); CV.removeAttribute('src'); return; } // still only
-      if(mobileMQ.matches){ startMobile(); return; }
-      startDesktop();
+      timers.forEach(clearTimeout); timers=[];
+      const m=mode();
+      const still = m==='com'?CS:RS, vid = m==='com'?CV:RV, otherVid = m==='com'?RV:CV;
+      if(stillOnly()){
+        [RV,CV].forEach(v=>{ try{v.pause();}catch(e){} v.removeAttribute('src'); });
+        show(still,[RS,CS,RV,CV].filter(x=>x!==still));
+        return;
+      }
+      // Desktop: show the matching still at once, fade the video in when it starts playing.
+      if(!vid.classList.contains('is-active')) show(still,[RS,CS,otherVid].filter(x=>x!==still));
+      const src = m==='com'?VIDEO_COM:VIDEO_RES;
+      vid.loop=true; vid.muted=true;
+      if(vid.getAttribute('src')!==src) vid.src=src;
+      const reveal=()=>{ show(vid,[RS,CS,otherVid]); timers.push(setTimeout(()=>{ try{otherVid.pause();}catch(e){} },FADE)); };
+      if(!vid.paused && vid.readyState>=2) reveal(); else { vid.addEventListener('playing', reveal, {once:true}); play(vid); }
     };
     apply();
 
+    const obs=new MutationObserver(apply);
+    obs.observe(document.documentElement,{attributes:true,attributeFilter:['data-audience']});
+    const onVis=()=>{ const v=mode()==='com'?CV:RV; if(document.hidden){ try{RV.pause();CV.pause();}catch(e){} } else if(!stillOnly()) play(v); };
+    document.addEventListener('visibilitychange', onVis);
     let rt=null;
     const onResize=()=>{ clearTimeout(rt); rt=setTimeout(apply,200); };
     window.addEventListener('resize', onResize);
-    window.addEventListener('orientationchange', onResize);
     const mqChange=()=>apply();
     if(reduceMQ.addEventListener){ reduceMQ.addEventListener('change',mqChange); mobileMQ.addEventListener('change',mqChange); }
     return ()=>{
-      clearTimers();
-      if(desktopCleanup) desktopCleanup();
+      timers.forEach(clearTimeout); obs.disconnect(); clearTimeout(rt);
+      document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('resize', onResize);
-      window.removeEventListener('orientationchange', onResize);
-      clearTimeout(rt);
       if(reduceMQ.removeEventListener){ reduceMQ.removeEventListener('change',mqChange); mobileMQ.removeEventListener('change',mqChange); }
     };
   },[]);

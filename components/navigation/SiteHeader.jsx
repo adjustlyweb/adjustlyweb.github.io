@@ -209,6 +209,48 @@ html.adj-noscroll, html.adj-noscroll body { overflow: hidden; }
 
 .adj-ico { display: inline-flex; line-height: 0; }
 
+/* ===== Commercial theme (Dan, 2026-12-12) =====
+   Residential is the site's normal look. Choosing Commercial re-tones every page that uses the brand
+   tokens: slate-teal instead of navy, deep teal buttons, brass accents. */
+html[data-audience="commercial"] {
+  --navy-900: #0D1B22; --navy-800: #11232B; --navy-700: #183039; --navy-600: #224350;
+  --blue-600: #1C6A65; --blue-500: #23807A; --blue-400: #2E968F;
+  --sky-500: #C99A3A; --sky-300: #E3C47E;
+  --ice-200: #DDEBE8; --ice-100: #EDF5F3;
+  --text-on-inverse-muted: #B6C7C8; --border-on-inverse: #2B4A52;
+  --accent: var(--sky-500); --focus-ring: var(--blue-600);
+}
+html[data-audience="commercial"] .adj-util { background: linear-gradient(90deg, #08151B 0%, var(--navy-900) 45%, var(--navy-700) 100%);
+  border-bottom-color: rgba(201,154,58,.28); }
+html[data-audience="commercial"] .adj-util::after { background: linear-gradient(90deg, transparent, rgba(227,196,126,.6), transparent); }
+html[data-audience="commercial"] .adj-hcta { background: linear-gradient(180deg, #2C958E 0%, var(--blue-500) 48%, #18625D 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(8,21,27,.3), 0 1px 2px rgba(8,21,27,.25), 0 8px 18px -8px rgba(24,98,93,.75); }
+html[data-audience="commercial"] .adj-header { box-shadow: 0 1px 0 var(--line-200), inset 0 -2px 0 rgba(201,154,58,.55); }
+html[data-audience="commercial"] .adj-mega__feature { background: radial-gradient(120% 90% at 100% 0%, rgba(201,154,58,.30) 0%, transparent 55%), linear-gradient(160deg, var(--navy-600) 0%, var(--navy-900) 100%); }
+html[data-audience="commercial"] .adj-aud__opt[aria-pressed="true"] .adj-ico svg { color: #A87A22; }
+html[data-audience="commercial"] .adj-header__trigger:hover, html[data-audience="commercial"] .adj-header__navitem--open > .adj-header__trigger {
+  background: linear-gradient(180deg, #F3F9F8 0%, var(--ice-100) 100%); box-shadow: inset 0 0 0 1px rgba(35,128,122,.16), 0 1px 2px rgba(8,21,27,.06); }
+
+/* Business view ribbon under the header */
+.adj-combar { position: relative; z-index: 1; color: #fff; font-family: var(--font-sans);
+  background: linear-gradient(90deg, var(--navy-700) 0%, var(--navy-600) 60%, #2A5A5E 100%); box-shadow: inset 0 1px 0 rgba(227,196,126,.25); }
+.adj-combar__bar { max-width: var(--container-wide); margin-inline: auto; padding: 10px var(--gutter); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.adj-combar__badge { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: #1B1405; background: linear-gradient(180deg, #EBCB86, #C99A3A); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+.adj-combar__badge .adj-ico svg { width: 14px; height: 14px; }
+.adj-combar__text { font-size: 14px; color: #D9E4E4; flex: 1; min-width: 220px; }
+.adj-combar__links { display: inline-flex; align-items: center; gap: 16px; }
+.adj-combar a, .adj-combar button { display: inline-flex; align-items: center; gap: 5px; font: 600 13.5px var(--font-sans); color: #fff; text-decoration: none;
+  background: none; border: 0; padding: 6px 0; cursor: pointer; }
+.adj-combar a:hover, .adj-combar button:hover { color: #E3C47E; text-decoration: underline; text-underline-offset: 3px; }
+.adj-combar button { color: #B6C7C8; }
+.adj-combar a:focus-visible, .adj-combar button:focus-visible { outline: 2px solid #E3C47E; outline-offset: 2px; border-radius: 4px; }
+.adj-combar .adj-ico svg { width: 15px; height: 15px; }
+@media (max-width: 560px) { .adj-combar__text, .adj-combar button { display: none; } .adj-combar__bar { padding: 8px 12px; gap: 10px; flex-wrap: nowrap; } .adj-combar__links { margin-left: auto; gap: 12px; white-space: nowrap; } }
+@media print { .adj-combar { display: none !important; } }
+html.adj-retheme body, html.adj-retheme body * { transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease, fill 350ms ease !important; }
+@media (prefers-reduced-motion: reduce) { html.adj-retheme body, html.adj-retheme body * { transition: none !important; } }
+
 @media (max-width: 1180px) {
   .adj-header__tag { display: none; }
   .adj-header__trigger, .adj-header__link { padding: 0 11px; font-size: 14.5px; }
@@ -265,7 +307,12 @@ function readAudience() {
 // Saves the visitor's property type. html[data-audience] is a CSS hook pages can use to tailor content.
 function saveAudience(v) {
   try { if (v) localStorage.setItem(AUD_KEY, v); else localStorage.removeItem(AUD_KEY); } catch (e) {}
-  try { if (v) document.documentElement.setAttribute('data-audience', v); else document.documentElement.removeAttribute('data-audience'); } catch (e) {}
+  try {
+    const root = document.documentElement;
+    root.classList.add('adj-retheme'); // brief cross-fade while the colors change
+    if (v) root.setAttribute('data-audience', v); else root.removeAttribute('data-audience');
+    setTimeout(() => root.classList.remove('adj-retheme'), 450);
+  } catch (e) {}
 }
 
 // Lucide replaces <i> with <svg>; keep that outside React's reconciliation.
@@ -273,22 +320,21 @@ function Ico({ name }) {
   return h('span', { className: 'adj-ico', 'aria-hidden': 'true', dangerouslySetInnerHTML: { __html: '<i data-lucide="' + name + '"></i>' } });
 }
 
-// Two toggle buttons (aria-pressed), not radios: choosing can change page, so nothing happens on arrow keys.
+// Two toggle buttons (aria-pressed). Choosing Commercial re-themes the whole site (see the commercial theme CSS).
 function AudienceSwitch({ value, onChange, idBase, labelId }) {
   const opts = [
     { v: 'residential', label: 'Residential', icon: 'house' },
     { v: 'commercial', label: 'Commercial', icon: 'building-2' },
   ];
+  const cur = value || 'residential'; // Residential is the site's normal look.
   return h('div', { className: 'adj-audwrap' },
-    h('div', { className: 'adj-aud', role: 'group', 'aria-labelledby': labelId, 'data-value': value || 'none' },
+    h('div', { className: 'adj-aud', role: 'group', 'aria-labelledby': labelId, 'data-value': cur },
       h('span', { className: 'adj-aud__thumb', 'aria-hidden': 'true' }),
       opts.map((o) => h('button', {
         key: o.v, id: idBase + '-' + o.v, type: 'button', className: 'adj-aud__opt',
-        'aria-pressed': value === o.v ? 'true' : 'false',
-        onClick: () => { if (value !== o.v) onChange(o.v); },
-      }, h(Ico, { name: o.icon }), o.label))),
-    h('button', { type: 'button', className: 'adj-aud__clear', hidden: !value, 'aria-label': 'Show both property types',
-      title: 'Show both', onClick: () => { onChange(''); setTimeout(() => { const b = document.getElementById(idBase + '-residential'); if (b) b.focus(); }, 0); } }, h(Ico, { name: 'x' })));
+        'aria-pressed': cur === o.v ? 'true' : 'false',
+        onClick: () => { if (cur !== o.v) onChange(o.v); },
+      }, h(Ico, { name: o.icon }), o.label))));
 }
 
 function currentPage() { return (location.pathname.split('/').pop() || 'index.html').toLowerCase(); }
@@ -361,15 +407,13 @@ export function SiteHeader({
     }
   }, [drawer]);
 
-  // Choosing a property type re-tailors the menus and button in place. It only changes page from the
-  // home page, Who We Serve, or the other audience page, so nobody loses the article they were reading.
+  // Choosing a property type re-themes the site in place (colors, menus, button, business ribbon).
+  // Only the Residential and Commercial pages swap to each other, since their content is audience-specific.
   const chooseAudience = (v) => {
     setAudience(v);
     saveAudience(v);
     const target = AUD_PAGES[v];
-    const hub = page === 'index.html' || page === 'who-we-serve.html' || page === 'residential.html' || page === 'commercial.html';
-    if (target && hub && page !== target) window.location.href = target;
-    else if (!v && (page === 'residential.html' || page === 'commercial.html')) window.location.href = 'who-we-serve.html';
+    if (target && (page === 'residential.html' || page === 'commercial.html') && page !== target) window.location.href = target;
   };
 
   // Hover intent: a short delay before opening (instant when switching between open menus).
@@ -467,6 +511,14 @@ export function SiteHeader({
         h('a', { className: 'adj-hcta', href: cta.href }, cta.label, h(Ico, { name: 'arrow-right' })),
         h('button', { ref: burgerRef, type: 'button', className: 'adj-header__burger', 'aria-label': 'Open menu', 'aria-expanded': drawer ? 'true' : 'false',
           'aria-controls': 'adj-drawer', onClick: () => setDrawer(true) }, h('span', { 'aria-hidden': 'true' })))),
+    // ---- Business view ribbon (Commercial only) ----
+    audience === 'commercial' ? h('div', { className: 'adj-combar', role: 'region', 'aria-label': 'Business view' },
+      h('div', { className: 'adj-combar__bar' },
+        h('span', { className: 'adj-combar__badge' }, h(Ico, { name: 'building-2' }), 'Business view'),
+        h('span', { className: 'adj-combar__text' }, 'Commercial property, inventory and business-interruption claims.'),
+        h('span', { className: 'adj-combar__links' },
+          page !== 'commercial.html' ? h('a', { href: 'commercial.html' }, 'Commercial help', h(Ico, { name: 'arrow-right' })) : null,
+          h('button', { type: 'button', onClick: () => chooseAudience('residential') }, 'Switch to residential')))) : null,
     // ---- Mobile drawer ----
     h('div', { id: 'adj-drawer', className: 'adj-drawer' + (drawer ? ' adj-drawer--open' : ''), 'aria-hidden': drawer ? 'false' : 'true' },
       h('div', { className: 'adj-drawer__scrim', onClick: () => { setDrawer(false); if (burgerRef.current) burgerRef.current.focus(); } }),
