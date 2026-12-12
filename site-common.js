@@ -123,9 +123,9 @@ window.ADJUSTLY_REF = (function () {
     if (!d.querySelector('link[data-ud]')) {
       // Parser-inserted while the page is loading, so it blocks first paint (no layout jump) and still lands after
       // the component CSS the bundle injected. Falls back to appending when the document is already parsed.
-      if (d.readyState === 'loading') d.write('<link rel="stylesheet" href="./ui-depth.css?v=2" data-ud>');
+      if (d.readyState === 'loading') d.write('<link rel="stylesheet" href="./ui-depth.css?v=4" data-ud>');
       if (!d.querySelector('link[data-ud]')) {
-        var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = './ui-depth.css?v=2'; l.setAttribute('data-ud', '');
+        var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = './ui-depth.css?v=4'; l.setAttribute('data-ud', '');
         d.head.appendChild(l);
       }
     }
@@ -182,8 +182,16 @@ window.ADJUSTLY_REF = (function () {
       if (v !== lastStick) { lastStick = v; root.style.setProperty('--ud-stick', v); }
     }
     var sq = false;
+    function catchUp() { // reveal anything an instant jump scrolled past (scroll restore, scrollbar drag, slow device)
+      var vh = window.innerHeight || 800;
+      Array.prototype.forEach.call(d.querySelectorAll('.ud-rv:not(.ud-in)'), function (el) {
+        if (el.getBoundingClientRect().top < vh) reveal(el);
+      });
+    }
+    var st = 0;
     window.addEventListener('scroll', function () {
-      if (sq) return; sq = true; requestAnimationFrame(function () { sq = false; stick(); });
+      if (!sq) { sq = true; requestAnimationFrame(function () { sq = false; stick(); }); }
+      clearTimeout(st); st = setTimeout(catchUp, 140);
     }, { passive: true });
     var queued = false;
     function queue() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; scan(); }); }
