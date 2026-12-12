@@ -2,11 +2,55 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Apply to join the Adjustly advocate network — as a claim referral advocate, a contractor advocate, or both.">
+<meta name="description" content="Join the Adjustly Advocate network: licensed public adjusting firms and vetted, insured contractors who help property owners after damage. See how contractors earn referral fees, how Adjustly is paid, and what it takes to join.">
 <title>Become an Advocate — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
 <script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  /* Advocate type cards (same card language as who-we-serve .audcard) */
+  .advcard { background: var(--surface-card); border: var(--border-1); border-radius: var(--radius-lg); padding: clamp(24px,2.4vw,34px); display: flex; flex-direction: column; box-shadow: var(--shadow-sm); }
+  .advcard__icon { width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--navy-700); border-radius: var(--radius-sm); color: var(--navy-700); background: var(--ice-100); margin-bottom: 16px; }
+  .advcard__icon svg { width: 26px; height: 26px; }
+  .advcard h3 { margin: 0 0 8px; }
+  .advcard p { color: var(--slate-600); font-size: var(--fs-base); line-height: 1.55; margin: 0 0 12px; }
+  .advcard p:last-child { margin-bottom: 0; }
+
+  /* Numbered benefits (same rule language as the About/Home .step pattern) */
+  .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px,3vw,40px); }
+  @media (max-width: 760px){ .benefits { grid-template-columns: 1fr; } }
+  .benefit { padding-top: 18px; border-top: 2px solid var(--sky-300); }
+  .benefit__n { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--blue-500); letter-spacing: 0.08em; }
+  .benefit h3 { font-size: var(--fs-h5); margin: 6px 0 8px; }
+  .benefit p { color: var(--slate-600); font-size: var(--fs-base); line-height: 1.6; margin: 0 0 10px; }
+  .fineprint { color: var(--slate-600); font-size: var(--fs-sm); line-height: 1.55; max-width: 70ch; margin: 22px 0 0; }
+
+  /* "Who pays Adjustly" table */
+  .revtable { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface-card);
+    border: var(--border-1); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+  .revtable caption { caption-side: top; text-align: left; padding: 0 0 12px; font-family: var(--font-mono);
+    font-size: var(--fs-xs); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--blue-700); }
+  .revtable thead th { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 500; color: var(--slate-600); text-align: left; padding: 16px 22px; border-bottom: 2px solid var(--sky-300); background: var(--surface-tint); }
+  .revtable tbody th, .revtable tbody td { text-align: left; vertical-align: top; padding: 18px 22px; line-height: 1.55; }
+  .revtable tbody tr + tr th, .revtable tbody tr + tr td { border-top: 1px solid var(--slate-200); }
+  .revtable tbody th { font-family: var(--font-sans); font-weight: 600; color: var(--navy-700); font-size: var(--fs-base); width: 32%; }
+  .revtable tbody th svg { width: 18px; height: 18px; color: var(--blue-500); vertical-align: -3px; margin-right: 8px; }
+  .revtable tbody td { color: var(--slate-600); font-size: var(--fs-base); }
+  /* 375px: each row becomes a card; column names move into small labels */
+  @media (max-width: 640px){
+    .revtable, .revtable caption, .revtable tbody, .revtable tr, .revtable th, .revtable td { display: block; width: auto; }
+    .revtable { background: transparent; border: 0; box-shadow: none; border-radius: 0; }
+    .revtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .revtable tbody tr { background: var(--surface-card); border: var(--border-1); border-top: 2px solid var(--sky-300);
+      border-radius: var(--radius-md); padding: 4px 0; margin-bottom: 12px; }
+    .revtable tbody tr + tr th, .revtable tbody tr + tr td { border-top: 0; }
+    .revtable tbody th, .revtable tbody td { padding: 10px 18px; width: auto; }
+    .revtable tbody th::before, .revtable tbody td::before { content: attr(data-label); display: block; font-family: var(--font-mono);
+      font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate-600); margin-bottom: 4px; }
+  }
+  .disc-stack { display: grid; gap: 14px; }
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -16,15 +60,24 @@
 <script src="./_ds_bundle.js"></script>
 <script src="./site-common.js"></script>
 <script type="text/babel">
-const { SiteHeader, SiteFooter, Badge, Button, Field } = window.AdjustlyDesignSystem_e51731;
+const { SiteHeader, SiteFooter, Badge, Button, Field, DisclaimerCallout } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
 
 const STATES = ['','Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
 const TRADES = ['Emergency water mitigation','Fire & smoke restoration','Mold remediation','Board-up & tarping','Roofing','Plumbing','Electrical','HVAC','General contracting / rebuild','Tree removal','Other'];
+// NOTE: `label` is submitted as the "Applying as" value (hidden input below) — keep the labels unchanged
+// so the backend sheet stays consistent. Only the `sub` descriptions were updated (compliance rewrite 2026-12-12).
 const TYPES = [
-  { key:'claim', label:'Claim Referral Advocate', sub:'You meet property owners with damage and refer their claims to us (claim referral & claim prep).' },
-  { key:'contractor', label:'Contractor Advocate', sub:'Emergency services and permanent-repair trades who want work from our network.' },
-  { key:'both', label:'Both', sub:'You refer claims and you are also a contractor.' },
+  { key:'claim', label:'Claim Referral Advocate', sub:'You meet property owners with damage and refer them to Adjustly, so we can connect them with a licensed public adjusting firm.' },
+  { key:'contractor', label:'Contractor Advocate', sub:'Emergency service and repair contractors who want to refer owners and receive job opportunities through our network.' },
+  { key:'both', label:'Both', sub:'You refer property owners to Adjustly and you are also a contractor.' },
+];
+
+// "Who pays Adjustly" — from the attorney-reviewed model (Don Martin, 12/12/2026). Wording kept close to the source.
+const REVENUE = [
+  ['briefcase','Public adjusting firms','Business generated through Adjustly’s marketing, networking, lead generation and claim preparation services that do not require licensing'],
+  ['siren','Emergency service contractors','Emergency service jobs secured through Adjustly’s marketing, networking and lead generation'],
+  ['hammer','Repair contractors','Repair or reconstruction jobs secured through Adjustly’s marketing, networking and lead generation'],
 ];
 
 function Checks({ legend, name, items, required }){
@@ -64,7 +117,7 @@ function ApplicationForm(){
         success:'Thank you — your application was received. Our team reviews every application personally and will follow up by email.',
         onSuccess:()=>setDone(true) }); }}>
       <div className="adj-leadform__eyebrow"><i data-lucide="user-plus" aria-hidden="true"></i>Advocate application</div>
-      <h3 className="adj-leadform__title">Apply to join the network</h3>
+      <h3 className="adj-leadform__title">Apply to join the Advocate network</h3>
       <p className="adj-leadform__sub">Choose how you'd like to work with us. It takes about three minutes.</p>
 
       <div className="adj-toggle" role="group" aria-label="Advocate type">
@@ -92,7 +145,7 @@ function ApplicationForm(){
         <div className="adj-span2"><Field label="Website or social link" name="website_url" optional placeholder="https://" /></div>
 
         <div hidden={!showClaim} className="adj-span2" style={{display: showClaim ? 'contents' : undefined}}>
-          <p className="adj-formsec">Claim referral advocate</p>
+          <p className="adj-formsec">Property owner referrals</p>
           <div className="adj-span2"><Field label="How do you come into contact with property owners who have damage?" name="contact_method" as="textarea" required placeholder="e.g. I'm a roofer and see storm damage daily; I'm a property manager…" /></div>
           <div className="adj-span2"><Field label="Areas you cover (states, counties or cities)" name="claim_areas" required placeholder="e.g. Bucks & Montgomery County, PA" /></div>
           <Field label="Insurance-related licenses you hold" name="licenses_held" optional placeholder="e.g. adjuster, agent, contractor — or none" />
@@ -100,7 +153,7 @@ function ApplicationForm(){
         </div>
 
         <div hidden={!showContractor} className="adj-span2" style={{display: showContractor ? 'contents' : undefined}}>
-          <p className="adj-formsec">Contractor advocate</p>
+          <p className="adj-formsec">Contractor Advocate</p>
           <Checks legend="Trades / services you provide" name="trades" items={TRADES} required />
           <div className="adj-span2"><Field label="Service area (counties, cities or ZIP codes)" name="service_area" required placeholder="e.g. Bucks, Montgomery and Philadelphia counties" /></div>
           <Field label="24/7 emergency response?" name="emergency_247" as="select" required options={['','Yes','No','Some services']} />
@@ -125,10 +178,29 @@ function ApplicationForm(){
 
       <div className="adj-leadform__actions">
         <Button type="submit" variant="primary" size="lg" fullWidth icon="arrow-right" iconPosition="right">Submit application</Button>
-        <p className="adj-leadform__note">Applying is free and creates no obligation. Approved advocates receive next steps by email.</p>
+        <p className="adj-leadform__note">Applying is free and creates no obligation. Approved Advocates receive next steps and a written agreement by email.</p>
       </div>
       {done && <p className="adj-leadform__note" style={{marginTop:'6px'}}>You can close this page, or <a href="index.html">return home</a>.</p>}
     </form>
+  );
+}
+
+function RevenueTable(){
+  return (
+    <table className="revtable">
+      <caption>Who pays Adjustly, and for what</caption>
+      <thead>
+        <tr><th scope="col">Who pays Adjustly</th><th scope="col">What generates compensation</th></tr>
+      </thead>
+      <tbody>
+        {REVENUE.map((r,i)=>(
+          <tr key={i}>
+            <th scope="row" data-label="Who pays Adjustly"><i data-lucide={r[0]} aria-hidden="true"></i>{r[1]}</th>
+            <td data-label="What generates compensation">{r[2]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 
@@ -142,29 +214,114 @@ function App(){
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner" style={{display:'block'}}>
           <span className="phero__crumb"><a href="index.html">Home</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Become an Advocate</span>
-          <h1>Become an Adjustly advocate.</h1>
-          <p className="phero__lead">Property owners deserve experienced people on their side. If you meet owners dealing with damage, or you're a contractor who does right by them, we'd like to work with you.</p>
+          <h1>Join the Adjustly Advocate network.</h1>
+          <p className="phero__lead">Adjustly connects property owners with licensed public adjusting firms and with vetted, insured contractors after damage. If you're a licensed public adjusting firm, or a contractor who does right by property owners, we'd like to work with you.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
-            <Badge variant="accent" icon="users">Claim referral advocates</Badge>
-            <Badge variant="brand" icon="hammer">Contractor advocates</Badge>
+            <Badge variant="accent" icon="briefcase">Public Adjusting Advocates</Badge>
+            <Badge variant="brand" icon="hammer">Contractor Advocates</Badge>
           </div>
         </div>
       </section>
 
       <section className="section">
+        <div className="wrap">
+          <div className="shead shead--plain"><span className="u-eyebrow">The Advocate network</span>
+            <h2>Two kinds of Advocates, one goal: helping owners after damage.</h2>
+            <p>Adjustly's role is guidance, marketing, claim preparation and referrals. Adjustly does not file, handle, adjust or negotiate insurance claims, and does not perform public adjusting services. That work belongs to the licensed firms in the network.</p>
+          </div>
+          <div className="grid grid-2" style={{marginTop:'8px'}}>
+            <div className="advcard">
+              <span className="advcard__icon"><i data-lucide="briefcase" aria-hidden="true"></i></span>
+              <h3>Public Adjusting Advocates</h3>
+              <p>Independent, licensed public adjusting firms. When Adjustly connects a residential or commercial policyholder with a firm, the firm works directly with the policyholder and handles all public adjusting services.</p>
+              <p>Adjustly helps the owner get organized first (photos, documents, receipts and the basic facts of the loss), so the firm can take it from there.</p>
+            </div>
+            <div className="advcard">
+              <span className="advcard__icon"><i data-lucide="hammer" aria-hidden="true"></i></span>
+              <h3>Contractor Advocates</h3>
+              <p>Independent, vetted, insured emergency service providers and repair contractors. When Adjustly connects a property owner with a Contractor Advocate, the contractor does the work directly for the owner, under the contractor's own agreement.</p>
+              <p>Contractor Advocates can also introduce property owners to Adjustly when they need help with an insurance claim.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tint" id="why-contractors">
+        <div className="wrap">
+          <div className="shead shead--plain"><span className="u-eyebrow">For contractors</span>
+            <h2>Why contractors join the Adjustly Advocate network.</h2>
+          </div>
+          <div className="benefits">
+            <div className="benefit">
+              <span className="benefit__n">01</span>
+              <h3>Earn referral fees on qualifying referrals</h3>
+              <p>When an approved Contractor Advocate introduces a property owner to Adjustly, and the referral results in a claim filed with the assistance of a Public Adjusting Advocate, Adjustly pays the Contractor Advocate a Claim Prep &amp; Lead Generation fee.</p>
+            </div>
+            <div className="benefit">
+              <span className="benefit__n">02</span>
+              <h3>Gain exposure and access to more jobs</h3>
+              <p>Approved Contractor Advocates can receive emergency service and repair opportunities through Adjustly's marketing and lead generation. When Adjustly helps a contractor secure a job, the contractor pays Adjustly an agreed lead generation and marketing fee.</p>
+            </div>
+          </div>
+          <p className="fineprint">Fee terms are set out in each Advocate's written agreement with Adjustly. Property owners never pay Adjustly; any fee for claim representation or repair work is set in the owner's own written agreement with the firm or contractor.</p>
+        </div>
+      </section>
+
+      <section className="section" id="requirements">
+        <div className="wrap split">
+          <div className="split__aside">
+            <span className="u-eyebrow">Requirements to join</span>
+            <h2 style={{marginTop:'8px'}}>What we confirm before you join.</h2>
+            <p>Every Advocate is reviewed before approval. Licenses, insurance and bonds are confirmed at onboarding. After that, each Advocate is responsible for keeping them current. Adjustly does not provide ongoing oversight.</p>
+          </div>
+          <div>
+            <h3 style={{fontSize:'var(--fs-h5)',margin:'0 0 14px'}}>Contractor Advocates</h3>
+            <ul className="checklist">
+              <li><i data-lucide="check"></i><span><strong>Licensing or registration</strong> where your state or municipality requires it.</span></li>
+              <li><i data-lucide="check"></i><span><strong>Insurance</strong> appropriate to your trade, and <strong>bonding</strong> where required.</span></li>
+              <li><i data-lucide="check"></i><span><strong>Consumer protection compliance.</strong> To join, contractors must comply with applicable home improvement consumer protection laws, including Pennsylvania's Home Improvement Consumer Protection Act (73 P.S. § 517.1 et seq.).</span></li>
+            </ul>
+            <h3 style={{fontSize:'var(--fs-h5)',margin:'28px 0 14px'}}>Public Adjusting Advocates</h3>
+            <ul className="checklist">
+              <li><i data-lucide="check"></i><span><strong>A current public adjuster license and bond</strong> in each state where the firm works.</span></li>
+              <li><i data-lucide="check"></i><span>Public adjusting firms interested in joining can <a href="contact.html">contact us</a> to start the conversation.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tint" id="revenue">
+        <div className="wrap wrap--text">
+          <div className="shead shead--plain"><span className="u-eyebrow">Transparency</span>
+            <h2>How Adjustly earns revenue.</h2>
+            <p>Adjustly's help is free for property owners. Adjustly is paid by the public adjusting firms and contractors in its network.</p>
+          </div>
+          <RevenueTable />
+          <p className="fineprint">Separately, Adjustly pays approved Contractor Advocates a Claim Prep &amp; Lead Generation fee on qualifying referrals, as described above. Fee terms are set out in each Advocate's written agreement.</p>
+        </div>
+      </section>
+
+      <section className="section" id="how-it-works">
         <div className="wrap split">
           <div className="split__aside">
             <span className="u-eyebrow">How it works</span>
             <h2 style={{marginTop:'8px'}}>Apply, get approved, start helping owners.</h2>
             <ul className="checklist" style={{marginTop:'18px'}}>
               <li><i data-lucide="file-text"></i><span><strong>Apply</strong> — tell us who you are and how you work with property owners.</span></li>
-              <li><i data-lucide="search-check"></i><span><strong>Review</strong> — our team reviews every application personally.</span></li>
-              <li><i data-lucide="pen-line"></i><span><strong>Agreement</strong> — approved advocates receive an agreement to review and sign.</span></li>
+              <li><i data-lucide="search-check"></i><span><strong>Review</strong> — our team reviews every application personally and confirms licensing (where required), insurance and bonding.</span></li>
+              <li><i data-lucide="pen-line"></i><span><strong>Agreement</strong> — approved Advocates receive a written agreement, including fee terms, to review and sign.</span></li>
               <li><i data-lucide="handshake"></i><span><strong>Get started</strong> — you'll receive your own referral link and a short guide to working with us.</span></li>
             </ul>
-            <p style={{marginTop:'18px'}}>Questions first? <a href="contact.html">Contact us</a>.</p>
+            <p style={{marginTop:'18px'}}>Public adjusting firm, or questions first? <a href="contact.html">Contact us</a>.</p>
           </div>
           <div><ApplicationForm /></div>
+        </div>
+        <div className="wrap">
+          <div className="discrow disc-stack" style={{marginInline:'auto'}}>
+            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
+            <DisclaimerCallout title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2}</DisclaimerCallout>
+            <p className="fineprint" style={{margin:'4px 0 0'}}>See all <a href={A.COMPLIANCE.DISCLOSURES_HREF}>disclosures</a>.</p>
+          </div>
         </div>
       </section>
 

@@ -127,9 +127,9 @@ window.ADJUSTLY = (function () {
       { label: 'Free Claim Settlement Audit', href: 'settlement-audit.html' },
     ] },
     { label: 'Services', href: 'services.html', children: [
-      { label: 'Public Adjusting', href: 'services-public-adjusting.html' },
-      { label: 'Damage Appraisal', href: 'services-damage-appraisal.html' },
-      { label: 'Umpire Services', href: 'services-umpire.html' },
+      { label: 'Public Adjusting Firms', href: 'services-public-adjusting.html' },
+      { label: 'Appraisal Professionals', href: 'services-damage-appraisal.html' },
+      { label: 'Umpires', href: 'services-umpire.html' },
       { label: 'Property Damage Consultation', href: 'services-consultation.html' },
       { label: 'Claim Review', href: 'services-claim-review.html' },
       { label: 'Commercial Claims', href: 'services-commercial.html' },
@@ -138,7 +138,7 @@ window.ADJUSTLY = (function () {
       { label: 'Residential', href: 'residential.html' },
       { label: 'Commercial', href: 'commercial.html' },
     ] },
-    { label: 'Partner Network', href: 'home-services-partners.html' },
+    { label: 'Contractors', href: 'home-services-partners.html' },
     { label: 'Education Center', href: 'education.html' },
     { label: 'About', href: 'about.html' },
     { label: 'FAQ', href: 'faq.html' },
@@ -164,12 +164,26 @@ window.ADJUSTLY = (function () {
     verifyUrl: 'https://www.insurance.pa.gov',
   };
 
+  // ---- Compliance text (attorney position, Don Martin email 2026-12-12). ONE source of truth:
+  //      footer, disclosures.html and page callouts all read these. Change wording here only. ----
+  var COMPLIANCE = {
+    ROLE: 'Adjustly is a lead generation, marketing and advertising company. We connect property owners with independent, licensed public adjusting firms and with vetted, insured contractors. Adjustly does not file, handle, adjust or negotiate insurance claims, and does not perform public adjusting services. Claim representation is provided only by the licensed public adjusting firm you choose; emergency services and repairs are performed directly by the contractor you hire.',
+    D1_TITLE: 'About the public adjusting firms in our network',
+    D1: 'Public Adjusting Advocates are independent, licensed public adjusting firms, not Adjustly employees or agents. Adjustly confirmed each firm\u2019s public adjuster licensing and bonding at the time the firm joined our Advocate network. Adjustly does not provide ongoing oversight of these qualifications and is not liable if a firm does not maintain its license or bond after that time. Before signing any contract, you can verify a public adjuster\u2019s current license with your state insurance department.',
+    D2_TITLE: 'About the contractors in our network',
+    D2: 'Contractor Advocates are independent businesses, not Adjustly employees or agents. Adjustly confirmed each contractor\u2019s licensing (where required), insurance and bonding at the time the contractor joined our Advocate network, and requires every Contractor Advocate to comply with applicable home improvement consumer protection laws, including Pennsylvania\u2019s Home Improvement Consumer Protection Act. Adjustly does not provide ongoing oversight of these qualifications and is not liable if a contractor does not maintain them after that time. Any contract, work and payment are between you and the contractor.',
+    PAYMENT_TITLE: 'How Adjustly is paid',
+    PAYMENT: 'Adjustly\u2019s help is free for property owners. We are paid by the public adjusting firms and contractors in our network, for marketing, lead generation and claim preparation services, never by you. Any fee for claim representation or repair work is set in your own written agreement with that firm or contractor.',
+    NO_GUARANTEE: 'Content on this site is educational and is not legal advice. Adjustly does not guarantee any claim or repair outcome.',
+    DISCLOSURES_HREF: 'disclosures.html',
+  };
+
   // ---- Form backend: Google Apps Script web app owned by adjustlyweb@gmail.com ----
   // Every form posts here; rows land in the "Adjustly Website Forms" Google Sheet.
   // The URL is public by design (it only accepts form submissions). Source: ../apps-script/Code.gs
   var FORMS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz3RexJBnNaFnkrAODa8VTMk93kIJKZyjyaOTu57SGKXhssZiS3HFwxPHNjBQt8DGvK/exec';
 
-  var DEFAULT_SUCCESS = 'Thank you — a licensed public adjuster will review your request and reach out. No cost, no obligation.';
+  var DEFAULT_SUCCESS = 'Thank you — someone from our Advocate network will review your request and reach out. No cost, no obligation.';
   var MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
   var MAX_IMAGE_EDGE = 1600;
 
@@ -367,6 +381,7 @@ window.ADJUSTLY = (function () {
   return {
     NAV: NAV, LOGO_NAVY: LOGO_NAVY, LOGO_WHITE: LOGO_WHITE, MARK: MARK, MARK_WHITE: MARK_WHITE,
     PHONE: PHONE, EMAIL: EMAIL, CTA: CTA, LICENSE: LICENSE, FORMS_ENDPOINT: FORMS_ENDPOINT,
+    COMPLIANCE: COMPLIANCE,
     submitLead: submitLead,
   };
 })();

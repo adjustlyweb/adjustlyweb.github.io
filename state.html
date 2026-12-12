@@ -4,16 +4,18 @@
   STATE PAGE TEMPLATE — duplicate this file once per state.
   Find/replace the [STATE] token with the state name
   (e.g. "Pennsylvania") and rename the file (e.g. pennsylvania.html).
-  Confirm licensure before publishing any state where [STATES_SERVED]
-  does not include it — do NOT imply licensure where it doesn't exist.
+  Confirm a licensed public adjusting firm in the Advocate network serves
+  the state before publishing any state where [STATES_SERVED] does not
+  include it. Do NOT imply Adjustly licensure, or network coverage that
+  doesn't exist.
   Keep <meta name="robots" content="noindex, nofollow"> until launch.
   ============================================================
 -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Public adjusters and property damage advocates serving [STATE] property owners. We represent owners — not insurance companies — before, during, and after a claim. Free, no-obligation reviews.">
-<title>Public Adjusters in [STATE] — Property Damage Advocates — Adjustly</title>
+<meta name="description" content="After property damage in [STATE], Adjustly connects property owners with licensed public adjusting firms and vetted contractors in our Advocate network. The firm represents you, never the insurer. Free, no obligation.">
+<title>Find a Licensed Public Adjusting Firm in [STATE] — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
 <script src="https://unpkg.com/lucide@latest"></script>
@@ -56,15 +58,15 @@ function App(){
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
           <span className="phero__crumb"><a href="coverage-map.html">Where We Help</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> [STATE]</span>
-          <h1>[STATE] Property Damage Advocates.</h1>
-          <p className="phero__lead">When property damage strikes in [STATE], you don't have to face your insurance company alone. Adjustly represents [STATE] property owners — never insurers — before, during, and after a claim, with a free, no-obligation review to start.</p>
+          <h1>[STATE] Property Damage Help.</h1>
+          <p className="phero__lead">When property damage strikes in [STATE], you don't have to face your insurance company alone. Adjustly connects [STATE] property owners with licensed public adjusting firms in our Advocate network — firms that represent owners, never insurers — and with vetted contractors when repairs are needed. Getting connected is free, with no obligation.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
-            <Badge variant="accent" icon="shield-check">We represent owners, not insurers</Badge>
-            <Badge variant="brand" icon="map-pin">Serving [STATE]</Badge>
-            <Badge variant="outline" icon="check" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Free, no-obligation review</Badge>
+            <Badge variant="accent" icon="shield-check">On the owner's side, never the insurer's</Badge>
+            <Badge variant="brand" icon="map-pin">[STATE] property owners</Badge>
+            <Badge variant="outline" icon="check" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Free, no obligation</Badge>
           </div>
           <div style={{marginTop:'26px'}}>
-            <Button variant="primary" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get a free claim review</Button>
+            <Button variant="primary" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get connected with a licensed firm</Button>
           </div>
         </div>
       </section>
@@ -72,16 +74,16 @@ function App(){
       <section className="section">
         <div className="wrap split split--even">
           <div>
-            <span className="u-eyebrow">How we help</span>
-            <h2 style={{marginTop:'8px'}}>How we help [STATE] property owners.</h2>
-            <p style={{color:'var(--slate-600)',maxWidth:'46ch',marginTop:'12px'}}>Insurance companies have experienced teams working to evaluate every claim. We believe [STATE] homeowners and business owners deserve experienced professionals working for them, too.</p>
+            <span className="u-eyebrow">How it works</span>
+            <h2 style={{marginTop:'8px'}}>How [STATE] property owners get help.</h2>
+            <p style={{color:'var(--slate-600)',maxWidth:'46ch',marginTop:'12px'}}>Insurance companies have experienced teams working to evaluate every claim. [STATE] homeowners and business owners deserve experienced professionals working for them, too. Adjustly connects you with a licensed public adjusting firm in our Advocate network; the firm represents you and handles your claim directly with you. A licensed public adjusting firm can:</p>
             <ul className="checklist" style={{marginTop:'20px'}}>
               {HELP.map((t,i)=>(<li key={i}><i data-lucide="check"></i><span>{t}</span></li>))}
             </ul>
           </div>
           <div>
             <span className="u-eyebrow">Common [STATE] losses</span>
-            <h2 style={{marginTop:'8px'}}>Damage we help [STATE] owners with.</h2>
+            <h2 style={{marginTop:'8px'}}>Damage [STATE] owners get help with.</h2>
             <p style={{color:'var(--slate-600)',maxWidth:'46ch',marginTop:'12px'}}>From seasonal storms to sudden accidents, these are among the most common property losses [STATE] owners face.</p>
             <div className="pills" style={{marginTop:'18px'}}>{LOSSES.map((t,i)=>(<span className="pill" key={i}>{t}</span>))}</div>
           </div>
@@ -98,13 +100,13 @@ function App(){
             <div className="freecard">
               <span className="freecard__tag">Before a loss</span>
               <h3>Free Property Risk Assessment</h3>
-              <p>A proactive review of your [STATE] property and your insurance policy to find coverage gaps and document your property before disaster strikes.</p>
+              <p>A free pre-loss visit from a qualified professional in our Advocate network to spot property risks, list questions to ask about your policy, and document your [STATE] property before disaster strikes.</p>
               <Button variant="primary" href="risk-assessment.html" icon="arrow-right" iconPosition="right">Learn about the assessment</Button>
             </div>
             <div className="freecard">
               <span className="freecard__tag">After a payment</span>
               <h3>Free Claim Settlement Audit</h3>
-              <p>Already received an insurance payment on your [STATE] property? We'll review it to see whether additional compensation may still be available.</p>
+              <p>Already received an insurance payment on your [STATE] property? We'll help you gather your settlement paperwork and connect you with a licensed public adjusting firm in our Advocate network, which reviews it to see whether additional compensation may still be available.</p>
               <Button variant="primary" href="settlement-audit.html" icon="arrow-right" iconPosition="right">Request a free audit</Button>
             </div>
           </div>
@@ -117,13 +119,15 @@ function App(){
             <h2>A note on licensing.</h2>
           </div>
           <div className="prose">
-            <p>Public adjusters are licensed at the state level. We tailor the services we offer to the states where licensure exists, and we'll always be clear about how we can help in [STATE] specifically. Adjustly's confirmed licensed jurisdiction is Pennsylvania (Pennsylvania Public Adjuster #1289230); additional states are served through our professional network where permitted. Confirmed states served: [STATES_SERVED].</p>
+            <p>Public adjusters are licensed at the state level. Adjustly does not perform public adjusting services; claim representation is provided only by the licensed public adjusting firm you choose. Our Advocate network is growing — tell us where your [STATE] property is and we'll look for a licensed firm that serves your area. Confirmed states served by network firms: [STATES_SERVED].</p>
           </div>
           <div style={{marginTop:'22px'}}>
             <DisclaimerCallout title="Licensing is state-specific" variant="warning">
-              This page does not imply licensure in [STATE] unless [STATE] is among our confirmed served states — [STATES_SERVED]. Experience is attributed to our licensed principal, Pennsylvania Public Adjuster #1289230, and a second-generation family of public adjusters. This is general information, not legal or coverage advice, and no claim outcome is guaranteed.
+              This page does not mean a firm in our Advocate network is licensed in [STATE] unless [STATE] is among the confirmed states — [STATES_SERVED]. Before signing any contract, you can verify a public adjuster's current license with the [STATE] insurance department. {A.COMPLIANCE.NO_GUARANTEE}
             </DisclaimerCallout>
           </div>
+          <div style={{marginTop:'16px'}}><DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout></div>
+          <div style={{marginTop:'16px'}}><DisclaimerCallout title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2}</DisclaimerCallout></div>
         </div>
       </section>
 
@@ -131,10 +135,10 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
           <h2>Damage to your [STATE] property?</h2>
-          <p>Talk to a licensed public adjuster about your [STATE] claim — free, with no obligation. We'll explain your options honestly.</p>
+          <p>Get connected with a licensed public adjusting firm in our Advocate network about your [STATE] claim — free, with no obligation. The firm will explain your options honestly.</p>
           <div className="ctaband__cta">
-            <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get a free claim review</Button>
-            <Button variant="secondary" size="lg" href="coverage-map.html">See where else we help</Button>
+            <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get connected with a licensed firm</Button>
+            <Button variant="secondary" size="lg" href="coverage-map.html">See our coverage map</Button>
           </div>
         </div>
       </section>

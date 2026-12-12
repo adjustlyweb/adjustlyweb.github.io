@@ -91,7 +91,7 @@ function LeadForm(){
       <div className="adj-leadform__grid" style={{marginTop:'14px'}}>
         <label className="adj-check adj-consent">
           <input type="checkbox" name="owner_consent" required data-label="Owner agreed to be contacted" />
-          The property owner agreed that Adjustly may contact them about this claim.
+          The property owner agreed that Adjustly may contact them about this property damage.
         </label>
         <div className="adj-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabIndex="-1" autoComplete="off" /></label></div>
       </div>
@@ -111,7 +111,7 @@ function App(){
       <div className="li-bar"><img src={A.LOGO_WHITE} alt="Adjustly" /><span>Internal</span></div>
       <main className="li-wrap">
         <h1>New lead intake</h1>
-        <p className="li-intro">Send us a property owner with damage. We'll review the claim and follow up.</p>
+        <p className="li-intro">Send us a property owner with damage. The Adjustly team will reach out, help them get organized, and connect them with a licensed public adjusting firm in our Advocate network, which handles the claim directly with the owner.</p>
         <LeadForm />
       </main>
     </div>

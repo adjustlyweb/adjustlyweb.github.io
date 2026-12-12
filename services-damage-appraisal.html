@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Damage appraisal from Adjustly — independent appraisal representation when claim disputes arise. We invoke the policy's appraisal clause and put an experienced appraiser on your side, never the insurer's.">
-<title>Damage Appraisal — Adjustly</title>
+<meta name="description" content="How the insurance appraisal clause works when you and your insurer disagree on the amount of a loss, and how Adjustly connects you with a licensed public adjusting firm or qualified, independent appraiser in our Advocate network.">
+<title>Damage Appraisal — How It Works | Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
 <script src="https://unpkg.com/lucide@latest"></script>
@@ -26,15 +26,23 @@
 const { SiteHeader, SiteFooter, Badge, Button, FaqAccordion, DisclaimerCallout } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
 
+// How appraisal works (educational). Adjustly does not act as an appraiser.
 const STEPS = [
   ['The appraisal clause is invoked','When you and the insurer disagree on the amount of a covered loss, most policies contain an appraisal clause. Either side may demand appraisal, and each party selects a competent, independent appraiser.'],
-  ['Your appraiser values the loss','Your appraiser independently inspects, documents, and prepares a thorough valuation of the damage — advocating for an accurate, well-supported figure on your behalf.'],
+  ['Your appraiser values the loss','Your appraiser independently inspects, documents, and prepares a thorough valuation of the damage, supporting an accurate, well-supported figure on your behalf.'],
   ['Differences are resolved','The two appraisers work to reconcile their figures. Any remaining differences are submitted to a neutral umpire, and an agreement by any two of the three sets the amount of the loss.'],
+];
+
+// Adjustly's part: connect, organize, introduce.
+const CONNECT = [
+  ['Tell us about the dispute',"Share what happened and where things stand with your insurer. Adjustly's help is free for property owners."],
+  ['We connect you with a licensed firm','We help you gather your estimates, letters, and photos, explain how appraisal generally works, and introduce you to a licensed public adjusting firm or qualified, independent appraiser in our Advocate network.'],
+  ['The professional works for you directly','The firm or appraiser reviews your situation and your policy language with you. Any engagement and fee are set in your own written agreement with them.'],
 ];
 
 const WHO = [
   'Property owners whose claim amount is disputed by the insurer',
-  'Owners who believe the carrier\'s valuation is too low',
+  "Owners who believe the carrier's valuation is too low",
   'Claims that have stalled over disagreement about the scope or cost of repairs',
   'Anyone whose policy contains an appraisal clause and faces a deadlock on amount',
   'Residential and commercial losses alike',
@@ -42,7 +50,8 @@ const WHO = [
 
 const FAQS = [
   ['What is the appraisal clause?','Many property insurance policies include an appraisal clause — a contractual process for resolving disagreements about the amount of a covered loss (not whether the loss is covered). Each side appoints an independent appraiser, and a neutral umpire resolves any remaining differences.'],
-  ['What does my appraiser do for me?','Your appraiser independently inspects and documents the loss and prepares a defensible valuation that advocates for your interests. They then work with the insurer\'s appraiser, and the umpire if needed, to reach a binding determination of the amount.'],
+  ['What does my appraiser do for me?',"Your appraiser independently inspects and documents the loss and prepares a defensible valuation that supports your interests. They then work with the insurer's appraiser, and the umpire if needed, to reach a binding determination of the amount."],
+  ['Does Adjustly act as my appraiser?','No. Adjustly does not perform appraisals, estimates, or valuations. We help you understand how the process works and connect you with a licensed public adjusting firm or a qualified, independent appraiser in our Advocate network, who works with you directly.'],
   ['Is appraisal the same as a lawsuit?','No. Appraisal is a contractual dispute-resolution process built into the policy itself. It is generally faster and narrower than litigation and is focused specifically on the amount of the loss.'],
 ];
 
@@ -57,15 +66,15 @@ function App(){
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
           <span className="phero__crumb"><a href="services.html">Services</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Damage Appraisal</span>
-          <h1>Damage Appraisal — independent representation in a dispute.</h1>
-          <p className="phero__lead">When you and your insurer can't agree on the amount of a covered loss, the policy's appraisal clause provides a path forward. We put an experienced, independent appraiser on your side of the table.</p>
+          <h1>Damage Appraisal — when you and your insurer disagree on the amount.</h1>
+          <p className="phero__lead">When you and your insurer can't agree on the amount of a covered loss, the policy's appraisal clause may provide a path forward. Adjustly helps you understand the process and connects you with a licensed public adjusting firm or qualified, independent appraiser in our Advocate network.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap',margin:'4px 0 22px'}}>
-            <Badge variant="brand" icon="scale">Independent valuation</Badge>
-            <Badge variant="outline" icon="shield-check" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>We advocate for you</Badge>
+            <Badge variant="brand" icon="badge-check">Licensed firms only</Badge>
+            <Badge variant="outline" icon="gift" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Free to property owners</Badge>
           </div>
           <div className="phero__cta">
             <Button variant="primary" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Get a Free Claim Review</Button>
-            <Button variant="secondary" size="lg" href="contact.html#start">Discuss an appraisal</Button>
+            <Button variant="secondary" size="lg" href="contact.html#start">Get connected with a licensed firm</Button>
           </div>
         </div>
       </section>
@@ -77,7 +86,8 @@ function App(){
           </div>
           <div className="prose">
             <p>Sometimes the disagreement on a claim isn't about <em>whether</em> the loss is covered — it's about <em>how much</em> the loss is worth. Most property insurance policies anticipate this with an <strong>appraisal clause</strong>: a built-in process for resolving disputes over the amount of a covered loss.</p>
-            <p>In appraisal, each side appoints its own competent, independent appraiser. Our role is to serve as <em>your</em> appraiser — inspecting, documenting, and valuing the damage thoroughly and advocating for an accurate, well-supported figure. We are independent, but we represent the policyholder's interests, never the insurer's.</p>
+            <p>In appraisal, each side appoints its own competent, independent appraiser. Your appraiser inspects, documents, and values the damage, and supports an accurate, well-supported figure for the policyholder, not the insurer.</p>
+            <p><strong>Where Adjustly fits:</strong> Adjustly does not act as an appraiser. We help you understand how appraisal works, get your documents organized, and connect you with a licensed public adjusting firm or a qualified, independent appraiser in our Advocate network, who works with you directly.</p>
           </div>
         </div>
       </section>
@@ -96,13 +106,25 @@ function App(){
               </div>
             ))}
           </div>
+          <div className="shead shead--plain" style={{marginTop:'48px'}}><span className="u-eyebrow">How Adjustly helps</span>
+            <h2>How we connect you with the right professional.</h2>
+          </div>
+          <div className="steps" style={{marginTop:'24px'}}>
+            {CONNECT.map(([t,d],i)=>(
+              <div className="step" key={i}>
+                <div className="step__n">{String(i+1).padStart(2,'0')}</div>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap--narrow">
           <div className="shead shead--plain"><span className="u-eyebrow">Who it's for</span>
-            <h2>Is appraisal representation right for you?</h2>
+            <h2>Could appraisal apply to your claim?</h2>
           </div>
           <ul className="checklist checklist--2" style={{marginTop:'8px'}}>
             {WHO.map((t,i)=>(<li key={i}><i data-lucide="user-check"></i><span>{t}</span></li>))}
@@ -116,8 +138,9 @@ function App(){
             <h2>Damage appraisal, explained.</h2>
           </div>
           <FaqAccordion items={FAQS.map(([q,a])=>({q,a}))} defaultOpen={[0]} />
-          <div className="discrow">
-            <DisclaimerCallout title="Educational, not legal advice">Adjustly represents property owners, never insurers. This page is educational and is not legal advice, and we do not guarantee any claim outcome. Whether appraisal is available depends on your specific policy language.</DisclaimerCallout>
+          <div className="discrow" style={{display:'grid',gap:'14px'}}>
+            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
+            <DisclaimerCallout title="Educational, not legal advice">{A.COMPLIANCE.NO_GUARANTEE} Whether appraisal is available depends on your specific policy language.</DisclaimerCallout>
           </div>
         </div>
       </section>
@@ -126,10 +149,10 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
           <h2>Stuck in a dispute over the amount of your loss?</h2>
-          <p>Let an experienced advocate review your situation — free, with no obligation.</p>
+          <p>A licensed public adjusting firm in our Advocate network will review your situation, free and with no obligation.</p>
           <div className="ctaband__cta">
             <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get a Free Claim Review</Button>
-            <Button variant="secondary" size="lg" href="services-umpire.html">Learn about umpire services</Button>
+            <Button variant="secondary" size="lg" href="services-umpire.html">Learn about the umpire's role</Button>
           </div>
         </div>
       </section>

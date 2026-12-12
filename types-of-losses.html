@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Types of losses we help with — wind, hail, fire, smoke, water, storm, hurricane, tornado, and more, across residential and commercial property. Adjustly advocates for property owners, never insurers.">
-<title>Types of Losses We Help With — Adjustly</title>
+<meta name="description" content="Common types of property losses — wind, hail, fire, smoke, water, storm, hurricane, tornado, and more, across residential and commercial property. Adjustly helps owners get organized and connects them with licensed public adjusting firms and vetted contractors.">
+<title>Types of Property Losses — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
 <script src="https://unpkg.com/lucide@latest"></script>
@@ -35,15 +35,15 @@ function App(){
           <div>
             <span className="phero__crumb"><a href="who-we-serve.html">Who We Serve</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Types of Losses</span>
             <h1>If it damaged your property, we can help you document it.</h1>
-            <p className="phero__lead">From a single storm to a major commercial fire, property losses come in many forms — and so do the policies that cover them. Adjustly advocates for property owners across the full range of perils, residential and commercial. We represent owners, never insurers.</p>
+            <p className="phero__lead">From a single storm to a major commercial fire, property losses come in many forms — and so do the policies that cover them. Whatever the peril, residential or commercial, Adjustly helps you get organized and connects you with a licensed public adjusting firm or vetted contractor in our Advocate network. We're on the owner's side, never the insurer's.</p>
             <div style={{display:'flex',gap:'10px',flexWrap:'wrap',marginBottom:'18px'}}>
               <Badge variant="brand" icon="shield-check">Owners, not insurers</Badge>
               <Badge variant="accent" icon="home">Residential</Badge>
               <Badge variant="outline" icon="building-2" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Commercial</Badge>
             </div>
             <TrustBar inverse bordered={false} separators items={[
-              {icon:'badge-check', label:'Licensed PA Public Adjuster #1289230'},
-              {icon:'hand-coins', label:'Free, no-obligation review'},
+              {icon:'badge-check', label:'Independent, licensed public adjusting firms'},
+              {icon:'hand-coins', label:'Free for property owners'},
             ]} />
           </div>
           <div className="formcol">
@@ -51,17 +51,18 @@ function App(){
               <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right" fullWidth>Get a free claim review</Button>
               <Button variant="secondary" size="lg" href="risk-assessment.html" fullWidth>Free Property Risk Assessment</Button>
             </div>
+            <p style={{marginTop:'12px',fontSize:'var(--fs-xs)',lineHeight:'1.5',color:'var(--text-on-inverse-muted)'}}>Claim reviews are provided by independent, licensed public adjusting firms in our Advocate network, not by Adjustly. <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'var(--sky-300)'}}>Disclosures</a></p>
           </div>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap wrap--text">
-          <div className="shead shead--plain"><span className="u-eyebrow">Types of losses we help with</span>
+          <div className="shead shead--plain"><span className="u-eyebrow">Common types of losses</span>
             <h2>Many causes, one question: is your claim being valued fairly?</h2>
           </div>
           <div className="prose">
-            <p>Property damage takes many forms — sudden and dramatic, or slow and hidden. Whatever the cause, the challenge for property owners is the same: understanding what the policy covers and making sure the loss is fully documented. Below are the types of losses we commonly help homeowners and commercial owners with. If you don't see your situation, reach out — this list isn't exhaustive.</p>
+            <p>Property damage takes many forms — sudden and dramatic, or slow and hidden. Whatever the cause, the challenge for property owners is the same: understanding what the policy covers and making sure the loss is fully documented. Below are the types of losses homeowners and commercial owners commonly bring to us. If you don't see your situation, reach out — this list isn't exhaustive.</p>
           </div>
         </div>
       </section>
@@ -69,7 +70,7 @@ function App(){
       <section className="section section--tint">
         <div className="wrap">
           <div className="shead shead--plain"><span className="u-eyebrow">Perils & property damage</span>
-            <h2>Damage we help document — residential & commercial.</h2>
+            <h2>Damage you'll want to document — residential & commercial.</h2>
             <p>These perils affect homes and businesses alike. The right documentation and policy interpretation matter for every one of them.</p>
           </div>
           <div className="pills" style={{marginTop:'8px'}}>{PERILS.map((t,i)=>(<span className="pill" key={i}>{t}</span>))}</div>
@@ -80,7 +81,7 @@ function App(){
         <div className="wrap">
           <div className="shead shead--plain"><span className="u-eyebrow">Commercial & complex losses</span>
             <h2>Commercial property and business losses.</h2>
-            <p>Commercial claims add scale and complexity — larger losses, intricate policies, and income on the line. We help owners across these property types and situations.</p>
+            <p>Commercial claims add scale and complexity — larger losses, intricate policies, and income on the line. Adjustly connects owners across these property types and situations with licensed public adjusting firms in our Advocate network.</p>
           </div>
           <div className="pills" style={{marginTop:'8px'}}>{COMMERCIAL.map((t,i)=>(<span className="pill" key={i}>{t}</span>))}</div>
           <div style={{marginTop:'28px',display:'flex',gap:'14px',flexWrap:'wrap'}}>
@@ -93,9 +94,9 @@ function App(){
       <section className="section section--navy">
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="wrap--narrow" style={{position:'relative'}}>
-          <span className="u-eyebrow" style={{color:'var(--sky-300)'}}>Two paths to advocacy</span>
+          <span className="u-eyebrow" style={{color:'var(--sky-300)'}}>Find qualified help</span>
           <h2 style={{margin:'10px 0 14px'}}>Find the help that fits your property.</h2>
-          <p style={{color:'var(--text-on-inverse-muted)',fontSize:'var(--fs-lead)',lineHeight:'1.6',maxWidth:'64ch',marginBottom:'22px'}}>Whether you own a home or a commercial property, the next step is the same — talk to an advocate who works only for you.</p>
+          <p style={{color:'var(--text-on-inverse-muted)',fontSize:'var(--fs-lead)',lineHeight:'1.6',maxWidth:'64ch',marginBottom:'22px'}}>Whether you own a home or a commercial property, the next step is the same — get connected with a licensed public adjusting firm that works for you, not your insurer.</p>
           <div style={{display:'flex',gap:'14px',flexWrap:'wrap'}}>
             <Button variant="inverse" size="lg" href="residential.html" icon="home" iconPosition="left">For homeowners</Button>
             <Button variant="secondary" size="lg" href="commercial.html" icon="building-2" iconPosition="left">For commercial owners</Button>
@@ -105,7 +106,10 @@ function App(){
 
       <section className="section section--tint">
         <div className="wrap--narrow">
-          <DisclaimerCallout title="Educational, not legal advice">This page lists common types of property losses in general terms and is not legal or insurance advice. Whether any particular loss is covered depends on your specific policy and the facts of the loss. Experience is attributed to our licensed principal — Pennsylvania Public Adjuster #1289230 — and a second-generation family of public adjusters. Adjustly is a new, independent company and does not guarantee any claim outcome.</DisclaimerCallout>
+          <DisclaimerCallout title="Educational, not legal advice">This page lists common types of property losses in general terms and is not insurance advice. Whether any particular loss is covered depends on your specific policy and the facts of the loss. {A.COMPLIANCE.NO_GUARANTEE} {A.COMPLIANCE.ROLE}</DisclaimerCallout>
+          <div style={{marginTop:'14px'}}>
+            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
+          </div>
         </div>
       </section>
 
@@ -113,7 +117,7 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
           <h2>Whatever the loss, you don't have to face it alone.</h2>
-          <p>Talk to a licensed public adjuster about your damage and your claim. Free, with no obligation.</p>
+          <p>Get connected with a licensed public adjusting firm in our Advocate network to review your damage and your claim. Free, with no obligation.</p>
           <div className="ctaband__cta">
             <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get a free claim review</Button>
             <Button variant="secondary" size="lg" href="services-public-adjusting.html">How public adjusting works</Button>

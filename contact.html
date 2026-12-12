@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Contact Adjustly for a free, no-obligation claim review. Speak with a licensed Pennsylvania public adjuster who represents property owners — never insurance companies. Verify our license at the PA Insurance Department.">
+<meta name="description" content="Contact Adjustly for a free, no-obligation claim review. We'll connect you with a licensed public adjusting firm in our Advocate network — a firm that represents property owners, never insurance companies.">
 <title>Contact — Get a Free Claim Review — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -18,6 +18,7 @@
   .contactlist__ic svg { width:19px; height:19px; color: var(--sky-300); }
   .contactlist__lbl { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--sky-300); }
   .contactlist__val { color:#fff; font-size: var(--fs-base); line-height:1.5; margin-top:2px; }
+  .disclist { display: grid; gap: 16px; }
   .trustblk { margin-top:30px; padding-top:24px; border-top:1px solid var(--border-on-inverse); }
 </style></head>
 <body>
@@ -28,15 +29,16 @@
 <script src="./_ds_bundle.js"></script>
 <script src="./site-common.js"></script>
 <script type="text/babel">
-const { SiteHeader, SiteFooter, TrustBar, Badge, Button, Field, DisclaimerCallout, LicenseBadge } = window.AdjustlyDesignSystem_e51731;
+const { SiteHeader, SiteFooter, TrustBar, Badge, Button, Field, DisclaimerCallout } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
+const C = A.COMPLIANCE;
 
 function ContactForm(){
   return (
     <form className="adj-leadform adj-leadform--inverse" noValidate onSubmit={(e)=>{e.preventDefault(); A.submitLead(e,'New Adjustly lead — Contact / Free Claim Review','review');}}>
       <div className="adj-leadform__eyebrow"><i data-lucide="shield-check" aria-hidden="true"></i>Free, no-obligation review</div>
       <h3 className="adj-leadform__title">Request your free claim review</h3>
-      <p className="adj-leadform__sub">Tell us what happened and a licensed public adjuster will reach out. No cost, no obligation.</p>
+      <p className="adj-leadform__sub">Tell us what happened and a licensed public adjusting firm in our Advocate network will follow up. No cost, no obligation.</p>
       <div className="adj-leadform__grid">
         <Field label="Full name" name="name" autoComplete="name" required inverse placeholder="Jordan Rivera" />
         <Field label="Phone" name="phone" type="tel" autoComplete="tel" required inverse placeholder="(555) 010-2837" />
@@ -47,7 +49,7 @@ function ContactForm(){
       </div>
       <div className="adj-leadform__actions">
         <Button type="submit" variant="inverse" size="lg" fullWidth icon="arrow-right" iconPosition="right">Request my free review</Button>
-        <p className="adj-leadform__note">Free and no obligation. This is educational and not legal advice.</p>
+        <p className="adj-leadform__note">Free and no obligation. Reviews are done by independent, licensed public adjusting firms in our Advocate network, not by Adjustly — see our <a href={C.DISCLOSURES_HREF}>disclosures</a>. This is educational and not legal advice.</p>
       </div>
     </form>
   );
@@ -66,7 +68,7 @@ function App(){
           <div>
             <span className="phero__crumb">Contact Adjustly</span>
             <h1>Get a free claim review.</h1>
-            <p className="phero__lead">Whether you've just had a loss or simply want to understand your rights, a licensed public adjuster will review your situation — free, with no obligation. We represent property owners, never insurance companies.</p>
+            <p className="phero__lead">Whether you've just had a loss or simply want to understand your rights, tell us what happened. A licensed public adjusting firm in our Advocate network will review your situation — free, with no obligation. We're on the property owner's side, never the insurer's.</p>
 
             <ul className="contactlist">
               <li>
@@ -84,10 +86,9 @@ function App(){
             </ul>
 
             <div className="trustblk">
-              <span className="u-eyebrow" style={{color:'var(--sky-300)'}}>Licensed & verifiable</span>
-              <p style={{color:'#DDE8F3', fontSize:'var(--fs-base)', lineHeight:1.6, margin:'8px 0 14px', maxWidth:'46ch'}}>You don't have to take our word for it. Confirm our license directly with the Pennsylvania Insurance Department.</p>
-              <LicenseBadge inverse number={A.LICENSE.number} state={A.LICENSE.label} />
-              <a className="verify-link" href={A.LICENSE.verifyUrl} target="_blank" rel="noopener"><i data-lucide="external-link"></i>Verify license #{A.LICENSE.number} at the PA Insurance Department</a>
+              <span className="u-eyebrow" style={{color:'var(--sky-300)'}}>Before you sign</span>
+              <p style={{color:'#DDE8F3', fontSize:'var(--fs-base)', lineHeight:1.6, margin:'8px 0 0', maxWidth:'46ch'}}>You don't have to take anyone's word for it. Before signing with any public adjusting firm, verify the adjuster's current license with your state insurance department. In Pennsylvania, use &ldquo;Find Insurance Professional&rdquo; at insurance.pa.gov.</p>
+              <a className="verify-link" href={A.LICENSE.verifyUrl} target="_blank" rel="noopener"><i data-lucide="external-link"></i>Look up a license at the PA Insurance Department</a>
             </div>
           </div>
           <div className="formcol"><ContactForm /></div>
@@ -95,8 +96,9 @@ function App(){
       </section>
 
       <section className="section section--tint">
-        <div className="wrap--narrow">
-          <DisclaimerCallout title="What to expect" variant="default">Submitting this form starts a free, no-obligation conversation — it does not create a public adjuster engagement, and no claim outcome is guaranteed. Any public adjuster fees, where they apply, are disclosed and agreed to in writing before any engagement begins. Experience referenced on this site is attributed to our licensed principal — Pennsylvania Resident Public Adjuster #{A.LICENSE.number} — and a second-generation family of public adjusters; Adjustly is a new, independent company.</DisclaimerCallout>
+        <div className="wrap--narrow disclist">
+          <DisclaimerCallout title="What to expect" variant="default">Submitting this form starts a free, no-obligation conversation. It does not create an agreement with Adjustly or with any public adjusting firm, and no claim outcome is guaranteed. If you choose to hire a firm, its fees, where they apply, are set in your own written agreement with that firm before any work begins. Adjustly's help is free for property owners.</DisclaimerCallout>
+          <DisclaimerCallout title={C.D1_TITLE} variant="default">{C.D1} <a href={C.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
         </div>
       </section>
 
@@ -104,7 +106,7 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
           <h2>Prefer to start with a free assessment?</h2>
-          <p>Explore our free, no-obligation services for before, during, and after a loss.</p>
+          <p>Explore free, no-obligation reviews for before, during, and after a loss — each carried out by an independent professional from our Advocate network.</p>
           <div className="ctaband__cta">
             <Button variant="inverse" size="lg" href="risk-assessment.html" icon="arrow-right" iconPosition="right">Free Property Risk Assessment</Button>
             <Button variant="secondary" size="lg" href="settlement-audit.html">Free Claim Settlement Audit</Button>

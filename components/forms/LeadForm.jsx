@@ -35,9 +35,9 @@ if (typeof document !== 'undefined' && !document.getElementById('adj-leadform-cs
  * Keep "free" genuinely free; include the privacy/no-obligation note.
  */
 export function LeadForm({
-  eyebrow = 'Free policy review',
-  title = 'See what your policy really owes you',
-  subtitle = 'Send a few details and a licensed public adjuster will review your situation — free, with no obligation.',
+  eyebrow = 'Free claim review',
+  title = 'Get connected with a licensed firm',
+  subtitle = 'Send a few details and we’ll connect you with a licensed public adjusting firm in our Advocate network to review your situation — free, with no obligation.',
   submitLabel = 'Request my free review',
   inverse = false,
   note,
@@ -70,7 +70,7 @@ export function LeadForm({
       <div className="adj-leadform__actions">
         <Button type="submit" variant={inverse ? 'inverse' : 'primary'} size="lg" fullWidth icon="arrow-right" iconPosition="right">{submitLabel}</Button>
         <p className="adj-leadform__note">
-          {note || <>Free and no obligation. By submitting you agree to our <a href="#">privacy policy</a>. This is not legal advice.</>}
+          {note || <>Free and no obligation. Adjustly is a referral service and does not adjust or negotiate claims. By submitting you agree to our <a href="#">privacy policy</a>. This is not legal advice.</>}
         </p>
       </div>
     </form>

@@ -2,38 +2,14 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Adjustly FAQ — clear, honest answers about public adjusters, the insurance claims process, settlement audits, appraisal and umpire services, replacement cost vs. actual cash value, depreciation, commercial claims, and how to verify our license.">
+<meta name="description" content="Adjustly FAQ — what Adjustly does and doesn't do, how we're paid, how firms and contractors in our Advocate network are vetted, how to verify a public adjuster's license, and clear answers about public adjusters, appraisal, umpires, RCV vs. ACV and depreciation.">
 <title>FAQ — Adjustly Property Damage Advocacy Group</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
 <script src="https://unpkg.com/lucide@latest"></script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"What does a public adjuster do?","acceptedAnswer":{"@type":"Answer","text":"A public adjuster is a licensed insurance professional who works for the policyholder — not the insurance company. They help inspect and document property damage, interpret the insurance policy, prepare and present the claim, and negotiate with the insurance carrier toward a fair resolution based on the policy."}},
-    {"@type":"Question","name":"Who does a public adjuster work for?","acceptedAnswer":{"@type":"Answer","text":"A public adjuster works exclusively for the policyholder. Adjustly represents property owners, never insurance companies."}},
-    {"@type":"Question","name":"How is a public adjuster different from the insurance company's adjuster?","acceptedAnswer":{"@type":"Answer","text":"The insurance company's adjuster is paid by and represents the insurance company. A public adjuster is licensed to represent the policyholder, advocating for the property owner's interests throughout the claim."}},
-    {"@type":"Question","name":"Is the policy review really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our initial claim review, Property Risk Assessment, and Claim Settlement Audit are genuinely free with no obligation. If you choose to engage Adjustly for public adjusting services after that, any applicable fees are disclosed clearly and up front before you sign anything."}},
-    {"@type":"Question","name":"What does it cost to work with Adjustly?","acceptedAnswer":{"@type":"Answer","text":"The initial review is free with no obligation. Public adjuster fees, where they apply, are regulated and are explained and agreed to in writing before any engagement begins — never as a surprise."}},
-    {"@type":"Question","name":"Should I call before or after a loss?","acceptedAnswer":{"@type":"Answer","text":"Both are good times. Before a loss, a free Property Risk Assessment can help you understand your coverage and document your property. After a loss, the sooner you speak with a licensed adjuster, the more thoroughly the claim can be documented from the start."}},
-    {"@type":"Question","name":"What is a Property Risk Assessment?","acceptedAnswer":{"@type":"Answer","text":"It is a free, no-obligation review we offer before a loss — covering a coverage-gap review, claim education, a property health and risk inspection, digital property documentation, and personalized recommendations to help you prepare."}},
-    {"@type":"Question","name":"What is a Claim Settlement Audit?","acceptedAnswer":{"@type":"Answer","text":"A free review of a claim you've already been paid on. Our experienced claim professionals examine your settlement and documentation to determine whether your claim may qualify for additional compensation. Every claim is different and no additional recovery can be guaranteed."}},
-    {"@type":"Question","name":"Can you help if my claim was denied or underpaid?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. Many claims are underpaid because damage was overlooked, estimates were incomplete, or policy benefits were never applied. We review the facts and explain your options honestly. No specific outcome can be guaranteed."}},
-    {"@type":"Question","name":"What is the appraisal process?","acceptedAnswer":{"@type":"Answer","text":"Appraisal is a dispute-resolution process written into many property policies. When the policyholder and insurer disagree on the amount of loss, each side selects a competent appraiser, and the two appraisers select an umpire. It is a way to resolve valuation disputes without litigation."}},
-    {"@type":"Question","name":"What is an umpire?","acceptedAnswer":{"@type":"Answer","text":"In the appraisal process, the umpire is a neutral third party selected by the two appraisers. When the appraisers disagree, the umpire helps decide the disputed amount. An agreement signed by any two of the three is typically binding as to the amount of loss."}},
-    {"@type":"Question","name":"What is the difference between Replacement Cost and Actual Cash Value?","acceptedAnswer":{"@type":"Answer","text":"Replacement Cost Value (RCV) is the cost to repair or replace damaged property with new materials of like kind and quality. Actual Cash Value (ACV) is the replacement cost minus depreciation. Which one applies depends on your specific policy."}},
-    {"@type":"Question","name":"How does depreciation work?","acceptedAnswer":{"@type":"Answer","text":"Depreciation reflects the loss in value of property due to age, wear, and condition. On replacement-cost policies, insurers often pay the actual cash value first and may release the recoverable depreciation after repairs are completed and documented, subject to policy terms."}},
-    {"@type":"Question","name":"Do you handle commercial claims and business interruption?","acceptedAnswer":{"@type":"Answer","text":"Yes. We handle residential and commercial claims, including complex commercial losses and business interruption, where income loss often extends well beyond the physical damage itself."}},
-    {"@type":"Question","name":"How do I verify your license?","acceptedAnswer":{"@type":"Answer","text":"Every Pennsylvania public adjuster is licensed by the Pennsylvania Insurance Department, and the public can verify any license at insurance.pa.gov. Our principal is Pennsylvania Resident Public Adjuster #1289230."}}
-  ]
-}
-</script>
+<!-- FAQPage JSON-LD is generated from the FAQS array below, so the visible answers and the structured data never drift apart. -->
 <style>
-  .verify-link { display:inline-flex; align-items:center; gap:6px; margin-top:6px; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--blue-500); text-decoration: none; }
-  .verify-link:hover { text-decoration: underline; }
-  .verify-link svg { width: 14px; height: 14px; }
+  .disclist { display: grid; gap: 16px; }
 </style></head>
 <body>
 <div id="root"></div>
@@ -45,26 +21,42 @@
 <script type="text/babel">
 const { SiteHeader, SiteFooter, TrustBar, Badge, Button, FaqAccordion, DisclaimerCallout } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
+const C = A.COMPLIANCE;
 
 const FAQS = [
+  // ---- About Adjustly ----
+  ['Is Adjustly a public adjuster?',
+   "No. " + C.ROLE],
+  ['How does Adjustly work?',
+   "After property damage, we listen, explain how the insurance claims process generally works, and help you get organized — gathering photos, documents, receipts, inventories and the basic facts of your loss. Then we connect you with an independent, licensed public adjusting firm in our Advocate network for claim representation, and with vetted, insured contractors for emergency services and repairs if you need them. The firm you choose represents you and handles your claim directly with you; contractors do the work directly for you. We stay available as a guide along the way."],
+  ['How is Adjustly paid?',
+   C.PAYMENT],
+  ['Is the review really free?',
+   "Yes. Adjustly's help is free for property owners, with no obligation. The free claim review, Property Risk Assessment and Claim Settlement Audit offered on this site are carried out by independent, licensed or qualified professionals in our Advocate network — also free, with no obligation to hire anyone afterward."],
+  ['What does it cost to hire a public adjusting firm?',
+   "Public adjuster fees, where they apply, are regulated by state law and are set in a written agreement between you and the firm. Read that agreement, including the fee, before you sign. Adjustly does not set those fees, and Adjustly is never paid by you."],
+  ['How are firms and contractors vetted?',
+   "When a public adjusting firm joins our Advocate network, Adjustly confirms its public adjuster licensing and bonding. When a contractor joins, Adjustly confirms its licensing (where required), insurance and bonding, and requires it to comply with applicable home improvement consumer protection laws. These checks are made at the time each firm or contractor joins. Adjustly does not provide ongoing oversight of these qualifications and is not liable if a firm or contractor does not maintain them after that time — so please verify licenses yourself before you sign anything. For a public adjuster, check with your state insurance department; for a contractor, check its registration or license wherever your state requires one."],
+  ['Do contractors have to follow consumer protection laws?',
+   "Yes. To be part of our Advocate network, every Contractor Advocate must comply with applicable home improvement consumer protection laws, including Pennsylvania's Home Improvement Consumer Protection Act (HICPA). Contractor Advocates are independent businesses, and any contract, work and payment are between you and the contractor."],
+  ["How do I verify a public adjuster's license?",
+   "Public adjusters are licensed by the state where the property is located. Before you sign with any firm — including one in our Advocate network — look up the adjuster's current license with your state insurance department. In Pennsylvania, use \"Find Insurance Professional\" at insurance.pa.gov."],
+
+  // ---- About public adjusters (educational) ----
   ['What does a public adjuster do?',
-   "A public adjuster is a licensed insurance professional who works for the policyholder — not the insurance company. We help inspect and document property damage, interpret your insurance policy, prepare and present your claim, and negotiate with the insurance carrier toward a fair resolution based on your policy."],
+   "A public adjuster is a licensed insurance professional who works for the policyholder — not the insurance company. A public adjuster typically inspects and documents property damage, interprets the insurance policy, prepares and presents the claim, and negotiates with the insurance carrier toward a fair resolution based on the policy. When you're connected through Adjustly, that work is done by the independent, licensed public adjusting firm you choose — not by Adjustly."],
   ['Who does a public adjuster work for?',
-   "A public adjuster works exclusively for the policyholder. Adjustly represents property owners, never insurance companies. Our only obligation is to you."],
+   "A public adjuster works for the policyholder. When you hire a firm from our Advocate network, the firm represents you, never the insurance company. Adjustly is on the property owner's side too, but Adjustly does not represent you on your claim."],
   ["How is a public adjuster different from the insurance company's adjuster?",
    "The insurance company's adjuster is paid by, and represents the interests of, the insurance company. A public adjuster is licensed to represent the policyholder. Both are licensed professionals — the difference is whose side they're on."],
-  ['Is the policy review really free?',
-   "Yes. Our initial claim review, our Property Risk Assessment, and our Claim Settlement Audit are genuinely free, with no obligation. \"Free\" means free — there's no catch and no commitment to engage us afterward."],
-  ['What does it cost to work with Adjustly?',
-   "The initial review is free with no obligation. If you choose to engage Adjustly for public adjusting services, public adjuster fees — where they apply — are regulated, and we explain and agree to them in writing up front, before any engagement begins. You'll never be surprised by a fee."],
-  ['Should I call before or after a loss?',
-   "Both are good times to talk to us. Before a loss, a free Property Risk Assessment helps you understand your coverage and document your property in advance. After a loss, the sooner you speak with a licensed adjuster, the more thoroughly your claim can be documented from the very beginning."],
+  ['Should I reach out before or after a loss?',
+   "Both are good times. Before a loss, a free Property Risk Assessment by a qualified professional from our Advocate network can help you understand your coverage and document your property in advance. After a loss, the sooner you get organized and connected with a licensed public adjusting firm, the more thoroughly your claim can be documented from the very beginning."],
   ['What is a Property Risk Assessment?',
-   "It's a free, no-obligation service we offer before a loss ever happens. It includes a coverage-gap review, claim education, a property health and risk inspection, digital documentation of your property, and personalized recommendations — so you're prepared if disaster strikes."],
+   "It's a free, no-obligation review before a loss ever happens, carried out by a qualified professional from our Advocate network. It can include a coverage-gap review, claim education, a property health and risk inspection, digital documentation of your property, and personalized recommendations — so you're prepared if disaster strikes."],
   ['What is a Claim Settlement Audit?',
-   "It's a free review of a claim you've already been paid on. Our experienced claim professionals examine your settlement and documentation to determine whether your claim may qualify for additional compensation. Every claim is different, and no additional recovery can be guaranteed — but many owners are surprised by what a thorough review can find."],
-  ['Can you help if my claim was denied or underpaid?',
-   "Often, yes. Many claims are underpaid because damage was overlooked, estimates were incomplete, hidden damage was missed, or policy benefits were never applied. We review the facts of your loss and your policy, then explain your options honestly. No specific outcome can be guaranteed, but you deserve to know where you stand."],
+   "It's a free review of a claim you've already been paid on, performed by an independent, licensed public adjusting firm in our Advocate network — not by Adjustly. The firm examines your settlement and documentation to see whether the claim may qualify for additional compensation. Every claim is different, and no additional recovery can be guaranteed."],
+  ['Can a public adjusting firm help if my claim was denied or underpaid?',
+   "Often, yes. Many claims are underpaid because damage was overlooked, estimates were incomplete, hidden damage was missed, or policy benefits were never applied. A licensed public adjusting firm in our Advocate network can review the facts of your loss and your policy, then explain your options honestly. No specific outcome can be guaranteed, but you deserve to know where you stand."],
   ['What is the appraisal process?',
    "Appraisal is a dispute-resolution process built into many property insurance policies. When the policyholder and the insurer disagree on the amount of the loss, each side selects a competent, independent appraiser, and the two appraisers select a neutral umpire. It's a way to resolve a disagreement over value without going to court."],
   ['What is an umpire?',
@@ -73,11 +65,20 @@ const FAQS = [
    "Replacement Cost Value (RCV) is the cost to repair or replace your damaged property with new materials of like kind and quality. Actual Cash Value (ACV) is the replacement cost minus depreciation. Which standard applies to your loss depends on the specific terms of your policy."],
   ['How does depreciation work?',
    "Depreciation reflects the loss in value of property due to age, wear, and condition. On a replacement-cost policy, the insurer often pays the actual cash value first and may release the remaining \"recoverable depreciation\" after repairs are completed and documented — subject to your policy's terms and deadlines."],
-  ['Do you handle commercial claims and business interruption?',
-   "Yes. We handle both residential and commercial claims, including complex commercial losses and business interruption. For business owners, the income loss after a covered event often extends well beyond the physical damage, and those losses need to be identified and documented carefully."],
-  ['How do I verify your license?',
-   "Every Pennsylvania public adjuster is licensed by the Pennsylvania Insurance Department, and the public can verify any license at insurance.pa.gov using \"Find Insurance Professional.\" Our principal is Pennsylvania Resident Public Adjuster #1289230. We encourage you to confirm it — almost no competitor invites you to."],
+  ['Can Adjustly help with commercial claims and business interruption?',
+   "Yes. Adjustly connects both residential and commercial property owners with licensed public adjusting firms, and can help you find a firm suited to complex commercial losses and business interruption. For business owners, the income loss after a covered event often extends well beyond the physical damage, and those losses need to be identified and documented carefully."],
 ];
+
+// FAQPage structured data, built from the same FAQS array.
+(function(){
+  const ld = document.createElement('script');
+  ld.type = 'application/ld+json';
+  ld.text = JSON.stringify({
+    '@context':'https://schema.org', '@type':'FAQPage',
+    mainEntity: FAQS.map(([q,a])=>({'@type':'Question', name:q, acceptedAnswer:{'@type':'Answer', text:a}})),
+  });
+  document.head.appendChild(ld);
+})();
 
 function App(){
   React.useEffect(()=>{ const t=setTimeout(()=>window.lucide&&window.lucide.createIcons(),120); return ()=>clearTimeout(t); });
@@ -91,11 +92,11 @@ function App(){
         <div className="wrap" style={{position:'relative', paddingTop:'clamp(48px,6vw,92px)', paddingBottom:'clamp(48px,6vw,92px)'}}>
           <span className="phero__crumb">Frequently asked questions</span>
           <h1>Answers, before you ask.</h1>
-          <p className="phero__lead" style={{maxWidth:'58ch'}}>Clear, honest answers about public adjusters, the claims process, and how Adjustly works for property owners. No hype, no guarantees — just the information you need.</p>
+          <p className="phero__lead" style={{maxWidth:'58ch'}}>Clear, honest answers about what Adjustly does, how public adjusters work, and how the claims process works. No hype, no guarantees — just the information you need.</p>
           <div style={{marginTop:'18px'}}>
             <TrustBar inverse bordered={false} separators items={[
-              {icon:'shield-check', label:'We represent owners, not insurers'},
-              {icon:'badge-check', label:'Licensed PA Public Adjuster #1289230'},
+              {icon:'shield-check', label:'On the owner’s side, never the insurer’s'},
+              {icon:'hand-coins', label:'Free for property owners'},
             ]} />
           </div>
         </div>
@@ -111,8 +112,10 @@ function App(){
       </section>
 
       <section className="section section--tint">
-        <div className="wrap--narrow">
-          <DisclaimerCallout title="A note on these answers" variant="default">This FAQ is general education, not legal advice, and it does not promise any specific result. Coverage, deadlines, and outcomes depend on your individual policy and the facts of your loss. Experience referenced here is attributed to our licensed principal — Pennsylvania Resident Public Adjuster #{A.LICENSE.number} — and a second-generation family of public adjusters; Adjustly is a new, independent company and guarantees no claim outcome.</DisclaimerCallout>
+        <div className="wrap--narrow disclist">
+          <DisclaimerCallout title={C.PAYMENT_TITLE} variant="default" icon="hand-coins">{C.PAYMENT}</DisclaimerCallout>
+          <DisclaimerCallout title={C.D1_TITLE} variant="default">{C.D1} <a href={C.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
+          <DisclaimerCallout title="A note on these answers" variant="default">This FAQ is general education, not legal advice, and it does not promise any specific result. Coverage, deadlines, and outcomes depend on your individual policy and the facts of your loss. {C.NO_GUARANTEE}</DisclaimerCallout>
         </div>
       </section>
 
@@ -120,7 +123,7 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
           <h2>Still have a question?</h2>
-          <p>Ask a licensed public adjuster directly. Your first review is free, with no obligation.</p>
+          <p>Tell us about your situation, and a licensed public adjusting firm in our Advocate network will review it, free and with no obligation.</p>
           <div className="ctaband__cta">
             <Button variant="inverse" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Get a free claim review</Button>
             <Button variant="secondary" size="lg" href="education.html">Visit the Education Center</Button>

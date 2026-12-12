@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Adjustly coverage map — Pennsylvania is our licensed home state, and we connect property owners with experienced professionals across much of the United States. Public adjusters are licensed at the state level.">
+<meta name="description" content="Adjustly coverage map — Adjustly is based in Pennsylvania and connects property owners with licensed public adjusting firms in its growing Advocate network. Public adjusters are licensed state by state.">
 <title>Where We Help — Coverage Map — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -56,7 +56,7 @@ const STATES = [
 function StateTile({ ab, name }){
   const home = ab === 'PA';
   return (
-    <a className={`statetile${home ? ' statetile--home' : ''}`} href="state.html" aria-label={`Property damage advocates in ${name}`}>
+    <a className={`statetile${home ? ' statetile--home' : ''}`} href="state.html" aria-label={`Our Advocate network in ${name}`}>
       {home && <span className="statetile__star"><i data-lucide="map-pin" aria-hidden="true"></i></span>}
       <span className="statetile__ab">{ab}</span>
       <span className="statetile__name">{name}</span>
@@ -76,11 +76,11 @@ function App(){
         <div className="phero__inner">
           <span className="phero__crumb"><a href="about.html">About</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Where We Help</span>
           <h1>Where We Help</h1>
-          <p className="phero__lead">Adjustly is founded and licensed in Pennsylvania, and we connect property owners with experienced professionals across much of the United States — [STATES_SERVED]. Select a state to learn more about how we help property owners there.</p>
+          <p className="phero__lead">Adjustly is based in Pennsylvania. We connect property owners with licensed public adjusting firms and vetted contractors in our Advocate network — [STATES_SERVED]. Our Advocate network is growing: select a state to learn more, or tell us where your property is and we'll look for a licensed firm that serves your area.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
-            <Badge variant="accent" icon="map-pin">Licensed in Pennsylvania</Badge>
-            <Badge variant="brand" icon="shield-check">We represent owners, not insurers</Badge>
-            <Badge variant="outline" icon="map" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Nationwide network</Badge>
+            <Badge variant="accent" icon="map-pin">Based in Pennsylvania</Badge>
+            <Badge variant="brand" icon="shield-check">On the owner's side, never the insurer's</Badge>
+            <Badge variant="outline" icon="map" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Growing Advocate network</Badge>
           </div>
         </div>
       </section>
@@ -88,8 +88,8 @@ function App(){
       <section className="section">
         <div className="wrap">
           <div className="shead shead--plain"><span className="u-eyebrow">Coverage map</span>
-            <h2>Pennsylvania home base, national reach.</h2>
-            <p>Pennsylvania is our licensed home state. Across the rest of the country, Adjustly provides access to experienced public adjusters, damage appraisers, and restoration professionals through our network — subject to state licensing. Network availability: [STATES_SERVED].</p>
+            <h2>Pennsylvania home base, a growing network.</h2>
+            <p>Adjustly is based in Pennsylvania. Through our Advocate network, we connect property owners with independent, licensed public adjusting firms and with vetted, insured contractors — subject to each state's licensing rules. The firms and contractors do the claim and repair work; Adjustly makes the introduction. Network availability: [STATES_SERVED].</p>
           </div>
 
           <div className="mapgrid">
@@ -97,23 +97,24 @@ function App(){
           </div>
 
           <div className="maplegend">
-            <div className="maplegend__item"><span className="maplegend__swatch maplegend__swatch--home"></span>Licensed home state (Pennsylvania)</div>
+            <div className="maplegend__item"><span className="maplegend__swatch maplegend__swatch--home"></span>Home base (Pennsylvania)</div>
             <div className="maplegend__item"><span className="maplegend__swatch maplegend__swatch--network"></span>Network availability — [STATES_SERVED]</div>
           </div>
 
           <div style={{marginTop:'30px',maxWidth:'820px'}}>
             <DisclaimerCallout title="Licensing is state-specific" variant="warning">
-              Public adjusters are licensed individually in each state, and the services we can offer depend on where licensure exists. Listing a state here does not imply licensure in that state. Adjustly's confirmed licensed jurisdiction is Pennsylvania (Pennsylvania Public Adjuster #1289230); other states are served through our professional network where permitted. Confirmed states served: [STATES_SERVED].
+              Public adjusters are licensed individually in each state. Adjustly does not perform public adjusting services; claim representation is provided only by the licensed public adjusting firm you choose. Listing a state here does not mean a firm in our Advocate network is licensed there. Our Advocate network is growing — tell us where your property is and we'll look for a licensed firm that serves your area. Confirmed states served by network firms: [STATES_SERVED].
             </DisclaimerCallout>
           </div>
+          <div style={{marginTop:'16px',maxWidth:'820px'}}><DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout></div>
         </div>
       </section>
 
       <section className="ctaband">
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
-          <h2>Not sure if we cover your area?</h2>
-          <p>Tell us where your property is. A licensed public adjuster will let you know how we can help — free, with no obligation.</p>
+          <h2>Not sure if there's a firm in your area?</h2>
+          <p>Our Advocate network is growing. Tell us where your property is and we'll look for a licensed public adjusting firm that serves your area — free, with no obligation.</p>
           <div className="ctaband__cta">
             <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Ask about my area</Button>
             <Button variant="secondary" size="lg" href="about.html">Learn about our network</Button>

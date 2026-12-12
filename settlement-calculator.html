@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Claim Settlement Calculator — an illustrative, educational tool showing how a deductible and depreciation can affect a property claim. It is not an estimate, an offer, or a guarantee of any settlement amount.">
+<meta name="description" content="Claim Settlement Calculator — an illustrative, educational tool showing how a deductible and depreciation can affect a property claim. Results are illustrative only, not an estimate, an offer, advice or a guarantee of any settlement amount from Adjustly.">
 <title>Claim Settlement Calculator (Illustrative Only) — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -80,7 +80,7 @@ function Calculator(){
         </div>
         <div className="calc__discwrap">
           <DisclaimerCallout title="Not an estimate" variant="warning">
-            This calculator is for illustration and education only. It is not an estimate, an offer, or a guarantee of any settlement amount. Actual claim outcomes depend on your specific policy, the facts of the loss, and your insurer's determination.
+            This calculator is for illustration and education only. Its results are not an estimate, an offer, advice, or a guarantee of any settlement amount from Adjustly. Actual claim outcomes depend on your specific policy, the facts of the loss, and your insurer's determination.
           </DisclaimerCallout>
         </div>
       </div>
@@ -107,7 +107,7 @@ function Calculator(){
         <p className="calc__note">Many policies pay Actual Cash Value first, then release the remaining recoverable depreciation after repairs are completed and documented. Whether that applies to you — and how depreciation, code upgrades, and other coverages are handled — depends entirely on your policy.</p>
 
         <div className="calc__cta">
-          <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right" fullWidth>Request a real, free claim review</Button>
+          <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right" fullWidth>Connect with a licensed public adjusting firm</Button>
         </div>
       </div>
     </div>
@@ -148,23 +148,24 @@ function App(){
           </div>
           <div className="prose">
             <p>Real property claims are rarely as simple as "cost minus deductible." A complete claim can involve hidden damage, matching issues, code and ordinance upgrades, business interruption, additional living expenses, recoverable depreciation, sublimits, and endorsements — none of which a quick calculator can account for.</p>
-            <p>That's exactly why this tool deliberately shows only a rough illustration. The figures above are not a quote, an estimate, or anything your insurer is obligated to pay. The only way to understand what you may be owed is to review your actual policy and the facts of your loss with a licensed professional.</p>
+            <p>That's exactly why this tool deliberately shows only a rough illustration. The figures above are not a quote, an estimate, or anything your insurer is obligated to pay. The only way to understand what you may be owed is to review your actual policy and the facts of your loss with a licensed professional — for example, a licensed public adjusting firm in our Advocate network.</p>
           </div>
           <div style={{marginTop:'22px'}}>
             <DisclaimerCallout title="Educational, not advice" variant="default">
-              This page is general education, not legal or coverage advice, and creates no client relationship. Experience is attributed to our licensed principal — Pennsylvania Public Adjuster #1289230 — and a second-generation family of public adjusters. Adjustly is a new, independent company and guarantees no claim outcome.
+              The results above are illustrative only — not an estimate, valuation, or coverage advice from Adjustly — and this page creates no client relationship. {A.COMPLIANCE.NO_GUARANTEE}
             </DisclaimerCallout>
           </div>
+          <div style={{marginTop:'16px'}}><DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout></div>
         </div>
       </section>
 
       <section className="ctaband">
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
-          <h2>Want a real number you can trust?</h2>
-          <p>Skip the guesswork. A licensed public adjuster can review your policy and your loss and explain your options — free, with no obligation.</p>
+          <h2>Want your actual claim looked at?</h2>
+          <p>Skip the guesswork. Get connected with a licensed public adjusting firm in our Advocate network. The firm can review your policy and your loss and explain your options — free, with no obligation.</p>
           <div className="ctaband__cta">
-            <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get a free claim review</Button>
+            <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get connected with a licensed firm</Button>
             <Button variant="secondary" size="lg" href="settlement-audit.html">Request a free settlement audit</Button>
           </div>
         </div>

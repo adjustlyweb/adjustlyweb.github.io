@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Free Insurance Claim Documentation Guide — how to photograph, inventory, and log your property loss so your claim file tells the full story: room-by-room photos, video walkthroughs, contents inventory, receipts, and a communication log. Educational, not legal advice.">
+<meta name="description" content="Free Insurance Claim Documentation Guide — how to photograph, inventory, and log your property loss so your claim file tells the full story: room-by-room photos, video walkthroughs, contents inventory, receipts, and a communication log. Adjustly helps property owners get organized and connects them with licensed public adjusting firms. Educational, not legal advice.">
 <title>Insurance Claim Documentation Guide — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -113,8 +113,17 @@ function App(){
             </div>
           ))}
 
+          <div className="res__block">
+            <h2>Need a hand getting organized?</h2>
+            <p>Pulling all of this together while you're recovering from a loss is a lot. This is where Adjustly's free claim preparation help comes in: we can help you gather your photos, videos, receipts, inventories and the basic facts of the loss, and explain how the claim process works. When you're ready, we connect you with an independent, licensed public adjusting firm in our Advocate network, and your organized file lets the firm take it from there.</p>
+            <p>Adjustly does not prepare estimates, value your loss, interpret your coverage, or present your claim to your insurer. That work is done by the licensed public adjusting firm you choose, which represents you and handles your claim directly with you.</p>
+          </div>
+
           <div style={{margin:'2em 0 0'}}>
-            <DisclaimerCallout title="Educational, not legal advice">This guide is free general information for property owners — it represents owners' interests, never insurers', and it is not legal advice. Every policy and loss is different, and we do not guarantee any claim outcome. For documentation specific to your situation, consult a licensed professional.</DisclaimerCallout>
+            <DisclaimerCallout title="Educational, not legal advice">This guide is free general information for property owners. Every policy and loss is different. {A.COMPLIANCE.NO_GUARANTEE} For documentation specific to your situation, consult a licensed professional.</DisclaimerCallout>
+          </div>
+          <div style={{margin:'14px 0 0'}}>
+            <DisclaimerCallout title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our full disclosures</a>.</DisclaimerCallout>
           </div>
 
           <p style={{marginTop:'1.6em'}}>
@@ -126,8 +135,8 @@ function App(){
       <section className="ctaband">
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
-          <h2>Want help documenting and presenting your claim?</h2>
-          <p>A licensed public adjuster can document the loss, interpret your policy, and advocate on your behalf — free review, no obligation, and always on your side.</p>
+          <h2>Want help getting your claim organized?</h2>
+          <p>Adjustly can help you get your documentation in order and connect you with a licensed public adjusting firm in our Advocate network. The firm will review your situation free, with no obligation, and represents you — not your insurer.</p>
           <div className="ctaband__cta">
             <Button variant="inverse" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Get a free claim review</Button>
             <Button variant="secondary" size="lg" href="resource-emergency-checklist.html">See the emergency checklist</Button>

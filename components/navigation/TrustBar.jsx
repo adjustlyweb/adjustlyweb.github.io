@@ -20,10 +20,10 @@ if (typeof document !== 'undefined' && !document.getElementById('adj-trustbar-cs
 }
 
 const DEFAULT_ITEMS = [
-  { icon: 'shield-check', label: 'We represent owners, not insurers' },
-  { icon: 'badge-check', label: 'Licensed public adjusters' },
-  { icon: 'map-pin', label: 'Nationwide restoration network' },
-  { icon: 'hand-coins', label: 'Free, no-obligation policy review' },
+  { icon: 'shield-check', label: 'Licensed public adjusting firms' },
+  { icon: 'hard-hat', label: 'Vetted, insured contractors' },
+  { icon: 'map-pin', label: 'Growing Advocate network' },
+  { icon: 'hand-coins', label: 'Free for property owners' },
 ];
 
 /** Horizontal trust-signal strip. Factual claims only — no invented stats. */

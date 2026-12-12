@@ -736,9 +736,9 @@ if (typeof document !== 'undefined' && !document.getElementById('adj-leadform-cs
  * Keep "free" genuinely free; include the privacy/no-obligation note.
  */
 function LeadForm({
-  eyebrow = 'Free policy review',
-  title = 'See what your policy really owes you',
-  subtitle = 'Send a few details and a licensed public adjuster will review your situation — free, with no obligation.',
+  eyebrow = 'Free claim review',
+  title = 'Get connected with a licensed firm',
+  subtitle = 'Send a few details and we’ll connect you with a licensed public adjusting firm in our Advocate network to review your situation — free, with no obligation.',
   submitLabel = 'Request my free review',
   inverse = false,
   note,
@@ -831,7 +831,7 @@ function LeadForm({
     iconPosition: "right"
   }, submitLabel), /*#__PURE__*/React.createElement("p", {
     className: "adj-leadform__note"
-  }, note || /*#__PURE__*/React.createElement(React.Fragment, null, "Free and no obligation. By submitting you agree to our ", /*#__PURE__*/React.createElement("a", {
+  }, note || /*#__PURE__*/React.createElement(React.Fragment, null, "Free and no obligation. Adjustly is a referral service and does not adjust or negotiate claims. By submitting you agree to our ", /*#__PURE__*/React.createElement("a", {
     href: "#"
   }, "privacy policy"), ". This is not legal advice."))));
 }
@@ -1067,15 +1067,14 @@ const DEFAULT_COLS = [{
 /** Navy site footer using the white logo lockup, with a verifiable license badge + disclaimer. */
 function SiteFooter({
   logoSrc = 'assets/logo/adjustly-logo-white.png',
-  tagline = 'Licensed public adjusters and a nationwide restoration network who represent property owners — never insurance companies.',
+  tagline = 'Adjustly connects property owners with licensed public adjusting firms and vetted contractors after property damage. Free for property owners.',
   columns = DEFAULT_COLS,
-  licenseNumber = 'PA-1098842',
-  licenseState = 'Florida Public Adjuster',
   disclaimer
 }) {
   React.useEffect(() => {
     if (window.lucide) window.lucide.createIcons();
   });
+  const C = typeof window !== 'undefined' && window.ADJUSTLY && window.ADJUSTLY.COMPLIANCE || {};
   const year = new Date().getFullYear();
   return /*#__PURE__*/React.createElement("footer", {
     className: "adj-footer"
@@ -1090,11 +1089,7 @@ function SiteFooter({
     alt: "Adjustly \u2014 Property Damage Advocacy Group"
   }), /*#__PURE__*/React.createElement("p", {
     className: "adj-footer__tag"
-  }, tagline), /*#__PURE__*/React.createElement(__ds_scope.LicenseBadge, {
-    inverse: true,
-    number: licenseNumber,
-    state: licenseState
-  })), columns.map(c => /*#__PURE__*/React.createElement("div", {
+  }, tagline)), columns.map(c => /*#__PURE__*/React.createElement("div", {
     className: "adj-footer__col",
     key: c.title
   }, /*#__PURE__*/React.createElement("h4", null, c.title), /*#__PURE__*/React.createElement("ul", null, c.links.map(([label, href]) => /*#__PURE__*/React.createElement("li", {
@@ -1105,7 +1100,7 @@ function SiteFooter({
     className: "adj-footer__rule"
   }), /*#__PURE__*/React.createElement("p", {
     className: "adj-footer__disc"
-  }, disclaimer || `Adjustly Property Damage Advocacy Group represents property owners and policyholders only — never insurance companies. Public-adjusting services are provided by the licensed public adjuster named above; advocacy and experience are attributed to the licensed principal and our second-generation family of adjusters. Content on this site is educational and is not legal advice. We do not guarantee any claim outcome. Free services are provided at no cost and with no obligation.`), /*#__PURE__*/React.createElement("div", {
+  }, disclaimer || [C.ROLE, C.PAYMENT, C.NO_GUARANTEE].filter(Boolean).join(' ')), /*#__PURE__*/React.createElement("div", {
     className: "adj-footer__bottom"
   }, /*#__PURE__*/React.createElement("div", {
     className: "adj-footer__legal"
@@ -1114,8 +1109,8 @@ function SiteFooter({
   }, "Privacy policy"), /*#__PURE__*/React.createElement("a", {
     href: "#"
   }, "Terms of use"), /*#__PURE__*/React.createElement("a", {
-    href: "#"
-  }, "Licensing & disclosures"), /*#__PURE__*/React.createElement("a", {
+    href: C.DISCLOSURES_HREF || 'disclosures.html'
+  }, "Disclosures"), /*#__PURE__*/React.createElement("a", {
     href: "#"
   }, "Accessibility")), /*#__PURE__*/React.createElement("span", {
     className: "adj-footer__copy"
@@ -1332,16 +1327,16 @@ if (typeof document !== 'undefined' && !document.getElementById('adj-trustbar-cs
 }
 const DEFAULT_ITEMS = [{
   icon: 'shield-check',
-  label: 'We represent owners, not insurers'
+  label: 'Licensed public adjusting firms'
 }, {
-  icon: 'badge-check',
-  label: 'Licensed public adjusters'
+  icon: 'hard-hat',
+  label: 'Vetted, insured contractors'
 }, {
   icon: 'map-pin',
-  label: 'Nationwide restoration network'
+  label: 'Growing Advocate network'
 }, {
   icon: 'hand-coins',
-  label: 'Free, no-obligation policy review'
+  label: 'Free for property owners'
 }];
 
 /** Horizontal trust-signal strip. Factual claims only — no invented stats. */

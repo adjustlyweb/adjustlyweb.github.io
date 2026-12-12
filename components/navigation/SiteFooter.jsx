@@ -1,5 +1,4 @@
 import React from 'react';
-import { LicenseBadge } from '../feedback/LicenseBadge.jsx';
 
 const CSS = `
 .adj-footer { background: var(--navy-900); color: var(--text-on-inverse-muted); }
@@ -34,16 +33,16 @@ const DEFAULT_COLS = [
   { title: 'Learn', links: [['Claim guides','#'],['Before a loss','#'],['Glossary','#'],['FAQ','#']] },
 ];
 
-/** Navy site footer using the white logo lockup, with a verifiable license badge + disclaimer. */
+/** Navy site footer using the white logo lockup, with the compliance disclaimer (no license badge: Adjustly is not a public adjuster). */
 export function SiteFooter({
   logoSrc = 'assets/logo/adjustly-logo-white.png',
-  tagline = 'Licensed public adjusters and a nationwide restoration network who represent property owners — never insurance companies.',
+  tagline = 'Adjustly connects property owners with licensed public adjusting firms and vetted contractors after property damage. Free for property owners.',
   columns = DEFAULT_COLS,
-  licenseNumber = 'PA-1098842',
-  licenseState = 'Florida Public Adjuster',
   disclaimer,
 }) {
   React.useEffect(() => { if (window.lucide) window.lucide.createIcons(); });
+  // Compliance text lives in site-common.js (window.ADJUSTLY.COMPLIANCE) — one source of truth.
+  const C = (typeof window !== 'undefined' && window.ADJUSTLY && window.ADJUSTLY.COMPLIANCE) || {};
   const year = new Date().getFullYear();
   return (
     <footer className="adj-footer">
@@ -52,7 +51,6 @@ export function SiteFooter({
           <div className="adj-footer__brand">
             <img src={logoSrc} alt="Adjustly — Property Damage Advocacy Group" />
             <p className="adj-footer__tag">{tagline}</p>
-            <LicenseBadge inverse number={licenseNumber} state={licenseState} />
           </div>
           {columns.map((c) => (
             <div className="adj-footer__col" key={c.title}>
@@ -63,11 +61,11 @@ export function SiteFooter({
         </div>
         <hr className="adj-footer__rule" />
         <p className="adj-footer__disc">
-          {disclaimer || `Adjustly Property Damage Advocacy Group represents property owners and policyholders only — never insurance companies. Public-adjusting services are provided by the licensed public adjuster named above; advocacy and experience are attributed to the licensed principal and our second-generation family of adjusters. Content on this site is educational and is not legal advice. We do not guarantee any claim outcome. Free services are provided at no cost and with no obligation.`}
+          {disclaimer || [C.ROLE, C.PAYMENT, C.NO_GUARANTEE].filter(Boolean).join(' ')}
         </p>
         <div className="adj-footer__bottom">
           <div className="adj-footer__legal">
-            <a href="#">Privacy policy</a><a href="#">Terms of use</a><a href="#">Licensing & disclosures</a><a href="#">Accessibility</a>
+            <a href="#">Privacy policy</a><a href="#">Terms of use</a><a href={C.DISCLOSURES_HREF || 'disclosures.html'}>Disclosures</a><a href="#">Accessibility</a>
           </div>
           <span className="adj-footer__copy">© {year} Adjustly PDAG</span>
         </div>
