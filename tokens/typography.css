@@ -24,6 +24,7 @@
   --fs-h1:      clamp(2.5rem, 1.5rem + 4.4vw, 4.5rem); /* @kind other */  /* 40 → 72  */
   --fs-h2:      clamp(2rem, 1.4rem + 2.6vw, 3.25rem); /* @kind other */   /* 32 → 52  */
   --fs-h3:      clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem); /* @kind other */ /* 24 → 36  */
+  --fs-h5:      clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem); /* @kind other *//* 18 → 21 */
   --fs-h4:      clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); /* @kind other *//* 20 → 26  */
 
   /* ---- Text scale ---- */

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Who we serve — Adjustly represents homeowners, business owners, commercial property owners, HOAs, churches, schools, municipalities, and more. We advocate for property owners, never insurance companies.">
+<meta name="description" content="Who we serve — Adjustly connects homeowners, business owners, commercial property owners, HOAs, churches, schools, municipalities and more with licensed public adjusting firms and vetted contractors after property damage. On the property owner's side, never the insurer's.">
 <title>Who We Serve — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -24,6 +24,8 @@
 <script type="text/babel">
 const { SiteHeader, SiteFooter, TrustBar, Badge, Button, DisclaimerCallout } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
+
+const C = A.COMPLIANCE;
 
 const AUDIENCES = [
   ['home','Homeowners'],
@@ -56,15 +58,15 @@ function App(){
           <div>
             <span className="phero__crumb"><a href="index.html">Adjustly</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Who We Serve</span>
             <h1>Who we serve.</h1>
-            <p className="phero__lead">From a single-family home to an industrial complex, property owners across the spectrum face the same imbalance: the insurance company has experts, and you should too. Adjustly advocates for property owners — never insurance companies.</p>
+            <p className="phero__lead">From a single-family home to an industrial complex, property owners face the same imbalance after damage: the insurance company has experts, and you should too. Adjustly connects property owners with licensed public adjusting firms for claim representation, and with vetted contractors for emergency services and repairs. We're on the property owner's side, never the insurer's.</p>
             <div style={{display:'flex',gap:'10px',flexWrap:'wrap',marginBottom:'18px'}}>
               <Badge variant="brand" icon="shield-check">Owners, not insurers</Badge>
               <Badge variant="accent" icon="home">Residential</Badge>
               <Badge variant="outline" icon="building-2" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Commercial</Badge>
             </div>
             <TrustBar inverse bordered={false} separators items={[
-              {icon:'badge-check', label:'Licensed PA Public Adjuster #1289230'},
-              {icon:'map-pin', label:'Nationwide network'},
+              {icon:'briefcase', label:'Licensed firms in our network'},
+              {icon:'hard-hat', label:'Vetted, insured contractors'},
             ]} />
           </div>
           <div className="formcol">
@@ -72,15 +74,17 @@ function App(){
               <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right" fullWidth>Get a free claim review</Button>
               <Button variant="secondary" size="lg" href="risk-assessment.html" fullWidth>Free Property Risk Assessment</Button>
             </div>
+            {/* Compact DISCLAIMER 1 next to the hero claim CTA; full text in the disclaimer section below. */}
+            <p className="discnote">{C.D1_SHORT} <a href={C.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
           </div>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap">
-          <div className="shead shead--plain"><span className="u-eyebrow">The property owners we advocate for</span>
-            <h2>Different properties, the same right to representation.</h2>
-            <p>Most people file only a few claims in a lifetime. Insurance companies handle thousands every year. Whatever you own, you have the right to an experienced advocate on your side.</p>
+          <div className="shead shead--plain"><span className="u-eyebrow">The property owners we help</span>
+            <h2>Different properties, the same right to experienced help.</h2>
+            <p>Most people file only a few claims in a lifetime. Insurance companies handle thousands every year. Whatever you own, you have the right to experienced, licensed professionals on your side, and Adjustly can help you find them.</p>
           </div>
           <div className="pills" style={{marginTop:'8px'}}>
             {AUDIENCES.map((a,i)=>(
@@ -93,28 +97,31 @@ function App(){
       <section className="section section--tint">
         <div className="wrap">
           <div className="shead shead--plain"><span className="u-eyebrow">Two paths</span>
-            <h2>Find the advocacy that fits your property.</h2>
+            <h2>Find the help that fits your property.</h2>
           </div>
           <div className="grid grid-2" style={{marginTop:'8px'}}>
             <div className="audcard">
               <span className="audcard__icon"><i data-lucide="home" aria-hidden="true"></i></span>
               <h3>Residential</h3>
-              <p>Homeowners facing wind, hail, fire, smoke, water, or storm damage. We help you document the loss, understand your coverage, and pursue a fair claim — and we can help you prepare before disaster strikes.</p>
+              <p>Homeowners facing wind, hail, fire, smoke, water or storm damage. We help you get organized and connect you with a licensed public adjusting firm for your claim, and with vetted contractors for emergency services and repairs. We can also help you prepare before disaster strikes.</p>
               <Button variant="primary" href="residential.html" icon="arrow-right" iconPosition="right">For homeowners</Button>
             </div>
             <div className="audcard">
               <span className="audcard__icon"><i data-lucide="building-2" aria-hidden="true"></i></span>
               <h3>Commercial</h3>
-              <p>Apartment complexes, hotels, retail, industrial facilities, offices, churches, schools, and healthcare. Large, complex losses — including business interruption — handled by advocates who answer to you.</p>
+              <p>Apartment complexes, hotels, retail, industrial facilities, offices, churches, schools and healthcare. For large, complex losses, including business interruption, we connect you with licensed public adjusting firms that work for the owner, never the insurer.</p>
               <Button variant="primary" href="commercial.html" icon="arrow-right" iconPosition="right">For commercial owners</Button>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--disc">
         <div className="wrap--narrow">
-          <DisclaimerCallout title="Educational, not legal advice">This page is general information about the property owners we serve and is not legal or insurance advice. Coverage and outcomes depend on your specific policy and the facts of your loss. Experience is attributed to our licensed principal — Pennsylvania Public Adjuster #1289230 — and a second-generation family of public adjusters. Adjustly is a new, independent company and does not guarantee any claim outcome.</DisclaimerCallout>
+          <div className="discstack discstack--2">
+            <DisclaimerCallout variant="default" title={C.D1_TITLE}>{C.D1}</DisclaimerCallout>
+            <DisclaimerCallout variant="default" title={C.D2_TITLE}>{C.D2} <a href={C.DISCLOSURES_HREF}>Read all disclosures</a>.</DisclaimerCallout>
+          </div>
         </div>
       </section>
 
@@ -122,7 +129,7 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
           <h2>Whatever you own, you don't have to face your insurer alone.</h2>
-          <p>Talk to a licensed public adjuster about your property and your claim. Free, with no obligation.</p>
+          <p>Tell us about your property and your claim. A licensed public adjusting firm in our Advocate network will review your situation, free and with no obligation.</p>
           <div className="ctaband__cta">
             <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get a free claim review</Button>
             <Button variant="secondary" size="lg" href="services.html">See our services</Button>

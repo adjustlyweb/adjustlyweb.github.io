@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="The Adjustly Property Protection Review™ — a free, no-obligation property risk assessment: coverage gap review, claim education, property health inspection, digital documentation, and personalized recommendations.">
+<meta name="description" content="The Adjustly Property Protection Review™ — a free, no-obligation pre-loss property risk assessment by a qualified professional from our Advocate network: policy questions to ask, claim education, a property condition check, digital documentation and practical recommendations.">
 <title>Free Property Risk Assessment — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -34,7 +34,7 @@ function AssessmentForm(){
     <form className="adj-leadform adj-leadform--inverse" noValidate onSubmit={(e)=>{e.preventDefault(); A.submitLead(e,'New Adjustly lead — Free Property Risk Assessment','risk');}}>
       <div className="adj-leadform__eyebrow"><i data-lucide="shield-check" aria-hidden="true"></i>Free Property Protection Review™</div>
       <h3 className="adj-leadform__title">Schedule your complimentary assessment</h3>
-      <p className="adj-leadform__sub">No cost. No obligation. A licensed advocate will reach out to schedule.</p>
+      <p className="adj-leadform__sub">No cost. No obligation. Someone from our Advocate network will reach out to schedule.</p>
       <div className="adj-leadform__grid">
         <Field label="Full name" name="name" autoComplete="name" required inverse placeholder="Jordan Rivera" />
         <Field label="Phone" name="phone" type="tel" autoComplete="tel" required inverse placeholder="(555) 010-2837" />
@@ -45,18 +45,18 @@ function AssessmentForm(){
       </div>
       <div className="adj-leadform__actions">
         <Button type="submit" variant="inverse" size="lg" fullWidth icon="arrow-right" iconPosition="right">Schedule appointment</Button>
-        <p className="adj-leadform__note">Free and no obligation. We do not sell insurance. This is educational and not legal advice.</p>
+        <p className="adj-leadform__note">Free and no obligation. Performed by a qualified professional from our Advocate network, not by Adjustly. We do not sell insurance. {A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'inherit',textDecoration:'underline'}}>Read our disclosures</a>.</p>
       </div>
     </form>
   );
 }
 
 const FIVE = [
-  ['Insurance Coverage Gap Review','Many homeowners assume their policy covers "everything." Often it doesn\'t. Someone from our advocate network reviews your current policy to help identify potential coverage gaps, limitations, exclusions, deductibles, and endorsements that may leave you exposed after a loss. We do not sell insurance — we help you make informed decisions before disaster strikes.'],
-  ['Insurance Claim Education','Most people file only a handful of claims in a lifetime, while insurers handle thousands every day. We explain your legal right to representation, how claims really work, common mistakes, documentation tips, hidden coverages, depreciation, replacement cost vs. actual cash value, supplemental claims, and the appraisal process.'],
-  ['Property Health & Risk Inspection','Your home may already show signs of damage that could become much larger problems. We inspect for visible conditions — roof deterioration, storm damage, water intrusion, moisture, drainage, foundation concerns, tree hazards, ventilation, potential mold, and safety hazards. If we find evidence of damage that may be covered, we\'ll explain your options.'],
-  ['Digital Property Documentation','One of the most overlooked steps in preparing for a claim is documenting your property\'s condition before a loss. We photograph important areas to help create a visual record. Many homeowners wish they had "before" photos after a loss — we help provide them.'],
-  ['Personalized Risk Reduction Recommendations','After the assessment you\'ll receive practical recommendations that may help reduce future risks — maintenance suggestions, safety improvements, documentation tips, and insurance questions to discuss with your professional.'],
+  ['Policy Questions Walk-Through','Many homeowners assume their policy covers "everything." Often it doesn\'t. A qualified professional from our Advocate network walks through your declarations page with you and helps you list questions about limits, exclusions, deductibles, and endorsements to take to your insurance agent or carrier. Adjustly does not sell insurance or interpret your policy, and this is not a coverage determination — it helps you ask better questions before disaster strikes.'],
+  ['Insurance Claim Education','Most people file only a handful of claims in a lifetime, while insurers handle thousands every day. You\'ll learn how claims generally work, your right to hire a licensed public adjuster, common mistakes, documentation tips, depreciation, replacement cost vs. actual cash value, supplemental claims, and the appraisal process.'],
+  ['Property Health & Risk Inspection','Your home may already show signs of damage that could become much larger problems. The professional visually checks for conditions such as roof deterioration, storm damage, water intrusion, moisture, drainage, foundation concerns, tree hazards, ventilation, potential mold, and safety hazards. If there are signs of damage that may lead to a claim, Adjustly can connect you with a licensed public adjusting firm in our Advocate network — or with a Contractor Advocate for repairs.'],
+  ['Digital Property Documentation','One of the most overlooked steps in preparing for a claim is documenting your property\'s condition before a loss. The professional photographs important areas to help you create a visual record. Many homeowners wish they had "before" photos after a loss — this visit helps you have them.'],
+  ['Personalized Risk Reduction Recommendations','After the assessment you\'ll receive practical recommendations that may help reduce future risks — maintenance suggestions, safety improvements, documentation tips, and insurance questions to discuss with your insurance agent.'],
 ];
 
 function App(){
@@ -70,16 +70,16 @@ function App(){
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
           <div>
-            <span className="phero__crumb"><a href="index.html">Free Property Protection</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Risk Assessment</span>
+            <span className="phero__crumb"><a href="index.html">Home</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Risk Assessment</span>
             <h1>Protect your home before disaster strikes.</h1>
-            <p className="phero__lead">Our comprehensive Property Risk Assessment helps you discover risks, strengthen your insurance position, and better protect your family — absolutely free, with no obligation.</p>
+            <p className="phero__lead">A Property Risk Assessment, performed by a qualified professional from our Advocate network, helps you spot risks, get your documentation in order, and better protect your family — absolutely free, with no obligation.</p>
             <div style={{display:'flex',gap:'10px',flexWrap:'wrap',marginBottom:'18px'}}>
               <Badge variant="accent" icon="gift">100% free</Badge>
               <Badge variant="brand" icon="shield-check">No obligation</Badge>
-              <Badge variant="outline" icon="badge-check" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Licensed advocates</Badge>
+              <Badge variant="outline" icon="badge-check" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Qualified professionals</Badge>
             </div>
             <TrustBar inverse bordered={false} separators items={[
-              {icon:'shield-check', label:'We represent owners, not insurers'},
+              {icon:'shield-check', label:"On the owner's side, never the insurer's"},
               {icon:'camera', label:'Digital "before" documentation included'},
             ]} />
           </div>
@@ -94,7 +94,7 @@ function App(){
           </div>
           <div className="prose">
             <p>Most homeowners only think about their insurance after something bad happens. By then, it may be too late. Adjustly believes the best insurance claim is the one you're prepared for <em>before</em> disaster strikes.</p>
-            <p>Our Property Risk Assessment is a comprehensive consultation designed to educate homeowners while identifying potential property and insurance risks before they become expensive problems. Best of all — there is absolutely no cost or obligation.</p>
+            <p>A Property Risk Assessment is a consultation with a qualified professional from our Advocate network, designed to educate homeowners and point out potential property risks — and questions to ask about your insurance — before they become expensive problems. Adjustly arranges the visit; the professional performs it. Best of all — there is absolutely no cost or obligation.</p>
           </div>
         </div>
       </section>
@@ -105,7 +105,7 @@ function App(){
             <div className="shead__num">5</div>
             <div className="shead__txt"><span className="u-eyebrow">What's included</span>
               <h2>Five valuable services during your complimentary assessment.</h2>
-              <p>Each one is designed to leave you better prepared than when we arrived — whether you ever become a client or not.</p>
+              <p>Each one is designed to leave you better prepared than before the visit — whether or not you ever have a claim.</p>
             </div>
           </div>
           <div className="five">
@@ -125,18 +125,21 @@ function App(){
           <div className="split__aside">
             <span className="u-eyebrow">Why it's free</span>
             <h2>Because our mission is education.</h2>
-            <p>We believe informed property owners make better decisions, and we want families to understand their insurance policies before they ever need to use them. Whether you become a client or not, we want you to leave better prepared.</p>
+            <p>We believe informed property owners make better decisions, and we want families to understand how insurance claims work before they ever need to file one. Whether or not you ever have a claim, we want you to come away better prepared.</p>
           </div>
           <div className="trademark">
             <h3>The Adjustly Property Protection Review™</h3>
-            <p>Our signature, education-first program — a free, memorable assessment that referral partners (roofers, realtors, mortgage professionals, plumbers, HVAC, and restoration contractors) can confidently recommend. It could help a homeowner save thousands before they ever have a claim.</p>
+            <p>Our signature, education-first program — a free, memorable assessment that roofers, realtors, mortgage professionals, plumbers, HVAC, and restoration contractors can confidently recommend to the homeowners they serve. It helps a homeowner get prepared before they ever have a claim.</p>
           </div>
         </div>
       </section>
 
-      <section className="section section--tint">
-        <div className="wrap--narrow">
-          <DisclaimerCallout title="Educational, not legal advice">Adjustly represents property owners, never insurers. We do not sell insurance. This assessment is educational and is not legal advice, and we do not guarantee any claim outcome.</DisclaimerCallout>
+      <section className="section section--tint section--disc">
+        <div className="wrap">
+          <div className="discstack discstack--2">
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2}</DisclaimerCallout>
+          </div>
         </div>
       </section>
 

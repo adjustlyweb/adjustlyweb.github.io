@@ -126,25 +126,25 @@ window.ADJUSTLY = (function () {
   var NAV = [
     { label: 'Free Reviews', href: 'risk-assessment.html', cols: 1, children: [
       { label: 'Free Property Risk Assessment', href: 'risk-assessment.html', icon: 'shield-check',
-        desc: 'Find coverage gaps and property risks before a loss happens.' },
+        desc: 'Spot property risks and list questions for your insurance agent before a loss.' },
       { label: 'Free Claim Settlement Audit', href: 'settlement-audit.html', icon: 'file-search',
-        desc: 'A second look at a claim your insurer already paid.' },
+        desc: 'A licensed firm takes a second look at a claim your insurer already paid.' },
       { label: 'Do I Have a Claim?', href: 'claim-quiz.html', icon: 'circle-help',
         desc: 'A two-minute quiz to see where you stand.' },
     ],
-      feature: { eyebrow: 'Free · No obligation', title: 'Get a free claim review', copy: 'Tell us what happened and we will follow up. No cost, no obligation.', cta: 'Start my review', href: 'contact.html#start' },
+      feature: { eyebrow: 'Free · No obligation', title: 'Get a free claim review', copy: 'Tell us what happened and we\u2019ll connect you with a licensed public adjusting firm. No cost, no obligation.', cta: 'Start my review', href: 'contact.html#start' },
       featureByAudience: {
-        residential: { eyebrow: 'Homeowners · Free', title: 'Free home claim review', copy: 'Storm, water or fire damage at home? Tell us what happened.', cta: 'Start my review', href: 'contact.html#start' },
-        commercial: { eyebrow: 'Businesses · Free', title: 'Free business claim review', copy: 'Property, inventory or lost income? Tell us what happened.', cta: 'Start my review', href: 'contact.html#start' } } },
+        residential: { eyebrow: 'Homeowners · Free', title: 'Free home claim review', copy: 'Storm, water or fire damage at home? Tell us what happened and we\u2019ll connect you with a licensed firm.', cta: 'Start my review', href: 'contact.html#start' },
+        commercial: { eyebrow: 'Businesses · Free', title: 'Free business claim review', copy: 'Property, inventory or lost income? Tell us what happened and we\u2019ll connect you with a licensed firm.', cta: 'Start my review', href: 'contact.html#start' } } },
     { label: 'Services', href: 'services.html', cols: 2, children: [
-      { label: 'Public Adjusting', href: 'services-public-adjusting.html', icon: 'shield', desc: 'How public adjusting works for policyholders.' },
-      { label: 'Claim Review', href: 'services-claim-review.html', icon: 'clipboard-check', desc: 'An expert read of your policy, estimate and letters.' },
-      { label: 'Damage Appraisal', href: 'services-damage-appraisal.html', icon: 'scale', desc: 'Help when you and your insurer disagree on the amount.' },
-      { label: 'Property Damage Consultation', href: 'services-consultation.html', icon: 'messages-square', desc: 'Talk through your damage and your options.' },
-      { label: 'Commercial Claims', href: 'services-commercial.html', icon: 'building-2', audience: 'commercial', desc: 'Business property and inventory claims.' },
-      { label: 'Business Interruption', href: 'business-interruption.html', icon: 'briefcase', audience: 'commercial', desc: 'Lost income while your business is closed or slowed.' },
+      { label: 'Public Adjusting Firms', href: 'services-public-adjusting.html', icon: 'shield', desc: 'What a licensed public adjusting firm does, and how we connect you.' },
+      { label: 'Settlement Review', href: 'services-claim-review.html', icon: 'clipboard-check', desc: 'A licensed firm in our network reviews a claim that was already paid.' },
+      { label: 'The Appraisal Process', href: 'services-damage-appraisal.html', icon: 'scale', desc: 'How appraisal works when you and your insurer disagree on the amount.' },
+      { label: 'Property Damage Consultation', href: 'services-consultation.html', icon: 'messages-square', desc: 'Talk through what happened and find the right help.' },
+      { label: 'Commercial Claims', href: 'services-commercial.html', icon: 'building-2', audience: 'commercial', desc: 'Licensed firms for business property and inventory claims.' },
+      { label: 'Business Interruption', href: 'business-interruption.html', icon: 'briefcase', audience: 'commercial', desc: 'Help understanding lost-income claims while your business is closed or slowed.' },
     ],
-      feature: { eyebrow: 'Who we serve', title: 'Homes and businesses', copy: 'We represent property owners only — never insurance companies.', cta: 'See who we serve', href: 'who-we-serve.html' },
+      feature: { eyebrow: 'Who we serve', title: 'Homes and businesses', copy: 'We connect property owners with licensed firms and vetted contractors. Never insurers.', cta: 'See who we serve', href: 'who-we-serve.html' },
       featureByAudience: {
         residential: { eyebrow: 'For homeowners', title: 'Help with home damage', copy: 'Fire, water, wind and storm claims on your home.', cta: 'Homeowner help', href: 'residential.html' },
         commercial: { eyebrow: 'For businesses', title: 'Help with business losses', copy: 'Property, inventory and lost-income claims.', cta: 'Business help', href: 'commercial.html' } },
@@ -156,9 +156,9 @@ window.ADJUSTLY = (function () {
       { label: 'Settlement Calculator', href: 'settlement-calculator.html', icon: 'calculator', desc: 'An illustrative look at how a claim adds up.' },
       { label: 'Coverage Map', href: 'coverage-map.html', icon: 'map', desc: 'Where help is available.' },
     ] },
-    { label: 'Partners', href: 'home-services-partners.html', cols: 1, children: [
-      { label: 'Home-Services Partners', href: 'home-services-partners.html', icon: 'handshake', desc: 'Independent contractors in our referral network.' },
-      { label: 'Become an Advocate', href: 'become-an-advocate.html', icon: 'user-plus', desc: 'Refer property owners to Adjustly.' },
+    { label: 'Contractors', href: 'home-services-partners.html', cols: 1, children: [
+      { label: 'Find a Vetted Contractor', href: 'home-services-partners.html', icon: 'handshake', desc: 'Vetted, insured contractors in our Advocate network.' },
+      { label: 'Become an Advocate', href: 'become-an-advocate.html', icon: 'user-plus', desc: 'Firms and contractors: join the Advocate network.' },
     ] },
   ];
 
@@ -171,19 +171,19 @@ window.ADJUSTLY = (function () {
   ];
 
   // Umpire Services is linked from the Damage Appraisal page only: an umpire is neutral, and the
-  // footer says Adjustly represents policyholders only (risk review, 2026-12-12).
+  // Adjustly does not supply or appoint umpires (compliance rewrite, 2026-12-12).
   var FOOTER = [
     { title: 'Get help', links: [
       ['Free Claim Review', 'contact.html#start'], ['Free Risk Assessment', 'risk-assessment.html'],
       ['Free Settlement Audit', 'settlement-audit.html'], ['Do I Have a Claim?', 'claim-quiz.html'],
       ['Homeowners', 'residential.html'], ['Businesses', 'commercial.html'] ] },
     { title: 'Services', links: [
-      ['Public Adjusting', 'services-public-adjusting.html'], ['Claim Review', 'services-claim-review.html'],
-      ['Damage Appraisal', 'services-damage-appraisal.html'], ['Commercial Claims', 'services-commercial.html'],
+      ['Public Adjusting Firms', 'services-public-adjusting.html'], ['Settlement Review', 'services-claim-review.html'],
+      ['The Appraisal Process', 'services-damage-appraisal.html'], ['Commercial Claims', 'services-commercial.html'],
       ['Business Interruption', 'business-interruption.html'], ['All services', 'services.html'] ] },
     { title: 'Company', links: [
       ['About', 'about.html'], ['FAQ', 'faq.html'], ['Contact', 'contact.html'],
-      ['Education Center', 'education.html'], ['Partner Network', 'home-services-partners.html'],
+      ['Education Center', 'education.html'], ['Find a Contractor', 'home-services-partners.html'],
       ['Become an Advocate', 'become-an-advocate.html'] ] },
   ];
   // ---- Brand assets ----
@@ -205,10 +205,26 @@ window.ADJUSTLY = (function () {
 
   // ---- License (REAL, verifiable — Don Martin Jr., CLAUDE.md §1.5) ----
   var LICENSE = {
-    number: '1289230',
+    // License number removed from the public site (Act 77 of 2026 review, Dan 2026-12-12).
     label: 'Pennsylvania Public Adjuster',
     // PA Insurance Department public license lookup ("Find Insurance Professional").
     verifyUrl: 'https://www.insurance.pa.gov',
+  };
+
+  // ---- Compliance text (attorney position, Don Martin email 2026-12-12). ONE source of truth:
+  //      footer, disclosures.html and page callouts all read these. Change wording here only. ----
+  var COMPLIANCE = {
+    ROLE: 'Adjustly is a lead generation, marketing and advertising company. We connect property owners with independent, licensed public adjusting firms and with vetted, insured contractors. Adjustly does not file, handle, adjust or negotiate insurance claims, and does not perform public adjusting services. Claim representation is provided only by the licensed public adjusting firm you choose; emergency services and repairs are performed directly by the contractor you hire.',
+    D1_TITLE: 'About the public adjusting firms in our network',
+    D1: 'Public Adjusting Advocates are independent, licensed public adjusting firms, not Adjustly employees or agents. Adjustly confirmed each firm\u2019s public adjuster licensing and bonding at the time the firm joined our Advocate network. Adjustly does not provide ongoing oversight of these qualifications and is not liable if a firm does not maintain its license or bond after that time. Before signing any contract, you can verify a public adjuster\u2019s current license with your state insurance department.',
+    D2_TITLE: 'About the contractors in our network',
+    D2: 'Contractor Advocates are independent businesses, not Adjustly employees or agents. Adjustly confirmed each contractor\u2019s licensing (where required), insurance and bonding at the time the contractor joined our Advocate network, and requires every Contractor Advocate to comply with applicable home improvement consumer protection laws, including Pennsylvania\u2019s Home Improvement Consumer Protection Act. Adjustly does not provide ongoing oversight of these qualifications and is not liable if a contractor does not maintain them after that time. Any contract, work and payment are between you and the contractor.',
+    PAYMENT_TITLE: 'How Adjustly is paid',
+    PAYMENT: 'Adjustly\u2019s help is free for property owners. We are paid by the public adjusting firms and contractors in our network, for marketing, lead generation and claim preparation services, never by you. Any fee for claim representation or repair work is set in your own written agreement with that firm or contractor.',
+    D1_SHORT: 'Firms in our Advocate network are independent, licensed public adjusting firms. Adjustly confirmed each firm\u2019s license and bond when it joined, not afterward, so verify a firm\u2019s current license with your state insurance department before you sign.',
+    D2_SHORT: 'Contractors in our Advocate network are independent businesses. Adjustly confirmed each contractor\u2019s licensing (where required), insurance and bonding when it joined, not afterward. Any contract, work and payment are between you and the contractor.',
+    NO_GUARANTEE: 'Content on this site is educational and is not legal advice. Adjustly does not guarantee any claim or repair outcome.',
+    DISCLOSURES_HREF: 'disclosures.html',
   };
 
   // ---- Form backend: Google Apps Script web app owned by adjustlyweb@gmail.com ----
@@ -216,7 +232,7 @@ window.ADJUSTLY = (function () {
   // The URL is public by design (it only accepts form submissions). Source: ../apps-script/Code.gs
   var FORMS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz3RexJBnNaFnkrAODa8VTMk93kIJKZyjyaOTu57SGKXhssZiS3HFwxPHNjBQt8DGvK/exec';
 
-  var DEFAULT_SUCCESS = 'Thank you — a licensed public adjuster will review your request and reach out. No cost, no obligation.';
+  var DEFAULT_SUCCESS = 'Thank you — someone from our Advocate network will review your request and reach out. No cost, no obligation.';
   var MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
   var MAX_IMAGE_EDGE = 1600;
 
@@ -414,6 +430,7 @@ window.ADJUSTLY = (function () {
   return {
     NAV: NAV, SECONDARY_NAV: SECONDARY_NAV, FOOTER: FOOTER, CTA_BY_AUDIENCE: CTA_BY_AUDIENCE, LOGO_NAVY: LOGO_NAVY, LOGO_WHITE: LOGO_WHITE, MARK: MARK, MARK_WHITE: MARK_WHITE, MARK_HEADER: MARK_HEADER,
     PHONE: PHONE, EMAIL: EMAIL, CTA: CTA, LICENSE: LICENSE, FORMS_ENDPOINT: FORMS_ENDPOINT,
+    COMPLIANCE: COMPLIANCE,
     submitLead: submitLead,
   };
 })();

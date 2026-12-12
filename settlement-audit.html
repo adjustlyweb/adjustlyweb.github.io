@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Free Claim Settlement Audit — our experienced claim professionals review your insurance settlement to determine whether your claim may qualify for additional compensation. No cost, no obligation.">
+<meta name="description" content="Free Claim Settlement Audit — Adjustly helps you gather your settlement paperwork and connects you with an independent, licensed public adjusting firm in our Advocate network, which reviews your insurance settlement. Free, no obligation.">
 <title>Free Claim Settlement Audit — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -30,7 +30,7 @@ function AuditForm(){
     <form className="adj-leadform adj-leadform--inverse" noValidate onSubmit={(e)=>{e.preventDefault(); A.submitLead(e,'New Adjustly lead — Free Claim Settlement Audit','audit');}}>
       <div className="adj-leadform__eyebrow"><i data-lucide="file-search" aria-hidden="true"></i>Free claim settlement audit</div>
       <h3 className="adj-leadform__title">Request your free audit</h3>
-      <p className="adj-leadform__sub">Already received a payment? Let's make sure you received everything you were entitled to.</p>
+      <p className="adj-leadform__sub">Already received a payment? We'll help you gather your settlement paperwork and connect you with a licensed public adjusting firm in our Advocate network for a free audit.</p>
       <div className="adj-leadform__grid">
         <Field label="Full name" name="name" autoComplete="name" required inverse placeholder="Jordan Rivera" />
         <Field label="Phone" name="phone" type="tel" autoComplete="tel" required inverse placeholder="(555) 010-2837" />
@@ -47,7 +47,7 @@ function AuditForm(){
       </div>
       <div className="adj-leadform__actions">
         <Button type="submit" variant="inverse" size="lg" fullWidth icon="arrow-right" iconPosition="right">Submit audit request</Button>
-        <p className="adj-leadform__note">Free and no obligation. This is educational and not legal advice.</p>
+        <p className="adj-leadform__note">Free and no obligation. The audit is performed by an independent, licensed public adjusting firm, not by Adjustly. {A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'inherit',textDecoration:'underline'}}>Read our disclosures</a>.</p>
       </div>
     </form>
   );
@@ -70,17 +70,16 @@ function App(){
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
           <div>
-            <span className="phero__crumb"><a href="index.html">Free Property Protection</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Claim Settlement Audit</span>
+            <span className="phero__crumb"><a href="index.html">Home</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Claim Settlement Audit</span>
             <h1>Think your insurance company underpaid your claim?</h1>
-            <p className="phero__lead">You may be owed more than you realize. Our experienced claim professionals perform a comprehensive settlement audit to determine whether your claim may qualify for additional compensation. No cost. No obligation.</p>
+            <p className="phero__lead">A payment doesn't always mean the claim is finished. Adjustly helps you gather your settlement paperwork and connects you with an independent, licensed public adjusting firm in our Advocate network. The firm performs a comprehensive settlement audit to see whether your claim may qualify for additional compensation. No cost. No obligation.</p>
             <div style={{display:'flex',gap:'10px',flexWrap:'wrap',marginBottom:'18px'}}>
               <Badge variant="accent" icon="gift">100% free</Badge>
               <Badge variant="brand" icon="shield-check">No obligation</Badge>
-              <Badge variant="outline" icon="search" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>15-point review</Badge>
             </div>
             <TrustBar inverse bordered={false} separators items={[
-              {icon:'shield-check', label:'We represent owners, not insurers'},
-              {icon:'file-check', label:'Residential & commercial claims'},
+              {icon:'shield-check', label:"On the owner's side, never the insurer's"},
+              {icon:'file-check', label:'Residential & commercial owners'},
             ]} />
           </div>
           <div className="formcol"><AuditForm /></div>
@@ -94,23 +93,24 @@ function App(){
           </div>
           <div className="prose">
             <p>Many homeowners assume that once the insurance company issues a payment, the claim is over. That simply isn't always true. Insurance claims are often complex — sometimes damage is overlooked, sometimes estimates are incomplete, sometimes additional covered damage is discovered later, and sometimes policy benefits were never included in the original settlement.</p>
-            <p>Our Claim Settlement Audit is designed to identify these opportunities.</p>
+            <p>A Claim Settlement Audit is designed to identify these opportunities. Adjustly takes your request and helps you gather your settlement paperwork. The audit itself is performed by an independent, licensed public adjusting firm in our Advocate network, which works with you directly.</p>
           </div>
+          <div className="discstack" style={{marginTop:'var(--space-5)'}}><DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout></div>
         </div>
       </section>
 
       <section className="section section--tint">
         <div className="wrap split split--even">
           <div>
-            <span className="u-eyebrow">What we review</span>
+            <span className="u-eyebrow">What the firm reviews</span>
             <h2 style={{marginTop:'8px'}}>Your full claim file.</h2>
             <ul className="checklist" style={{marginTop:'18px'}}>
               {REVIEW.map((t,i)=>(<li key={i}><i data-lucide="check"></i><span>{t}</span></li>))}
             </ul>
           </div>
           <div>
-            <span className="u-eyebrow">We analyze</span>
-            <h2 style={{marginTop:'8px'}}>Fifteen questions most settlements never answer.</h2>
+            <span className="u-eyebrow">What the firm looks at</span>
+            <h2 style={{marginTop:'8px'}}>Fifteen questions a licensed firm may ask about your settlement.</h2>
             <ul className="checklist" style={{marginTop:'18px'}}>
               {ANALYZE.map((t,i)=>(<li key={i}><i data-lucide="help-circle"></i><span>{t}</span></li>))}
             </ul>
@@ -122,12 +122,12 @@ function App(){
         <div className="wrap split split--even">
           <div>
             <span className="u-eyebrow">Residential claims</span>
-            <h2 style={{marginTop:'8px'}}>Home losses we audit.</h2>
+            <h2 style={{marginTop:'8px'}}>Home losses that can be audited.</h2>
             <div className="pills" style={{marginTop:'16px'}}>{RESID.map((t,i)=>(<span className="pill" key={i}>{t}</span>))}</div>
           </div>
           <div>
             <span className="u-eyebrow">Commercial claims</span>
-            <h2 style={{marginTop:'8px'}}>Business losses we audit.</h2>
+            <h2 style={{marginTop:'8px'}}>Business losses that can be audited.</h2>
             <div className="pills" style={{marginTop:'16px'}}>{COMM.map((t,i)=>(<span className="pill" key={i}>{t}</span>))}</div>
           </div>
         </div>
@@ -136,10 +136,10 @@ function App(){
       <section className="section section--navy">
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="wrap--narrow" style={{position:'relative'}}>
-          <span className="u-eyebrow" style={{color:'var(--sky-300)'}}>If we believe you're owed more</span>
-          <h2 style={{margin:'10px 0 14px'}}>We'll explain your options — honestly.</h2>
-          <p style={{color:'var(--text-on-inverse-muted)',fontSize:'var(--fs-lead)',lineHeight:'1.6',maxWidth:'64ch'}}>We'll explain your available options and determine whether additional claim representation, supplemental claims, or other dispute resolution processes may be appropriate.</p>
-          <p style={{color:'#DDE8F3',fontSize:'var(--fs-base)',lineHeight:'1.65',maxWidth:'64ch',marginTop:'14px'}}>Every claim is different, and no additional recovery can be guaranteed, but many property owners are surprised to learn that additional benefits may still be available depending on their policy, the facts of the loss, and applicable deadlines.</p>
+          <span className="u-eyebrow" style={{color:'var(--sky-300)'}}>If the firm finds something worth a closer look</span>
+          <h2 style={{margin:'10px 0 14px'}}>You'll hear your options — honestly.</h2>
+          <p style={{color:'var(--text-on-inverse-muted)',fontSize:'var(--fs-lead)',lineHeight:'1.6',maxWidth:'64ch'}}>The firm will explain your available options and whether additional claim representation, supplemental claims, or other dispute resolution processes may be appropriate. Any representation is between you and the firm, under your own written agreement.</p>
+          <p style={{color:'#DDE8F3',fontSize:'var(--fs-base)',lineHeight:'1.65',maxWidth:'64ch',marginTop:'14px'}}>Every claim is different, and no additional recovery can be guaranteed. Whether any additional benefits are available depends on your policy, the facts of the loss, and applicable deadlines.</p>
         </div>
       </section>
 
@@ -158,7 +158,7 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
           <h2>Already received a claim payment?</h2>
-          <p>Let's make sure you received everything you were entitled to. Request your free Claim Settlement Audit today.</p>
+          <p>Find out whether more may be available. Request your free Claim Settlement Audit and we'll connect you with a licensed public adjusting firm in our Advocate network.</p>
           <div className="ctaband__cta">
             <Button variant="inverse" size="lg" href="#top" icon="arrow-right" iconPosition="right">Request my free audit</Button>
             <Button variant="secondary" size="lg" href="services-public-adjusting.html">See how public adjusting works</Button>

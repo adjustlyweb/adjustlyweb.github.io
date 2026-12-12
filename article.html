@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Public adjuster vs. insurance adjuster: who works for whom? A plain-English explainer on who each adjuster represents, what they do, and when to consider hiring your own licensed public adjuster. Educational, not legal advice.">
+<meta name="description" content="Public adjuster vs. insurance adjuster: who works for whom? A plain-English explainer on who each adjuster represents, what they do, and when to consider hiring your own licensed public adjuster. Adjustly connects property owners with licensed public adjusting firms. Educational, not legal advice.">
 <title>Public Adjuster vs. Insurance Adjuster — Adjustly Education Center</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -33,7 +33,7 @@ function App(){
       <section className="phero">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="education.html">Education Center</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Article</span>
+          <span className="phero__crumb"><a href="education.html">Education Center</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Article</span>
           <h1>Public Adjuster vs. Insurance Adjuster: Who Works for Whom?</h1>
           <p className="phero__lead">The single most useful thing to understand about your claim is which adjuster answers to you — and which one answers to the insurance company.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
@@ -98,12 +98,15 @@ function App(){
             <li>What kinds of losses — residential, commercial, this specific type of damage — have you handled?</li>
             <li>What can and can't you promise me about the outcome?</li>
           </ul>
-          <p>That last question matters. No honest adjuster can guarantee a particular result. What an experienced advocate offers is thorough documentation, careful policy interpretation, and someone whose job is to represent your side of the claim.</p>
+          <p>That last question matters. No honest adjuster can guarantee a particular result. What an experienced public adjuster offers is thorough documentation, careful policy interpretation, and someone whose job is to represent your side of the claim.</p>
 
-          <p>Adjustly was founded by a Pennsylvania-licensed public adjuster (Pennsylvania Public Adjuster #{A.LICENSE.number}), part of a second-generation family of public adjusters. We represent property owners — never insurers. If you'd like to talk through your own situation, a licensed advocate will review it free, with no obligation.</p>
+          <h2>Where Adjustly fits</h2>
+          <p>Adjustly is not a public adjuster and doesn't handle claims. We're on the property owner's side, never the insurer's: we help you get organized and documented, explain how the process works, and connect you with an independent, licensed public adjusting firm in our Advocate network. If you'd like to talk through your own situation, a firm in our network will review it free, with no obligation — and the firm, not Adjustly, represents you and handles your claim directly with you.</p>
 
-          <div className="discwrap">
-            <DisclaimerCallout title="Educational, not legal advice">This article is general information about how property insurance claims work. It represents property owners' interests, never insurers', and it is not legal advice. Every policy and loss is different, and we do not guarantee any claim outcome. To verify a Pennsylvania public adjuster's license, visit the <a href={A.LICENSE.verifyUrl} target="_blank" rel="noopener">Pennsylvania Insurance Department</a>.</DisclaimerCallout>
+          <p>This article is general information about how property insurance claims work; every policy and loss is different. To verify a Pennsylvania public adjuster's license, visit the <a href={(A.LICENSE && A.LICENSE.verifyUrl) || 'https://www.insurance.pa.gov'} target="_blank" rel="noopener">Pennsylvania Insurance Department<span className="adj-sr"> (opens in a new tab)</span></a> ("Find Insurance Professional").</p>
+
+          <div className="discwrap discstack">
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1} <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'inherit',textDecoration:'underline'}}>Read our full disclosures</a>.</DisclaimerCallout>
           </div>
 
           <p style={{marginTop:'1.8em'}}><TextLink href="education.html" icon="arrow-left">Back to the Education Center</TextLink></p>
@@ -114,7 +117,7 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
           <h2>Want someone reviewing your claim from your side?</h2>
-          <p>A licensed public adjuster will look at your situation and explain your options honestly — free, with no obligation.</p>
+          <p>A licensed public adjusting firm in our Advocate network will review your situation and explain your options — free, with no obligation.</p>
           <div className="ctaband__cta">
             <Button variant="inverse" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Get a free claim review</Button>
             <Button variant="secondary" size="lg" href="settlement-audit.html">Already paid? Get a free audit</Button>

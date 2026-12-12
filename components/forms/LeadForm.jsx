@@ -21,8 +21,8 @@ const CSS = `
 .adj-leadform__actions { margin-top: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
 .adj-leadform__note { font-size: var(--fs-xs); color: var(--slate-500); line-height: 1.5; }
 .adj-leadform--inverse .adj-leadform__note { color: var(--text-on-inverse-muted); }
-.adj-leadform__note a { color: var(--blue-500); }
-.adj-leadform--inverse .adj-leadform__note a { color: var(--sky-300); }
+.adj-leadform__note a { color: var(--blue-500); text-decoration: underline; text-underline-offset: 2px; }
+.adj-leadform--inverse .adj-leadform__note a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 560px){ .adj-leadform__grid { grid-template-columns: 1fr; } }
 `;
 if (typeof document !== 'undefined' && !document.getElementById('adj-leadform-css')) {
@@ -35,9 +35,9 @@ if (typeof document !== 'undefined' && !document.getElementById('adj-leadform-cs
  * Keep "free" genuinely free; include the privacy/no-obligation note.
  */
 export function LeadForm({
-  eyebrow = 'Free policy review',
-  title = 'See what your policy really owes you',
-  subtitle = 'Send a few details and a licensed public adjuster will review your situation — free, with no obligation.',
+  eyebrow = 'Free claim review',
+  title = 'Get connected with a licensed firm',
+  subtitle = 'Send a few details and we’ll connect you with a licensed public adjusting firm in our Advocate network to review your situation — free, with no obligation.',
   submitLabel = 'Request my free review',
   inverse = false,
   note,
@@ -64,13 +64,13 @@ export function LeadForm({
         <div className="adj-field--full" style={{gridColumn:'1 / -1'}}>
           <Field label="Tell us what happened" name="details" as="textarea" optional inverse={inverse}
             placeholder="A storm took part of the roof last night and water is coming into the upstairs bedrooms…"
-            hint="The more detail you share, the better we can prepare." />
+            hint="The more detail you share, the better we can match you with the right firm." />
         </div>
       </div>
       <div className="adj-leadform__actions">
         <Button type="submit" variant={inverse ? 'inverse' : 'primary'} size="lg" fullWidth icon="arrow-right" iconPosition="right">{submitLabel}</Button>
         <p className="adj-leadform__note">
-          {note || <>Free and no obligation. By submitting you agree to our <a href="#">privacy policy</a>. This is not legal advice.</>}
+          {note || <>Free and no obligation. Adjustly connects you with licensed firms and does not file, handle, adjust or negotiate claims. By submitting you agree to our <a href="#">privacy policy</a>. This is not legal advice.</>}
         </p>
       </div>
     </form>

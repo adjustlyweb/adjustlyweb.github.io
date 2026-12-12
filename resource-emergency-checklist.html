@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Free Property Damage Emergency Checklist — the practical first-48-hours steps to take after a loss: stay safe, stop further damage, document everything, and protect your claim before you speak with your insurer. Educational, not legal advice.">
+<meta name="description" content="Free Property Damage Emergency Checklist — the practical first-48-hours steps to take after a loss: stay safe, stop further damage, document everything, and protect your claim. Adjustly can connect you with vetted contractors and licensed public adjusting firms. Educational, not legal advice.">
 <title>Property Damage Emergency Checklist — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -35,12 +35,12 @@ const A = window.ADJUSTLY;
 
 const STEPS = [
   ['Make sure everyone is safe','Your safety comes first — always before the property. If there is fire, gas, structural collapse, or live electrical hazard, get everyone out and call 911. Do not re-enter until it is safe to do so.'],
-  ['Stop further damage — only if you safely can','Insurance policies generally expect you to take reasonable steps to prevent additional damage. If it is safe, shut off the water, cover a roof opening or broken window, or move undamaged belongings away from the affected area. Keep receipts for anything you buy to do this.'],
+  ['Stop further damage — only if you safely can','Insurance policies generally expect you to take reasonable steps to prevent additional damage. If it is safe, shut off the water, cover a roof opening or broken window, or move undamaged belongings away from the affected area. Keep receipts for anything you buy to do this. If you need professional emergency help, such as water extraction, board-up or tarping, Adjustly can connect you with vetted Contractor Advocates in our network.', 'd2'],
   ['Document everything before you move or discard anything','This is the step people most often skip — and most often regret. Photograph and video all of the damage from multiple angles, wide and close-up, before you clean up, move, or throw anything away. Capture the source of the damage too if you can.'],
   ['Keep the damaged items','Don\'t throw damaged property away until it has been documented and your claim has been evaluated. Set damaged items aside if possible. They can be important evidence of the loss.'],
   ['Record the details while they\'re fresh','Write down the date and time of the loss, what happened, the weather if relevant, and which areas and items were affected. Memory fades fast during a stressful event — a few notes now will help later.'],
   ['Review your policy','Locate your insurance policy and declarations page so you understand your coverages, deductibles, and any deadlines for reporting a claim. If you can\'t find it, your insurer or agent can provide a copy.'],
-  ['Talk to a licensed public adjuster before you speak with your insurer','A licensed public adjuster represents you — not the insurance company. Speaking with one first can help you understand your rights and avoid early mistakes. A free, no-obligation review is available.'],
+  ['Consider talking to a licensed public adjuster early','A licensed public adjuster represents you — not the insurance company. Speaking with one early can help you understand your rights and avoid early mistakes. Your policy may require prompt notice of a loss, so don\'t let any reporting deadline slip. Adjustly can connect you with a licensed public adjusting firm in our Advocate network for a free, no-obligation review.', 'd1'],
   ['Keep a claim diary','From this point forward, log every phone call, email, and visit: the date, who you spoke with, and what was said or agreed. A simple running record keeps your claim organized and protects you.'],
 ];
 
@@ -54,7 +54,7 @@ function App(){
       <section className="phero">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="education.html">Education Center</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Free resource</span>
+          <span className="phero__crumb"><a href="education.html">Education Center</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Free resource</span>
           <h1>Property Damage Emergency Checklist</h1>
           <p className="phero__lead">What to do in the first 48 hours after a loss — to stay safe, limit the damage, and protect your claim. Free to keep, print, or save.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
@@ -70,18 +70,26 @@ function App(){
             <div className="res__ico"><i data-lucide="clipboard-list"></i></div>
             <div className="res__print"><Button variant="secondary" icon="download" onClick={()=>window.print()}>Print / Save as PDF</Button></div>
           </div>
-          <p className="lede" style={{fontSize:'var(--fs-lead)',color:'var(--slate-600)',lineHeight:'1.6'}}>The hours right after property damage are stressful, and it's easy to do things in the wrong order. This free checklist walks you through it. Work top to bottom — safety first, documentation early, your insurer last.</p>
+          <p className="lede" style={{fontSize:'var(--fs-lead)',color:'var(--slate-600)',lineHeight:'1.6'}}>The hours right after property damage are stressful, and it's easy to do things in the wrong order. This free checklist walks you through it. Work top to bottom — safety first, then stopping further damage, then documenting everything.</p>
 
-          {STEPS.map(([t,d],i)=>(
+          {STEPS.map(([t,d,disc],i)=>(
             <div className="res__step" key={i}>
               <h3><span className="res__n">{i+1}</span>{t}</h3>
               <p>{d}</p>
+              {disc==='d2' && (
+                <p className="discnote">{A.COMPLIANCE.D2_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
+              )}
+              {disc==='d1' && (
+                <p className="discnote">{A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
+              )}
             </div>
           ))}
 
-          <div style={{margin:'2em 0 0'}}>
-            <DisclaimerCallout title="Educational, not legal advice">This checklist is free general guidance for property owners — it represents owners' interests, never insurers', and it is not legal advice. Every policy and loss is different, and we do not guarantee any claim outcome. When in doubt, prioritize your safety and consult a licensed professional.</DisclaimerCallout>
+          <div className="discstack discstack--2" style={{marginTop:'2em'}}>
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D2_TITLE}>{A.COMPLIANCE.D2} <a href={A.COMPLIANCE.DISCLOSURES_HREF} style={{color:'inherit',textDecoration:'underline'}}>Read our full disclosures</a>.</DisclaimerCallout>
           </div>
+          <p className="discnote">This checklist is free general guidance for property owners; every policy and loss is different. {A.COMPLIANCE.NO_GUARANTEE} When in doubt, prioritize your safety and consult a licensed professional.</p>
 
           <p style={{marginTop:'1.6em'}}>
             <Button variant="primary" icon="download" onClick={()=>window.print()}>Print / Save as PDF</Button>
@@ -93,7 +101,7 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
           <h2>Just had a loss?</h2>
-          <p>Don't navigate it alone. A licensed public adjuster will review your situation free, with no obligation — and we represent you, never your insurer.</p>
+          <p>Don't navigate it alone. Adjustly can connect you with a licensed public adjusting firm in our Advocate network for a free, no-obligation review, and with vetted Contractor Advocates for emergency services and repairs. We're on your side, never your insurer's.</p>
           <div className="ctaband__cta">
             <Button variant="inverse" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Get a free claim review</Button>
             <Button variant="secondary" size="lg" href="resource-documentation-guide.html">See the documentation guide</Button>

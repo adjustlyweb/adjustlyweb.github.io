@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Adjustly's services for property owners — public adjusting, damage appraisal, umpire services, property damage consultation, claim review, and commercial claims. We represent owners, never insurers.">
-<title>Our Services — Adjustly</title>
+<meta name="description" content="How Adjustly helps property owners after damage: we connect you with independent, licensed public adjusting firms in our Advocate network for public adjusting, appraisal, claim review and commercial claims. Adjustly does not adjust or negotiate claims. Free to property owners.">
+<title>Services — How Adjustly Connects You with Licensed Firms</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
 <script src="https://unpkg.com/lucide@latest"></script>
@@ -27,15 +27,16 @@
 const { SiteHeader, SiteFooter, TrustBar, ServiceCard, Button, DisclaimerCallout } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
 
+// Who does what. Steps 1-3 and 8 are Adjustly (connect, organize, introduce); 4-7 are the licensed firm you choose.
 const PROCESS = [
-  ['Schedule Your Free Consultation','A licensed advocate reviews your situation — free, with no obligation.'],
-  ['Property Inspection','We document the loss thoroughly, including damage that may not be immediately visible.'],
-  ['Policy Review','We read your policy to identify applicable coverages, endorsements, and provisions.'],
-  ['Damage Documentation','Detailed reports, estimates, photographs, and inventories support your claim.'],
-  ['Claim Preparation','We assemble and present the claim the way the policy and the facts require.'],
-  ['Insurance Company Negotiation','We negotiate directly with the carrier to pursue a fair resolution.'],
-  ['Settlement Resolution','We work toward a settlement based on your coverage and the documented loss.'],
-  ['Restoration Support','Our network of restoration professionals can help you rebuild and recover.'],
+  ['Adjustly','Tell us what happened',"Share the basics of your damage by phone or our short form. Adjustly's help is free for property owners."],
+  ['Adjustly','Get organized','We help you gather photos, documents, receipts, and the basic facts of the loss, and explain how the claims process works.'],
+  ['Adjustly','Get connected','We introduce you to an independent, licensed public adjusting firm in our Advocate network.'],
+  ['The firm','Free review','The firm reviews your situation, free and with no obligation. You decide whether to hire it.'],
+  ['The firm','Inspection & documentation','The firm inspects and documents the loss, including damage that may not be immediately visible.'],
+  ['The firm','Policy review & claim','The firm reviews your policy, prepares and presents the claim with supporting reports and estimates, and negotiates directly with your insurer.'],
+  ['The firm','Negotiation & settlement','The firm deals with your insurance company on your behalf, working toward a fair resolution based on your coverage and the documented loss.'],
+  ['Adjustly','Repairs, if you need them','Adjustly can also connect you with Contractor Advocates: independent, vetted, insured contractors for emergency services and repairs.'],
 ];
 
 function App(){
@@ -48,17 +49,19 @@ function App(){
       <section className="phero" id="top">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="index.html">Home</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Services</span>
-          <h1>Our services — how we advocate for property owners.</h1>
-          <p className="phero__lead">Insurance companies have teams of adjusters, engineers, and consultants working their side of every claim. Adjustly puts experienced professionals on yours. Every claim is documented and valued by people who answer to you — never your insurance company.</p>
+          <span className="phero__crumb"><a href="index.html">Home</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Services</span>
+          <h1>Our services — connecting you with licensed help after property damage.</h1>
+          <p className="phero__lead">Adjustly helps you find the right help. We connect you with an independent, licensed public adjusting firm in our Advocate network, and the firm represents you directly. Our help is free to property owners.</p>
           <div className="phero__cta">
             <Button variant="primary" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Get a Free Claim Review</Button>
-            <Button variant="secondary" size="lg" href="contact.html#start">Schedule a Consultation</Button>
+            <Button variant="secondary" size="lg" href="#how">See how it works</Button>
           </div>
+          <p className="discnote">{A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
           <div style={{marginTop:'22px'}}>
             <TrustBar inverse bordered={false} separators items={[
-              {icon:'shield-check', label:'We represent owners, not insurers'},
-              {icon:'file-check', label:'Residential & commercial claims'},
+              {icon:'badge-check', label:'Licensed firms only'},
+              {icon:'gift', label:'Free to property owners'},
+              {icon:'file-check', label:'Residential & commercial owners'},
             ]} />
           </div>
         </div>
@@ -66,34 +69,34 @@ function App(){
 
       <section className="section">
         <div className="wrap">
-          <div className="shead shead--plain"><span className="u-eyebrow">What we do</span>
-            <h2>Six ways Adjustly works for you.</h2>
+          <div className="shead shead--plain"><span className="u-eyebrow">What we connect you with</span>
+            <h2>Six kinds of help, from licensed firms in our network.</h2>
           </div>
           <div className="grid grid-3" style={{marginTop:'28px'}}>
-            <ServiceCard icon="file-check" title="Public Adjusting" href="services-public-adjusting.html">Professional claim representation from inspection through settlement.</ServiceCard>
-            <ServiceCard icon="scale" title="Damage Appraisal" href="services-damage-appraisal.html">Independent appraisal representation when claim disputes arise.</ServiceCard>
-            <ServiceCard icon="gavel" title="Umpire Services" href="services-umpire.html">Experienced neutral umpire professionals for insurance appraisal proceedings.</ServiceCard>
-            <ServiceCard icon="search" title="Property Damage Consultation" href="services-consultation.html">Not sure if you have damage? We help property owners understand their options.</ServiceCard>
-            <ServiceCard icon="file-search" title="Claim Review" href="services-claim-review.html">Already received a settlement? We'll review your documentation to determine whether additional benefits may still be available.</ServiceCard>
-            <ServiceCard icon="building-2" title="Commercial Claims" href="services-commercial.html">Large-loss specialists — business interruption, income loss, and complex claims.</ServiceCard>
+            <ServiceCard icon="file-check" title="Public Adjusting Firms" href="services-public-adjusting.html">Get connected with a licensed public adjusting firm that represents you from inspection through settlement.</ServiceCard>
+            <ServiceCard icon="scale" title="The Appraisal Process" href="services-damage-appraisal.html">Learn how the appraisal clause works, and get connected with a licensed firm or qualified, independent appraiser in our network.</ServiceCard>
+            <ServiceCard icon="gavel" title="The Umpire's Role" href="services-umpire.html">Understand the neutral umpire's role in appraisal. Adjustly does not supply umpires, but can connect you with a licensed firm that can guide the process.</ServiceCard>
+            <ServiceCard icon="search" title="Property Damage Consultation" href="services-consultation.html">Not sure if you have damage? Get free guidance on your options and, if it makes sense, a connection to a licensed firm.</ServiceCard>
+            <ServiceCard icon="file-search" title="Settlement Review" href="services-claim-review.html">Already received a settlement? A licensed public adjusting firm in our network can review it, free and with no obligation.</ServiceCard>
+            <ServiceCard icon="building-2" title="Commercial Claims" href="services-commercial.html">Get connected with licensed public adjusting firms for business interruption, income loss, and complex commercial claims.</ServiceCard>
           </div>
         </div>
       </section>
 
-      <section className="section section--navy">
+      <section className="section section--navy" id="how">
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="wrap" style={{position:'relative'}}>
           <div className="shead">
             <div className="shead__num">08</div>
-            <div className="shead__txt"><span className="u-eyebrow" style={{color:'var(--sky-300)'}}>Our process</span>
-              <h2>One clear path, from first damage to final recovery.</h2>
-              <p>However you come to us, the engagement follows the same disciplined steps — so nothing about your claim is left to chance.</p>
+            <div className="shead__txt"><span className="u-eyebrow" style={{color:'var(--sky-300)'}}>How it works</span>
+              <h2>Who does what, from first call to final settlement.</h2>
+              <p>Adjustly handles the introduction. The licensed public adjusting firm you choose handles the claim, working with you directly.</p>
             </div>
           </div>
           <div className="steps">
-            {PROCESS.map(([t,d],i)=>(
+            {PROCESS.map(([who,t,d],i)=>(
               <div className="step" key={i}>
-                <div className="step__n">Step {String(i+1).padStart(2,'0')}</div>
+                <div className="step__n">Step {String(i+1).padStart(2,'0')} · {who}</div>
                 <h3>{t}</h3>
                 <p>{d}</p>
               </div>
@@ -102,9 +105,10 @@ function App(){
         </div>
       </section>
 
-      <section className="section section--tint">
-        <div className="wrap--narrow">
-          <DisclaimerCallout title="Educational, not legal advice">Adjustly represents property owners, never insurers. This page is educational and is not legal advice, and we do not guarantee any claim outcome.</DisclaimerCallout>
+      <section className="section section--tint section--disc">
+        <div className="wrap--narrow discstack">
+          <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
+          <DisclaimerCallout variant="info" icon="hand-coins" title={A.COMPLIANCE.PAYMENT_TITLE}>{A.COMPLIANCE.PAYMENT}</DisclaimerCallout>
         </div>
       </section>
 
@@ -112,7 +116,7 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
           <h2>Not sure which service you need?</h2>
-          <p>Start with a free, no-obligation review. A licensed public adjuster will help you understand your options.</p>
+          <p>Tell us what happened. A licensed public adjusting firm in our Advocate network will review your situation, free and with no obligation.</p>
           <div className="ctaband__cta">
             <Button variant="inverse" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Get a Free Claim Review</Button>
             <Button variant="secondary" size="lg" href="settlement-audit.html">Already had a loss? Get a free audit</Button>

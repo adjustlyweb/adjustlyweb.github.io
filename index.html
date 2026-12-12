@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Adjustly Property Damage Advocacy Group represents property owners — not insurance companies — before, during, and after a claim. Licensed public adjusters, damage appraisers, umpires, and a nationwide restoration network.">
+<meta name="description" content="Find qualified help after property damage. Adjustly connects homeowners and business owners with licensed public adjusting firms for claim representation and with vetted contractors for emergency services and repairs — free for property owners.">
 <title>Adjustly — Property Damage Advocacy Group</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -53,6 +53,7 @@
   .crisis__step { display:flex; gap:12px; align-items:flex-start; }
   .crisis__num { font-family: var(--font-mono); font-size: 12px; color: var(--navy-900); background: var(--sky-500); width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;font-weight:600;margin-top:1px; }
   .crisis__step span:last-child { font-size: var(--fs-sm); color: #DDE8F3; line-height:1.4; }
+  .crisis__alt { position: relative; display: block; margin-top: 14px; font-size: var(--fs-sm); color: #fff; text-decoration: underline; text-underline-offset: 2px; text-align: center; }
 
   /* Three Ways We Help */
   .ways { display: grid; grid-template-columns: repeat(2,1fr); gap: var(--grid-gap); }
@@ -129,9 +130,10 @@
 <script type="text/babel">
 const {
   SiteHeader, SiteFooter, TrustBar, FaqAccordion,
-  ServiceCard, ArticleCard, Button, LeadForm, DisclaimerCallout, LicenseBadge
+  ServiceCard, ArticleCard, Button, LeadForm, DisclaimerCallout
 } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
+const C = A.COMPLIANCE;
 const POSTER_RES = './assets/img/kitchen-hero-poster.jpg';
 const POSTER_COM = './assets/img/commercial-hero-poster.jpg';
 const VIDEO_RES  = './assets/video/kitchen-hero.mp4';
@@ -254,26 +256,27 @@ function Hero(){
       </div>
       <div className="hero__grid">
         <div>
-          <span {...r(0,'u-eyebrow hero__eyebrow')}>Property Owner Advocacy</span>
-          <h1 {...r(1)}>Property Damage Happens. Don't Face Your Insurance Company Alone.</h1>
-          <p {...r(2,'u-lead hero__lead')}>Adjustly is a property damage advocacy group for home and business owners. After a loss, we connect you with a respected public adjusting firm and/or a vetted contractor — and stand with you from first damage to final settlement. We represent property owners, never insurance companies.</p>
+          <span {...r(0,'u-eyebrow hero__eyebrow')}>The homeowner's advocate</span>
+          <h1 {...r(1)}>Find qualified help after property damage.</h1>
+          <p {...r(2,'u-lead hero__lead')}>Adjustly helps homeowners and business owners connect with qualified, licensed public adjusting firms for insurance claim representation and with qualified contractors for emergency services and repairs. Whether you need help finding representation, getting work started on your property, or both, we'll help you find the right professionals.</p>
           <div {...r(3,'hero__cta')}>
             <Button variant="primary" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Get a Free Claim Review</Button>
-            <Button variant="secondary" size="lg" href="risk-assessment.html">Schedule a Property Consultation</Button>
+            <Button variant="secondary" size="lg" href="home-services-partners.html">Find a Vetted Contractor</Button>
           </div>
-          <div {...r(4,'hero__micro')}><i data-lucide="badge-check"></i>Licensed public adjusters · Free, no-obligation review</div>
+          <div {...r(4,'hero__micro')}><i data-lucide="badge-check"></i>Licensed firms · Vetted contractors · Free for property owners</div>
         </div>
         <div className={`crisis adj-reveal${on?' adj-reveal--on':''}`} data-delay="3">
           <img className="crisis__mark" src={A.MARK_WHITE} alt="" />
-          <span className="crisis__eyebrow"><i data-lucide="life-buoy"></i>Just had a loss?</span>
+          <span className="crisis__eyebrow"><i data-lucide="life-buoy" aria-hidden="true"></i>Just had a loss?</span>
           <h2>Start here.</h2>
-          <p>Take three steps now — we'll take it from there.</p>
+          <p>Take these three steps now — we'll help you find the right professionals for the rest.</p>
           <div className="crisis__steps">
             <div className="crisis__step"><span className="crisis__num">1</span><span>Make sure everyone is safe and stop further damage if you can.</span></div>
             <div className="crisis__step"><span className="crisis__num">2</span><span>Photograph and video everything before you move or discard it.</span></div>
-            <div className="crisis__step"><span className="crisis__num">3</span><span>Talk to a licensed adjuster before you speak with your insurer.</span></div>
+            <div className="crisis__step"><span className="crisis__num">3</span><span>Before you sign a settlement or a full repair contract, get connected with a licensed public adjusting firm. Emergency drying and tarping can start right away.</span></div>
           </div>
-          <Button variant="inverse" size="md" fullWidth href={A.CTA.href} icon="phone">Talk to an adjuster now</Button>
+          <Button variant="inverse" size="md" fullWidth href={A.CTA.href} icon="phone">Get connected now</Button>
+          <a className="crisis__alt" href="home-services-partners.html">Need emergency repairs? Find a vetted contractor</a>
         </div>
       </div>
     </section>
@@ -281,26 +284,23 @@ function Hero(){
 }
 
 const BENEFITS = [
-  ['We work exclusively for you','Unlike the insurance company\'s adjuster, a public adjuster represents only the policyholder.'],
-  ['Maximize your settlement','Proper documentation, estimating, and policy interpretation often uncover benefits many property owners never knew existed.'],
-  ['Understand your coverage','Insurance policies can be hundreds of pages long. We help explain your rights, responsibilities, and available coverages.'],
-  ['Save time','Claims can consume hundreds of hours. We manage much of the paperwork, inspections, documentation, and negotiations.'],
-  ['Reduce stress','Recovering from property damage is difficult enough. Experienced advocates let you focus on your family or business.'],
-  ['Professional documentation','We prepare detailed damage reports, estimates, inventories, and supporting documentation required for proper claim evaluation.'],
-  ['Expert negotiation','We negotiate directly with insurance carriers to pursue a fair resolution based on the policy.'],
-  ['Business interruption expertise','Commercial clients often have significant income losses beyond physical damage. We help identify and document these complex claims.'],
-  ['Hidden damage investigation','Many losses involve damage that isn\'t immediately visible. Proper inspections can identify issues that may otherwise go unnoticed.'],
-  ['Policy interpretation','Insurance language is technical. We help identify applicable coverages, endorsements, and claim provisions.'],
-  ['Faster claim resolution','Proper organization and communication often help streamline the claims process.'],
-  ['Accurate estimating','Using professional estimating software and industry standards, we prepare detailed repair estimates.'],
-  ['Appraisal representation','When disputes arise, our network includes experienced damage appraisers and umpires to assist in the appraisal process where appropriate.'],
-  ['Nationwide experience','Our professionals have handled residential and commercial claims across multiple states.'],
-  ['Peace of mind','Knowing experienced professionals are protecting your interests provides confidence during one of life\'s most stressful events.'],
+  ['A public adjuster works only for the policyholder','The insurance company\'s adjuster is paid by the insurer. A licensed public adjuster represents only the policyholder, under a written contract with you.'],
+  ['A fuller picture of your claim','Thorough documentation, estimating, and policy review can uncover coverages many property owners never knew they had. No firm can guarantee an outcome, but a complete claim is evaluated on its full facts.'],
+  ['Help understanding your coverage','Insurance policies can run to dozens of pages. A public adjuster can explain your rights, responsibilities, and the coverages that may apply.'],
+  ['Time back','Claims can take hundreds of hours. A public adjusting firm handles much of the paperwork, inspections, documentation, and communication with the insurer.'],
+  ['Less stress','Recovering from property damage is hard enough. Having licensed professionals on your claim lets you focus on your family or business.'],
+  ['Professional documentation','Public adjusting firms prepare the damage reports, estimates, and inventories an insurer needs to evaluate a claim properly.'],
+  ['Someone to deal with the insurer','A licensed public adjuster communicates and negotiates with the insurance company on the policyholder\'s behalf, based on the policy and the documented facts.'],
+  ['Business interruption experience','Commercial losses often include lost income beyond the physical damage. Firms experienced with commercial claims help identify and document it.'],
+  ['Hidden damage','Many losses include damage that isn\'t visible at first. A thorough inspection can find issues that might otherwise be missed.'],
+  ['Appraisal support','If you and your insurer disagree on the amount of a loss, many policies allow an appraisal. A public adjusting firm can guide you through it, which may involve independent appraisers and a neutral umpire.'],
+  ['Peace of mind','Knowing licensed professionals are handling your claim gives you confidence during one of life\'s most stressful events.'],
 ];
 
 const PROCESS = [
-  'Schedule your free consultation','Property inspection','Policy review','Damage documentation',
-  'Claim preparation','Insurance company negotiation','Settlement resolution','Restoration support',
+  'Tell us what happened','Get your photos and documents organized','Get matched with a licensed public adjusting firm',
+  'The firm reviews your claim — free','You decide whether to hire the firm','The firm represents you with your insurer',
+  'Get connected with vetted contractors when it\'s time to repair','We stay available as your guide',
 ];
 
 function App(){
@@ -314,18 +314,16 @@ function App(){
       <section className="trustband">
         <div className="trustband__inner">
           <TrustBar inverse center bordered={false} items={[
-            {icon:'badge-check', label:'Licensed PA Public Adjuster #1289230'},
-            {icon:'users', label:'Second-Generation Family of Adjusters'},
-            {icon:'map-pin', label:'Nationwide Network'},
-            {icon:'hand-coins', label:'Free, No-Obligation Review'},
+            {icon:'shield-check', label:'Licensed firms in our network'},
+            {icon:'hard-hat', label:'Vetted, Insured Contractors'},
+            {icon:'users', label:'Independent, licensed firms'},
+            {icon:'hand-coins', label:'Free for Property Owners'},
           ]} />
           <hr className="trustband__rule" />
-          {/* [VERIFY before public] — "47 states" is a regulated licensing claim; confirm the exact
-              count of states with active licensure / network coverage with counsel before going public.
-              The principal license below (#1289230, PA) is real and publicly verifiable. */}
-          <p className="trustband__reach">Throughout our advocacy group, we have licensed professionals in 47 states across the United States.</p>
-          <a className="trustband__verify" href={A.LICENSE.verifyUrl} target="_blank" rel="noopener">
-            <i data-lucide="shield-check"></i>Verify our principal license #{A.LICENSE.number} ({A.LICENSE.label}) at the PA Insurance Department
+          {/* "47 states" claim removed 2026-12-12 (unverified; attorney flag). Re-add only with a confirmed count. */}
+          <p className="trustband__reach">Licensed firms for your claim. Vetted contractors for your property. One free place to start.</p>
+          <a className="trustband__verify" href={C.DISCLOSURES_HREF}>
+            <i data-lucide="shield-check" aria-hidden="true"></i>How we check firms when they join, and how Adjustly is paid
           </a>
         </div>
       </section>
@@ -337,39 +335,41 @@ function App(){
             <div className="shead__num">01</div>
             <div className="shead__txt"><span className="u-eyebrow">Protect · Prepare · Recover</span>
               <h2>Four ways we help property owners.</h2>
-              <p>Every other public adjuster says "call us after you have damage." Adjustly is with you before the loss, during the claim, after the insurer has already paid, and when it's time to restore your property.</p>
+              <p>Most people only think about help after damage happens. Adjustly connects you with the right professionals before a loss, during a claim, after the insurer has already paid, and when it's time to repair. Licensed public adjusting firms handle claims. Vetted contractors do the work. We make the connection — free.</p>
             </div>
           </div>
           <div className="ways">
             <div className="way">
               <span className="way__tag">Before the loss</span>
               <h3>Free Property Risk Assessment</h3>
-              <p>Protect your home, identify hidden risks, review your insurance policy, and prepare before disaster strikes — completely free.</p>
+              <p>Spot hidden risks and prepare before disaster strikes. A qualified professional from our Advocate network walks your property with you — completely free.</p>
               <Button variant="primary" href="risk-assessment.html" icon="arrow-right" iconPosition="right">Schedule assessment</Button>
             </div>
             <div className="way">
               <span className="way__tag">During the claim</span>
-              <h3>Professional Claims Representation</h3>
-              <p>Our licensed public adjusters advocate on your behalf throughout the insurance claims process — never for the insurer.</p>
+              <h3>Connect With a Licensed Firm</h3>
+              <p>We connect you with a licensed public adjusting firm in our Advocate network. The firm represents you and handles your claim directly with you — never for the insurer.</p>
               <Button variant="secondary" href="services-public-adjusting.html" icon="arrow-right" iconPosition="right">Learn more</Button>
             </div>
             <div className="way">
               <span className="way__tag">After the claim</span>
               <h3>Free Claim Settlement Audit</h3>
-              <p>Already received an insurance payment? We'll review it to determine whether additional compensation may still be available.</p>
+              <p>Already received an insurance payment? A licensed public adjusting firm in our network can review it to see whether additional compensation may still be available.</p>
               <Button variant="primary" href="settlement-audit.html" icon="arrow-right" iconPosition="right">Request your audit</Button>
             </div>
             <div className="way">
-              <span className="way__tag">Restore and rebuild</span>
+              <span className="way__tag">Emergency services and repairs</span>
               <h3>Connect With a Vetted Contractor</h3>
-              <p>When it's time to rebuild, we connect you with a professional, vetted contractor or restoration company from our network — so you have a trusted team from first damage to fully restored.</p>
-              <Button variant="secondary" href="home-services-partners.html" icon="arrow-right" iconPosition="right">Explore our network</Button>
+              <p>We connect you with vetted, insured contractors from our Advocate network for emergency services and repairs. They do the work directly for you, from first response to fully restored.</p>
+              <Button variant="secondary" href="home-services-partners.html" icon="arrow-right" iconPosition="right">Find a contractor</Button>
             </div>
           </div>
+          <p className="discnote">{C.D1_SHORT}</p>
+          <p className="discnote">{C.D2_SHORT} <a href={C.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
           <div className="advocate-cta">
             <div>
-              <span className="u-eyebrow">Join our network</span>
-              <p>Meet property owners with damage, or a contractor who does right by them? Become an Adjustly advocate.</p>
+              <span className="u-eyebrow">Join our Advocate network</span>
+              <p>A licensed public adjusting firm, or a contractor who does right by property owners? Apply to join the Adjustly Advocate network.</p>
             </div>
             <Button variant="primary" href="become-an-advocate.html" icon="user-plus" iconPosition="right">Become an Advocate</Button>
           </div>
@@ -382,22 +382,23 @@ function App(){
           <div className="shead">
             <div className="shead__num">02</div>
             <div className="shead__txt"><span className="u-eyebrow">Who we are</span>
-              <h2>We are property damage advocates.</h2>
-              <p>Insurance companies employ teams of adjusters, engineers, consultants, and attorneys to evaluate claims. We believe property owners deserve experienced professionals on their side as well.</p>
+              <h2>We are the homeowner's advocate.</h2>
+              <p>We help property owners navigate potentially difficult times following damage to their property. Insurance companies have teams of adjusters, engineers, and consultants evaluating every claim. We make it simple to find qualified, licensed professionals for your side.</p>
+              <p>We listen, help you get your photos and documents organized, and introduce you to a licensed public adjusting firm, a vetted contractor, or both. We don't file, handle, adjust or negotiate your claim. The licensed firm you choose does that, working directly with you.</p>
             </div>
           </div>
           <div className="split split--even">
             <div className="split__aside">
               <span className="u-eyebrow">Our mission</span>
-              <p>To educate property owners about their rights under their insurance policies while providing access to experienced advocates who help ensure every covered loss is fully investigated, properly documented, professionally negotiated, and fairly resolved.</p>
+              <p>To help property owners understand their rights under their insurance policies, and to connect them with licensed public adjusting firms and vetted contractors who can help them recover.</p>
             </div>
             <div className="split__aside">
               <span className="u-eyebrow">Our vision</span>
-              <p>To become America's most trusted property damage advocacy organization by connecting homeowners, businesses, and commercial property owners with experienced claims professionals and restoration experts.</p>
+              <p>To become the most trusted place for homeowners and business owners to find qualified help after property damage.</p>
             </div>
           </div>
           <div className="discrow">
-            <DisclaimerCallout title="On experience">Experience is attributed to our licensed principal — Pennsylvania Public Adjuster #1289230 — and a second-generation family of public adjusters. Adjustly is a new, independent company and does not guarantee any claim outcome.</DisclaimerCallout>
+            <DisclaimerCallout variant="info" icon="hand-coins" title={C.PAYMENT_TITLE}>{C.PAYMENT}</DisclaimerCallout>
           </div>
         </div>
       </section>
@@ -407,9 +408,9 @@ function App(){
         <div className="wrap">
           <div className="shead">
             <div className="shead__num">03</div>
-            <div className="shead__txt"><span className="u-eyebrow">Why hire a public adjuster</span>
+            <div className="shead__txt"><span className="u-eyebrow">Why work with a public adjuster</span>
               <h2>Most property owners don't know they have the right to representation.</h2>
-              <p>Insurance policies are complex legal contracts. Most people file only a few claims in a lifetime; insurance companies handle thousands every year. A licensed public adjuster works exclusively for the policyholder — never the insurance company.</p>
+              <p>Insurance policies are complex legal contracts. Most people file only a few claims in a lifetime; insurance companies handle thousands every year. A licensed public adjuster works for the policyholder — never the insurance company. Here's what a public adjusting firm can do for you, and Adjustly can connect you with one.</p>
             </div>
           </div>
           <FaqAccordion items={BENEFITS.map(([q,a])=>({q,a}))} defaultOpen={[0]} />
@@ -422,17 +423,17 @@ function App(){
           <div className="shead">
             <div className="shead__num">04</div>
             <div className="shead__txt"><span className="u-eyebrow">Our services</span>
-              <h2>How we advocate for property owners.</h2>
-              <p>Every claim is documented and valued by people who answer to you — not your insurance company.</p>
+              <h2>Who we can connect you with.</h2>
+              <p>Adjustly doesn't do the claim work itself. We connect you with independent, licensed, and qualified professionals who do — and who answer to you, not your insurance company.</p>
             </div>
           </div>
           <div className="services-grid">
-            <ServiceCard icon="file-check" title="Public Adjusting" href="services-public-adjusting.html">Professional claim representation from inspection through settlement.</ServiceCard>
-            <ServiceCard icon="scale" title="Damage Appraisal" href="services-damage-appraisal.html">Independent appraisal representation when claim disputes arise.</ServiceCard>
-            <ServiceCard icon="gavel" title="Umpire Services" href="services-umpire.html">Experienced neutral umpire professionals for insurance appraisal proceedings.</ServiceCard>
-            <ServiceCard icon="search" title="Property Damage Consultation" href="services-consultation.html">Not sure if you have damage? We help property owners understand their options.</ServiceCard>
-            <ServiceCard icon="file-search" title="Claim Review" href="services-claim-review.html">Already received a settlement? We'll review your documentation for additional benefits.</ServiceCard>
-            <ServiceCard icon="building-2" title="Commercial Claims" href="services-commercial.html">Large-loss specialists — business interruption, income loss, and complex claims.</ServiceCard>
+            <ServiceCard icon="file-check" title="Public Adjusting Firms" href="services-public-adjusting.html">Licensed firms that represent you on your claim, from inspection through settlement.</ServiceCard>
+            <ServiceCard icon="scale" title="The Appraisal Process" href="services-damage-appraisal.html">How the appraisal process works when you and your insurer disagree, and who can help.</ServiceCard>
+            <ServiceCard icon="gavel" title="The Umpire's Role" href="services-umpire.html">How a neutral umpire helps settle appraisal disputes. Adjustly does not supply or appoint umpires.</ServiceCard>
+            <ServiceCard icon="search" title="Property Damage Consultation" href="services-consultation.html">Not sure if you have damage? We'll help you understand your options and who to call.</ServiceCard>
+            <ServiceCard icon="file-search" title="Settlement Review" href="services-claim-review.html">Already received a settlement? A licensed firm in our network can review it with you.</ServiceCard>
+            <ServiceCard icon="building-2" title="Commercial Claims" href="services-commercial.html">Licensed firms for business interruption, income loss, and complex commercial claims.</ServiceCard>
           </div>
         </div>
       </section>
@@ -444,8 +445,8 @@ function App(){
           <div className="shead">
             <div className="shead__num">05</div>
             <div className="shead__txt"><span className="u-eyebrow" style={{color:'var(--sky-300)'}}>Our process</span>
-              <h2>One clear path, from first damage to final recovery.</h2>
-              <p>You're not walking it alone. Here's how an Adjustly engagement works, step by step.</p>
+              <h2>One clear path to the right professionals.</h2>
+              <p>You're not walking it alone. Licensed firms handle your claim, contractors do the work, and we make the connections. Here's how it works, step by step.</p>
             </div>
           </div>
           <div className="steps">
@@ -470,7 +471,7 @@ function App(){
             </div>
           </div>
           <div className="articles">
-            <ArticleCard category="Guide" title="What to do in the first 48 hours after water damage" excerpt="Document first, mitigate second, call your adjuster third — in that order." readTime="6 min read" markSrc={A.MARK} href="education.html" />
+            <ArticleCard category="Guide" title="What to do in the first 48 hours after water damage" excerpt="Document first, mitigate second, get professional help third — in that order." readTime="6 min read" markSrc={A.MARK} href="education.html" />
             <ArticleCard category="Before a loss" title="How to read your homeowners policy before storm season" excerpt="The four sections that decide what you're actually owed." readTime="8 min read" markSrc={A.MARK} href="education.html" />
             <ArticleCard category="Claims" title="Public adjuster vs. insurance adjuster: who works for whom" excerpt="A simple breakdown of who's on which side of your claim." readTime="5 min read" markSrc={A.MARK} href="education.html" />
           </div>
@@ -487,11 +488,13 @@ function App(){
           <div className="leadcta__copy">
             <span className="u-eyebrow">Free claim review</span>
             <h2>Don't leave your insurance claim to chance.</h2>
-            <p>Whether you've just experienced property damage or simply want to understand your rights before disaster strikes, a licensed public adjuster will review your situation — free, with no obligation.</p>
-            <div style={{marginTop:'8px'}}><LicenseBadge inverse number={A.LICENSE.number} state={A.LICENSE.label} /></div>
-            <a className="verify-link" href={A.LICENSE.verifyUrl} target="_blank" rel="noopener"><i data-lucide="external-link"></i>Verify license #{A.LICENSE.number} at the PA Insurance Department</a>
+            <p>Tell us what happened. We'll connect you with a licensed public adjusting firm in our Advocate network, which will review your situation — free, with no obligation. Adjustly's help is always free for property owners.</p>
+            <a className="verify-link" href={C.DISCLOSURES_HREF}><i data-lucide="shield-check" aria-hidden="true"></i>How we check firms when they join, and how Adjustly is paid</a>
           </div>
-          <LeadForm inverse onSubmit={(e)=>A.submitLead(e,'New Adjustly lead — Free claim review (home)')} />
+          <div className="discstack">
+            <LeadForm inverse onSubmit={(e)=>A.submitLead(e,'New Adjustly lead — Free claim review (home)')} />
+            <DisclaimerCallout title={C.D1_TITLE}>{C.D1}</DisclaimerCallout>
+          </div>
         </div>
       </section>
 

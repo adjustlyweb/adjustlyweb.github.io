@@ -12,7 +12,8 @@ const CSS = `
 .adj-disc__title { font-family: var(--font-sans); font-weight: 600; color: var(--text-brand);
   font-size: var(--fs-sm); margin: 0 0 3px; }
 .adj-disc p { margin: 0; }
-.adj-disc a { color: var(--blue-500); }
+.adj-disc a { color: var(--blue-500); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 480px){ .adj-disc { padding: var(--space-4); gap: var(--space-2); } .adj-disc__icon { display: none; } }
 .adj-disc--info { border-left-color: var(--blue-500); }
 .adj-disc--info .adj-disc__icon { color: var(--blue-500); }
 .adj-disc--warning { border-left-color: var(--warning-600); background: var(--warning-100); }

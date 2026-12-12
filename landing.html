@@ -4,7 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- STAGING CONTAINMENT — keep this site out of every index until the Open Risk Log (CLAUDE.md §2) is cleared. -->
 <meta name="robots" content="noindex, nofollow">
-<title>Storm & hurricane damage claims — Adjustly</title>
+<meta name="description" content="Storm or hurricane damage? Adjustly connects property owners with a licensed public adjusting firm in our Advocate network for a free, no-obligation claim review, and with vetted contractors for emergency repairs.">
+<title>Storm & hurricane damage help — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
@@ -56,6 +57,7 @@ const {
   SpecialtyCard, LeadForm, DisclaimerCallout, Badge, Button
 } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
+const C = A.COMPLIANCE;
 const NAVY = A.LOGO_NAVY;
 const WHITE = A.LOGO_WHITE;
 const MARKW = A.MARK_WHITE;
@@ -63,7 +65,7 @@ const MARKW = A.MARK_WHITE;
 /* Submissions go to the shared Adjustly forms backend (site-common.js → Google Sheet). */
 function submitLead(e){
   return A.submitLead(e, 'New Adjustly lead — Storm & hurricane claim review', 'storm',
-    { success: 'Thank you — a licensed public adjuster will review your storm claim and reach out. No cost, no obligation.' });
+    { success: 'Thank you — a licensed public adjusting firm in our Advocate network will review your storm claim and reach out. No cost, no obligation.' });
 }
 
 function App(){
@@ -80,22 +82,23 @@ function App(){
         <div className="lhero__grid">
           <div>
             <span {...r(0,'lhero__crumb')}><a href="index.html">Services</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Storm &amp; hurricane</span>
-            <h1 {...r(1)}>Storm &amp; hurricane damage claims, handled for you.</h1>
-            <p {...r(2,'lhero__lead')}>Wind, hail, and named-storm losses are routinely underestimated. Our licensed adjusters and local restoration specialists document the real scope — and we never work for your insurer.</p>
+            <h1 {...r(1)}>Storm &amp; hurricane damage? Get the right help on your side.</h1>
+            <p {...r(2,'lhero__lead')}>Wind, hail and storm damage can be hard to spot and easy to overlook. Adjustly connects you with a licensed public adjusting firm in our Advocate network to document and handle your claim, and with vetted contractors for emergency repairs — and we never work for your insurer.</p>
             <div {...r(3)} style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
-              <Badge variant="accent" icon="map-pin">Nationwide network</Badge>
-              <Badge variant="brand" icon="shield-check">Owner advocates</Badge>
-              <Badge variant="outline" icon="badge-check" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Licensed</Badge>
+              <Badge variant="accent" icon="hand-coins">Free, no obligation</Badge>
+              <Badge variant="brand" icon="shield-check">Licensed firms only</Badge>
+              <Badge variant="outline" icon="badge-check" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>Help with emergency repairs</Badge>
             </div>
             <div className="lhero__trust" {...r(4)}>
               <TrustBar inverse bordered={false} separators items={[
-                {icon:'shield-check', label:'We represent owners, not insurers'},
+                {icon:'shield-check', label:'On the owner\u2019s side, never the insurer\u2019s'},
                 {icon:'hand-coins', label:'Free, no-obligation review'},
               ]} />
             </div>
           </div>
-          <div className="formcol" {...r(3)}>
-            <LeadForm inverse eyebrow="Free claim review" title="Get your storm claim reviewed" subtitle="Tell us what the storm did. A licensed adjuster will review it free." submitLabel="Request my free review" onSubmit={submitLead} />
+          <div className="formcol" id="start" {...r(3)}>
+            <LeadForm inverse eyebrow="Free claim review" title="Get your storm claim reviewed" subtitle="Tell us what the storm did. A licensed public adjusting firm in our Advocate network will review it free." submitLabel="Request my free review" onSubmit={submitLead}
+              note={<>Free, no obligation. {C.D1_SHORT} <a href={C.DISCLOSURES_HREF} style={{color:'inherit',textDecoration:'underline'}}>Read our disclosures</a>.</>} />
           </div>
         </div>
       </section>
@@ -103,11 +106,11 @@ function App(){
       <section className="section">
         <div className="wrap">
           <div className="shead"><span className="u-eyebrow">What's covered</span>
-            <h2>Storm losses we document and value.</h2>
-            <p>If a storm caused it, we can help you substantiate it. Common storm-related damage includes:</p>
+            <h2>Storm damage a licensed firm can document.</h2>
+            <p>If a storm caused it, a licensed public adjusting firm in our Advocate network can help you substantiate it. Common storm-related damage includes:</p>
           </div>
           <div className="covers">
-            <SpecialtyCard icon="wind" title="Wind & roof damage" tag="Most common">Lifted shingles, torn membranes, and structural movement that insurers often miss.</SpecialtyCard>
+            <SpecialtyCard icon="wind" title="Wind & roof damage" tag="Most common">Lifted shingles, torn membranes, and structural movement that can be missed without a close inspection.</SpecialtyCard>
             <SpecialtyCard icon="cloud-hail" title="Hail impact">Bruising and fracturing on roofing, siding, gutters, and HVAC units.</SpecialtyCard>
             <SpecialtyCard icon="droplets" title="Wind-driven water">Interior water intrusion from compromised roofs, windows, and flashing.</SpecialtyCard>
             <SpecialtyCard icon="trees" title="Fallen trees & debris">Impact damage to structures, fences, and outbuildings across the property.</SpecialtyCard>
@@ -119,14 +122,14 @@ function App(){
         <div className="wrap split">
           <div className="split__aside">
             <span className="u-eyebrow">How a storm claim works</span>
-            <h2>Three steps, and we carry the weight.</h2>
-            <p>From the first photo to the final settlement, you have a licensed advocate on your side of the table.</p>
-            <div style={{marginTop:'22px'}}><Button variant="primary" href="#" icon="arrow-right" iconPosition="right">Start my storm claim</Button></div>
+            <h2>Three steps, and you're not alone.</h2>
+            <p>We help you get organized and connected. From there, the licensed public adjusting firm you choose represents you, from the first photo to the final settlement.</p>
+            <div style={{marginTop:'22px'}}><Button variant="primary" href="#start" icon="arrow-right" iconPosition="right">Get my storm claim reviewed</Button></div>
           </div>
           <ProcessTracker current={0} steps={[
-            {eyebrow:'Step 01', title:'Protect & document', desc:'Stabilize the property and capture the full extent of the storm damage before anything is repaired or discarded.', icon:'shield'},
-            {eyebrow:'Step 02', title:'Prepare the claim', desc:'We measure, value, and substantiate the loss — including the hidden damage adjusters routinely overlook.', icon:'file-text'},
-            {eyebrow:'Step 03', title:'Recover what you\'re owed', desc:'We present and negotiate the claim with your insurer and advocate until it is resolved.', icon:'circle-check'},
+            {eyebrow:'Step 01', title:'Protect & document', desc:'Stabilize the property and capture the full extent of the storm damage before anything is repaired or discarded. We can connect you with a vetted contractor for emergency services.', icon:'shield'},
+            {eyebrow:'Step 02', title:'Get organized & connected', desc:'We help you gather photos, receipts, and the basic facts of the loss, then connect you with a licensed public adjusting firm in our Advocate network.', icon:'file-text'},
+            {eyebrow:'Step 03', title:'The firm handles your claim', desc:'The firm you hire measures, values, and presents the claim, and works with your insurer on your behalf until it is resolved.', icon:'circle-check'},
           ]} />
         </div>
       </section>
@@ -135,12 +138,12 @@ function App(){
         <div className="wrap" style={{maxWidth:'820px'}}>
           <div className="shead"><span className="u-eyebrow">Storm claim FAQ</span><h2>Questions after a storm.</h2></div>
           <FaqAccordion defaultOpen={[0]} items={[
-            {q:'The insurer already sent an adjuster — do I still need you?', a:'The insurer\'s adjuster works for the insurer. A public adjuster works for you. Having your own licensed advocate document and value the loss helps ensure the full scope of storm damage is represented.'},
-            {q:'How soon after a storm should I call?', a:'As soon as it is safe. Documenting before repairs and before debris is cleared matters, and many policies limit how long you have to act.'},
-            {q:'What if my storm claim was already denied or underpaid?', a:'We review the existing file and prepare your case for re-evaluation. A denial is not always the end of the process.'},
+            {q:'The insurer already sent an adjuster — do I still need a public adjuster?', a:'The insurer\'s adjuster works for the insurer. A public adjuster works for you. Having a licensed public adjusting firm document and value the loss on your behalf helps ensure the full scope of storm damage is represented.'},
+            {q:'How soon after a storm should I reach out?', a:'As soon as it is safe. Documenting before repairs and before debris is cleared matters, and many policies limit how long you have to act.'},
+            {q:'What if my storm claim was already denied or underpaid?', a:'A licensed public adjusting firm in our Advocate network can review the existing file and explain whether the claim may be re-evaluated. A denial is not always the end of the process.'},
           ]} />
           <div style={{marginTop:'28px'}}>
-            <DisclaimerCallout title="Educational, not legal advice">Adjustly's licensed public adjusters represent property owners, never insurers. This page is educational and is not legal advice, and we do not guarantee any claim outcome.</DisclaimerCallout>
+            <DisclaimerCallout title={C.D1_TITLE}>{C.D1} <a href={C.DISCLOSURES_HREF} style={{color:'inherit',textDecoration:'underline'}}>Read all disclosures</a>.</DisclaimerCallout>
           </div>
         </div>
       </section>

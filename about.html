@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="About Adjustly — the new, independent venture of Don Martin Jr., a Pennsylvania Resident Public Adjuster (#1289230) and part of a second-generation family of public adjusters. We represent property owners, never insurance companies.">
+<meta name="description" content="About Adjustly — we connect property owners with independent, licensed public adjusting firms and vetted, insured contractors in our Advocate network. Founded by a member of a second-generation family of public adjusters; Adjustly itself does not perform public adjusting.">
 <title>About — Adjustly Property Damage Advocacy Group</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -31,26 +31,27 @@
 <script src="./_ds_bundle.js"></script>
 <script src="./site-common.js"></script>
 <script type="text/babel">
-const { SiteHeader, SiteFooter, TrustBar, Badge, Button, DisclaimerCallout, LicenseBadge } = window.AdjustlyDesignSystem_e51731;
+const { SiteHeader, SiteFooter, TrustBar, Badge, Button, DisclaimerCallout } = window.AdjustlyDesignSystem_e51731;
 const A = window.ADJUSTLY;
+const C = A.COMPLIANCE;
 
 const NETWORK = [
-  'Licensed Public Adjusters','Damage Appraisers','Insurance Appraisal Umpires','General Contractors',
-  'Roofing Specialists','Water Mitigation','Fire Restoration','Mold Remediation','HVAC','Plumbers',
-  'Electricians','Structural Engineers','Home Inspectors','Commercial Restoration','Mortgage Professionals',
-  'Real Estate Professionals','Attorneys (when appropriate)','Financial Professionals','Contents Restoration',
-  'Temporary Housing','Disaster Recovery',
+  'Public Adjusting Firms','General Contractors','Roofing Specialists','Water Mitigation','Fire Restoration',
+  'Mold Remediation','HVAC','Plumbers','Electricians','Commercial Restoration','Contents Restoration',
+  'Disaster Recovery',
 ];
 
+/* Adjustly's role vs. the firm's role. Adjustly: listen, explain, help you get organized (non-licensed
+   claim preparation), connect, stay available. The licensed firm does all claim representation. */
 const PROCESS = [
-  ['Schedule Your Free Consultation','We listen to what happened and explain how the claims process works — at no cost.'],
-  ['Property Inspection','We document the property and the damage thoroughly and professionally.'],
-  ['Policy Review','We review your coverage to identify the benefits, endorsements, and provisions that may apply.'],
-  ['Damage Documentation','We prepare detailed reports, estimates, and inventories to support the claim.'],
-  ['Claim Preparation','We organize and present the claim clearly and completely.'],
-  ['Insurance Company Negotiation','We advocate directly with the carrier — always on your behalf, never theirs.'],
-  ['Settlement Resolution','We work toward a fair resolution based on your policy and the facts of the loss.'],
-  ['Restoration Support','We help connect you with trusted restoration professionals from our network.'],
+  ['Tell us what happened','We listen, then explain in plain language how the insurance claims process generally works — at no cost to you.'],
+  ['Make the property safe','If you need emergency services, we can connect you with a vetted Contractor Advocate. The contractor works directly for you.'],
+  ['Get organized','We help you gather photos, receipts, documents, inventories and the basic facts of the loss, so nothing important gets lost.'],
+  ['Meet a licensed firm','We connect you with an independent, licensed public adjusting firm in our Advocate network. Whether to hire them is your choice.'],
+  ['Verify, then sign','Check the firm’s license with your state insurance department and read its written agreement and fees before you sign.'],
+  ['The firm represents you','The firm you hire reviews your policy, documents and values the loss, and handles your claim directly with you.'],
+  ['Repairs and restoration','When it’s time to rebuild, we can introduce vetted, insured contractors. Any contract, work and payment are between you and them.'],
+  ['We stay available','Adjustly doesn’t handle your claim, but we stay available as a guide to answer questions and help you understand next steps.'],
 ];
 
 function App(){
@@ -64,13 +65,13 @@ function App(){
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="wrap" style={{position:'relative', paddingTop:'clamp(48px,6vw,92px)', paddingBottom:'clamp(48px,6vw,92px)'}}>
           <span className="phero__crumb">About Adjustly</span>
-          <h1>We are property damage advocates.</h1>
-          <p className="phero__lead" style={{maxWidth:'58ch'}}>Insurance companies have teams of experts working to evaluate every claim. We believe property owners deserve experienced professionals on their side too.</p>
+          <h1>We are the property owner's advocate.</h1>
+          <p className="phero__lead" style={{maxWidth:'58ch'}}>After property damage, Adjustly helps homeowners and business owners connect with licensed public adjusting firms for claim representation, and with vetted contractors for emergency services and repairs.</p>
           <div style={{marginTop:'18px'}}>
             <TrustBar inverse bordered={false} separators items={[
-              {icon:'shield-check', label:'We represent owners, not insurers'},
-              {icon:'users', label:'Second-generation family of public adjusters'},
-              {icon:'badge-check', label:'Licensed PA Public Adjuster #1289230'},
+              {icon:'shield-check', label:'On the owner’s side, never the insurer’s'},
+              {icon:'hand-coins', label:'Free for property owners'},
+              {icon:'users', label:'Founded by a second-generation adjusting family'},
             ]} />
           </div>
         </div>
@@ -86,29 +87,29 @@ function App(){
             </div>
           </div>
           <div className="prose">
-            <p>Adjustly was created with one mission — to ensure every property owner understands their rights and has access to experienced professionals who can help them recover everything they're entitled to under their policy.</p>
-            <p>Insurance companies employ teams of adjusters, engineers, consultants, and attorneys to evaluate claims. Property owners deserve experienced professionals on their side too. That's why Adjustly exists: to put knowledgeable, independent advocates in the corner of homeowners, business owners, and commercial property owners.</p>
+            <p>Adjustly was created with one mission — to make sure every property owner understands their rights and can find qualified, licensed help after a loss.</p>
+            <p>Insurance companies have teams of adjusters, engineers, consultants and attorneys to evaluate claims. Property owners deserve qualified professionals on their side too. Adjustly exists to help homeowners, business owners and commercial property owners find them — and to help them get organized and prepared along the way.</p>
+            <p>{C.ROLE}</p>
           </div>
         </div>
       </section>
 
-      {/* FOUNDER STORY */}
+      {/* FOUNDER STORY — no license number anywhere on the site (Dan, 2026-12-12). */}
       <section className="section section--tint">
         <div className="wrap split">
           <div className="split__aside">
             <span className="u-eyebrow">Our founder</span>
-            <h2 style={{marginTop:'8px'}}>A second-generation family of public adjusters.</h2>
+            <h2 style={{marginTop:'8px'}}>From a second-generation family of public adjusters.</h2>
             <div className="prose" style={{marginTop:'16px'}}>
-              <p>Adjustly is the new, independent venture of <strong>Don Martin Jr.</strong>, a Pennsylvania Resident Public Adjuster (license #{A.LICENSE.number}). Don Jr. is part of a second-generation family of public adjusters with [YEARS]+ years of combined experience advocating for property owners.</p>
-              <p>That lineage is rare for a new brand — and it's the foundation of how Adjustly works: education first, advocacy always, and a posture of honesty about what a claim can and can't deliver. Adjustly is a brand-new, independent company; its experience is attributed to Don Jr. and to the family of public adjusters behind him, not to the entity itself.</p>
+              <p>Adjustly was founded by <strong>Don Martin Jr.</strong>, who comes from a second-generation family of public adjusters with [YEARS]+ years of combined experience advocating for property owners.</p>
+              <p>Adjustly is a new, independent company built on that family's years helping property owners.</p>
             </div>
           </div>
           <div className="founderbox">
-            <span className="u-eyebrow">Licensed & verifiable</span>
-            <h3 style={{margin:'8px 0 16px'}}>You can confirm our license.</h3>
-            <p style={{color:'var(--slate-600)', fontSize:'var(--fs-base)', lineHeight:1.6, marginTop:0}}>Every Pennsylvania public adjuster is licensed by the Pennsylvania Insurance Department, and the public can verify any license directly. We encourage you to check ours.</p>
-            <div style={{marginTop:'18px'}}><LicenseBadge number={A.LICENSE.number} state={A.LICENSE.label} /></div>
-            <a className="verify-link" href={A.LICENSE.verifyUrl} target="_blank" rel="noopener"><i data-lucide="external-link"></i>Verify license #{A.LICENSE.number} at the PA Insurance Department</a>
+            <span className="u-eyebrow">Before you sign</span>
+            <h3 style={{margin:'8px 0 16px'}}>How to verify any public adjuster's license.</h3>
+            <p style={{color:'var(--slate-600)', fontSize:'var(--fs-base)', lineHeight:1.6, marginTop:0}}>Public adjusters are licensed by the state insurance department where the property is located. Before you sign a contract with any public adjusting firm — including one in our Advocate network — confirm its adjuster's current license. In Pennsylvania, use the &ldquo;Find Insurance Professional&rdquo; lookup at insurance.pa.gov.</p>
+            <a className="verify-link" href={A.LICENSE.verifyUrl} target="_blank" rel="noopener"><i data-lucide="external-link" aria-hidden="true"></i>Look up a license at the PA Insurance Department<span className="adj-sr"> (opens in a new tab)</span></a>
           </div>
         </div>
       </section>
@@ -125,11 +126,11 @@ function App(){
           <div className="split split--even">
             <div className="split__aside">
               <span className="u-eyebrow">Our mission</span>
-              <p>To educate property owners about their rights under their insurance policies while providing access to experienced advocates who help ensure every covered loss is fully investigated, properly documented, professionally negotiated, and fairly resolved.</p>
+              <p>To educate property owners about their rights under their insurance policies, help them get organized after a loss, and connect them with independent, licensed public adjusting firms and vetted contractors.</p>
             </div>
             <div className="split__aside">
               <span className="u-eyebrow">Our vision</span>
-              <p>To become America's most trusted property damage advocacy organization by connecting homeowners, businesses, and commercial property owners with experienced claims professionals and restoration experts.</p>
+              <p>To become the most trusted place for homeowners, businesses and commercial property owners to find qualified help after property damage — licensed claim professionals and restoration experts, in one network.</p>
             </div>
           </div>
         </div>
@@ -141,11 +142,11 @@ function App(){
           <div className="shead">
             <div className="shead__num">03</div>
             <div className="shead__txt"><span className="u-eyebrow">What makes us different</span>
-              <h2>An entire team — not just a negotiator.</h2>
-              <p>Recovering from property damage takes more than one person at a negotiating table. Clients need an entire team of professionals working together. Adjustly is built on collaboration: we coordinate a network of experienced specialists so the right expertise is available at every stage of a claim.</p>
+              <h2>An entire network — not just one professional.</h2>
+              <p>Recovering from property damage often takes more than one person. Adjustly is built on collaboration: we introduce you to independent professionals, so the right expertise is within reach at each stage — the licensed public adjusting firm that represents you on the claim, and the vetted contractors who make your property safe and whole again.</p>
             </div>
           </div>
-          <span className="u-eyebrow">Our professional network</span>
+          <span className="u-eyebrow">Independent professionals we can connect you with</span>
           <div className="pills" style={{marginTop:'16px'}}>{NETWORK.map((t,i)=>(<span className="pill" key={i}>{t}</span>))}</div>
         </div>
       </section>
@@ -154,24 +155,24 @@ function App(){
       <section className="section">
         <div className="wrap wrap--text">
           <div className="shead shead--plain"><span className="u-eyebrow">Why our network matters</span>
-            <h2>Local expertise, national resources, one coordinated team.</h2>
+            <h2>Local expertise, broader resources, one coordinated introduction.</h2>
           </div>
           <div className="prose">
-            <p>Property damage is local — every loss happens in a specific home or building, governed by a specific policy and local conditions. But recovering fully often requires resources that a single office can't provide alone. Adjustly pairs local, on-the-ground expertise with a national network of professionals, all coordinated as one advocacy team working for you.</p>
-            <p>That means the contractor, the appraiser, the engineer, and the public adjuster aren't working in isolation — they're aligned around a single goal: a thorough, well-documented claim and a fair resolution for the property owner.</p>
+            <p>Property damage is local — every loss happens in a specific home or building, governed by a specific policy and local conditions. But recovering often takes resources a single office can't provide alone. Adjustly pairs local knowledge with a broader network of independent professionals, and coordinates the introduction so you aren't starting from scratch with each one.</p>
+            <p>Adjustly's job is to help you get organized, get connected, and stay informed along the way.</p>
           </div>
         </div>
       </section>
 
-      {/* OUR PROCESS — 8 STEPS */}
+      {/* OUR ROLE — 8 STEPS */}
       <section className="section section--navy">
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="wrap" style={{position:'relative'}}>
           <div className="shead">
             <div className="shead__num">04</div>
-            <div className="shead__txt"><span className="u-eyebrow" style={{color:'var(--sky-300)'}}>Our process</span>
-              <h2>One clear path, from first damage to final recovery.</h2>
-              <p>You're not walking it alone. Here's how an Adjustly engagement works, step by step.</p>
+            <div className="shead__txt"><span className="u-eyebrow" style={{color:'var(--sky-300)'}}>Our role</span>
+              <h2>One clear path, from first call to the right professionals.</h2>
+              <p>You're not walking it alone. Here's where Adjustly helps — and where the licensed firm or contractor you choose takes over.</p>
             </div>
           </div>
           <div className="steps">
@@ -186,10 +187,15 @@ function App(){
         </div>
       </section>
 
-      {/* DISCLAIMER */}
-      <section className="section section--tint">
+      {/* DISCLOSURES */}
+      <section className="section section--tint section--disc">
         <div className="wrap--narrow">
-          <DisclaimerCallout title="On experience" variant="default">Adjustly is a new, independent company. All experience referenced on this site is attributed to our licensed principal — Pennsylvania Resident Public Adjuster #{A.LICENSE.number} — and to a second-generation family of public adjusters. Adjustly does not operate under, inherit the record of, or guarantee any claim outcome. Every claim is different, and no additional recovery can be guaranteed.</DisclaimerCallout>
+          <div className="discstack">
+            <DisclaimerCallout title={C.PAYMENT_TITLE} variant="info" icon="hand-coins">{C.PAYMENT}</DisclaimerCallout>
+            <DisclaimerCallout title="On experience" variant="default">Adjustly is a brand-new, independent company. Experience referenced on this site belongs personally to our founder and to his family of public adjusters, not to Adjustly as a company. Every claim is different.</DisclaimerCallout>
+          </div>
+          <p className="discnote">{C.D1_SHORT}</p>
+          <p className="discnote">{C.D2_SHORT} <a href={C.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
         </div>
       </section>
 
@@ -198,7 +204,7 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
           <h2>Have a question about your claim?</h2>
-          <p>A licensed public adjuster will review your situation — free, with no obligation.</p>
+          <p>A licensed public adjusting firm in our Advocate network will review your situation, free and with no obligation.</p>
           <div className="ctaband__cta">
             <Button variant="inverse" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Get a free claim review</Button>
             <Button variant="secondary" size="lg" href="services.html">Explore our services</Button>

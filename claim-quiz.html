@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Do I Have a Claim? — a short, educational self-assessment that helps property owners decide whether it may be worth speaking with a licensed public adjuster. Educational only — not legal or coverage advice.">
+<meta name="description" content="Do I Have a Claim? — a short, educational self-assessment that helps property owners decide whether it may be worth getting connected with a licensed public adjusting firm in our Advocate network. Results are illustrative only — not advice or a coverage determination from Adjustly.">
 <title>Do I Have a Claim? — Educational Assessment — Adjustly</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -86,18 +86,14 @@ function Quiz(){
           <div className="quiz__result-ico"><i data-lucide="help-circle" aria-hidden="true"></i></div>
           <div className="quiz__yescount">You answered "Yes" to {yesCount} of {total} questions</div>
           <h3>It may be worth a conversation.</h3>
-          <p>Based on your answers, it could be worthwhile to speak with a licensed public adjuster for a free, no-obligation review of your situation. Many property owners are surprised by what a careful look at their policy and their loss can reveal.</p>
+          <p>Based on your answers, it could be worthwhile to get connected with a licensed public adjusting firm in our Advocate network for a free, no-obligation review of your situation.</p>
           <p>This quiz does not — and cannot — tell you whether you have a valid claim or what any claim might be worth. Only a review of your actual policy and the facts of your loss can do that, and no outcome can be guaranteed.</p>
           <div className="quiz__result-actions">
-            <Button variant="primary" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right" fullWidth>Get a free, no-obligation review</Button>
+            <Button variant="primary" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right" fullWidth>Get connected with a licensed firm</Button>
             <Button variant="secondary" size="md" href="settlement-audit.html">Already paid? Request a free settlement audit</Button>
           </div>
           <button className="quiz__back" onClick={restart}><i data-lucide="rotate-ccw" aria-hidden="true"></i>Start the assessment over</button>
-          <div className="quiz__disc">
-            <DisclaimerCallout title="Educational only" variant="default">
-              This tool is for general education only. It is not legal advice, coverage advice, or a coverage determination, and it does not establish whether you have a valid claim. Whether a loss is covered depends entirely on your specific policy and the facts of your loss. Experience is attributed to our licensed principal — Pennsylvania Public Adjuster #1289230 — and a second-generation family of public adjusters.
-            </DisclaimerCallout>
-          </div>
+          <p className="discnote quiz__disc">{A.COMPLIANCE.D1_SHORT} <a href={A.COMPLIANCE.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
         </div>
       </div>
     );
@@ -131,12 +127,12 @@ function App(){
       <section className="phero">
         <img className="phero__mark" src={A.MARK_WHITE} alt="" />
         <div className="phero__inner">
-          <span className="phero__crumb"><a href="education.html">Education Center</a><i data-lucide="chevron-right" style={{width:'13px',height:'13px'}}></i> Do I Have a Claim?</span>
+          <span className="phero__crumb"><a href="education.html">Education Center</a><i data-lucide="chevron-right" aria-hidden="true" style={{width:'13px',height:'13px'}}></i> Do I Have a Claim?</span>
           <h1>Do I Have a Claim?</h1>
-          <p className="phero__lead">A few quick questions to help you decide whether it may be worth speaking with a licensed public adjuster. There are no right or wrong answers, and nothing here determines coverage — it simply points you toward your next step.</p>
+          <p className="phero__lead">A few quick questions to help you decide whether it may be worth getting connected with a licensed public adjusting firm. There are no right or wrong answers, and nothing here determines coverage — it simply points you toward your next step.</p>
           <div style={{display:'flex',gap:'10px',flexWrap:'wrap'}}>
             <Badge variant="accent" icon="help-circle">Educational only</Badge>
-            <Badge variant="brand" icon="shield-check">We represent owners, not insurers</Badge>
+            <Badge variant="brand" icon="shield-check">On the owner's side, never the insurer's</Badge>
             <Badge variant="outline" icon="check" style={{color:'#DDE8F3',borderColor:'var(--border-on-inverse)'}}>5 quick questions</Badge>
           </div>
         </div>
@@ -145,10 +141,11 @@ function App(){
       <section className="section">
         <div className="wrap">
           <Quiz />
-          <div style={{maxWidth:'720px',margin:'28px auto 0'}}>
+          <div className="discstack" style={{maxWidth:'720px',marginTop:'var(--space-7)'}}>
             <DisclaimerCallout title="This is not a coverage determination" variant="warning">
-              "Do I Have a Claim?" is an educational self-assessment. It cannot review your policy, evaluate your loss, or tell you whether a claim is valid or what it may be worth. Only a licensed professional reviewing your actual policy and the facts of your loss can do that — and no result or recovery is ever guaranteed.
+              "Do I Have a Claim?" is an educational self-assessment. It cannot review your policy, evaluate your loss, or tell you whether a claim is valid or what it may be worth. Only a licensed professional reviewing your actual policy and the facts of your loss can do that — and no result or recovery is ever guaranteed. It is not legal advice or a coverage determination from Adjustly.
             </DisclaimerCallout>
+            <DisclaimerCallout variant="default" title={A.COMPLIANCE.D1_TITLE}>{A.COMPLIANCE.D1}</DisclaimerCallout>
           </div>
         </div>
       </section>
@@ -157,9 +154,9 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="ctaband__inner">
           <h2>Prefer to just talk it through?</h2>
-          <p>You don't have to take the quiz first. A licensed public adjuster will review your situation — free, with no obligation, and no pressure.</p>
+          <p>You don't have to take the quiz first. Get connected with a licensed public adjusting firm in our Advocate network, which will review your situation — free, with no obligation, and no pressure.</p>
           <div className="ctaband__cta">
-            <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get a free claim review</Button>
+            <Button variant="inverse" size="lg" href="contact.html#start" icon="arrow-right" iconPosition="right">Get connected with a licensed firm</Button>
             <Button variant="secondary" size="lg" href="education.html">Visit the Education Center</Button>
           </div>
         </div>
