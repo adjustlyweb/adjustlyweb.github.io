@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Find qualified help after property damage. Adjustly connects homeowners and business owners with licensed public adjusting firms for claim representation and with vetted contractors for emergency services and repairs — free for property owners.">
+<meta name="description" content="Find qualified help after property damage. Adjustly connects homeowners and business owners with licensed public adjusting firms for claim representation and with vetted contractors for emergency services and repairs. Getting connected costs you nothing; any firm you hire charges its own fee.">
 <title>Adjustly — Property Damage Advocacy Group</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -62,6 +62,17 @@
   .way__tag { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--blue-500); }
   .way h3 { margin: 10px 0 8px; }
   .way p { color: var(--slate-600); font-size: var(--fs-base); margin: 0 0 20px; flex: 1; }
+
+  /* Why call us first */
+  .callfirst { display: grid; grid-template-columns: repeat(2,1fr); gap: var(--grid-gap); margin-bottom: 24px; }
+  @media (max-width: 600px){ .callfirst { grid-template-columns: 1fr; } }
+  .callfirst__item { background: #fff; border: var(--border-1); border-radius: var(--radius-lg); padding: clamp(20px,2vw,28px); box-shadow: var(--shadow-sm); }
+  .callfirst__item svg { width: 24px; height: 24px; color: var(--blue-500); }
+  .callfirst__item h3 { font-size: var(--fs-h5); margin: 12px 0 8px; }
+  .callfirst__item p { color: var(--slate-600); font-size: var(--fs-sm); margin: 0; line-height: 1.5; }
+  .callfirst__urgent { margin-top: 14px; padding: 12px 16px; border-left: 3px solid var(--gold-500, #C9A227); background: #fff; border-radius: var(--radius-md); color: var(--navy-900); }
+  .callfirst__cta { margin-top: 24px; }
+  .crisis__step strong { color: #fff; font-weight: 600; }
 
   .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--grid-gap); }
   @media (max-width: 900px){ .services-grid { grid-template-columns: 1fr 1fr; } }
@@ -220,10 +231,10 @@ function Hero(){
           <h1 {...r(1)}>Find qualified help after property damage.</h1>
           <p {...r(2,'u-lead hero__lead')}>Adjustly helps homeowners and business owners connect with qualified, licensed public adjusting firms for insurance claim representation and with qualified contractors for emergency services and repairs. Whether you need help finding representation, getting work started on your property, or both, we'll help you find the right professionals.</p>
           <div {...r(3,'hero__cta')}>
-            <Button variant="primary" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Get a Free Claim Review</Button>
+            <Button variant="primary" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Contact Us First</Button>
             <Button variant="secondary" size="lg" href="home-services-partners.html">Find a Vetted Contractor</Button>
           </div>
-          <div {...r(4,'hero__micro')}><i data-lucide="badge-check"></i>Licensed firms · Vetted contractors · Free for property owners</div>
+          <div {...r(4,'hero__micro')}><i data-lucide="badge-check"></i>Licensed firms · Vetted contractors · No cost to get connected</div>
         </div>
         <div className={`crisis adj-reveal${on?' adj-reveal--on':''}`} data-delay="3">
           <img className="crisis__mark" src={A.MARK_WHITE} alt="" />
@@ -231,11 +242,12 @@ function Hero(){
           <h2>Start here.</h2>
           <p>Take these three steps now — we'll help you find the right professionals for the rest.</p>
           <div className="crisis__steps">
-            <div className="crisis__step"><span className="crisis__num">1</span><span>Make sure everyone is safe and stop further damage if you can.</span></div>
-            <div className="crisis__step"><span className="crisis__num">2</span><span>Photograph and video everything before you move or discard it.</span></div>
-            <div className="crisis__step"><span className="crisis__num">3</span><span>Before you sign a settlement or a full repair contract, get connected with a licensed public adjusting firm. Emergency drying and tarping can start right away.</span></div>
+            <div className="crisis__step"><span className="crisis__num">1</span><span>Make sure everyone is safe and stop further damage if you can. Emergency drying and tarping can start right away.</span></div>
+            <div className="crisis__step"><span className="crisis__num">2</span><span>Photograph and video everything, and do not discard damaged items. If something is unsafe or spoiling, photograph it and keep a small sample before removing it.</span></div>
+            <div className="crisis__step"><span className="crisis__num">3</span><span><strong>Before you call your insurance company, contact us first.</strong> We'll connect you with a licensed public adjusting firm that can make sure your claim is presented and reviewed properly and your position is established from the start. Reach out right away: prompt notice to your insurer still matters.</span></div>
           </div>
           <Button variant="inverse" size="md" fullWidth href={A.CTA.href} icon="phone">Get connected now</Button>
+          <a className="crisis__alt" href="#call-first">Why call us first?</a>
           <a className="crisis__alt" href="home-services-partners.html">Need emergency repairs? Find a vetted contractor</a>
         </div>
       </div>
@@ -257,9 +269,16 @@ const BENEFITS = [
   ['Peace of mind','Knowing licensed professionals are handling your claim gives you confidence during one of life\'s most stressful events.'],
 ];
 
+const CALL_FIRST = [
+  ['file-check','Your claim is presented properly from day one','What you say when you first report a loss may be recorded in your claim file and can shape how it is handled. A licensed public adjuster can help you report it clearly and accurately, without guessing about coverage or understating the damage.'],
+  ['clipboard-list','Claim preparation comes first','The licensed firm can help you organize photos, video, a damage inventory, and repair estimates before the insurer\'s adjuster inspects, so the claim is evaluated on its full facts.'],
+  ['list-checks','Your policy duties are met','Most policies require prompt notice, steps to protect the property, a record of what was damaged, letting the insurer inspect, and a signed proof of loss by a deadline. Missing a duty can delay or reduce payment, and in some cases put coverage at risk. The firm can help you meet each one.'],
+  ['hand','No rushed decisions','Get advice before you give a recorded statement, accept a quick offer, or sign a settlement or repair contract. You generally must cooperate with your insurer, but you can ask to schedule a statement and have your public adjuster present.'],
+];
+
 const PROCESS = [
-  'Tell us what happened','Get your photos and documents organized','Get matched with a licensed public adjusting firm',
-  'The firm reviews your claim — free','You decide whether to hire the firm','The firm represents you with your insurer',
+  'Contact us first, before you call your insurer','Get your photos and documents organized','Get matched with a licensed public adjusting firm',
+  'The firm reviews your claim, with no obligation','You decide whether to hire the firm and agree to its fee in writing','The firm represents you with your insurer',
   'Get connected with vetted contractors when it\'s time to repair','We stay available as your guide',
 ];
 
@@ -277,14 +296,41 @@ function App(){
             {icon:'shield-check', label:'Licensed firms in our network'},
             {icon:'hard-hat', label:'Vetted, Insured Contractors'},
             {icon:'users', label:'Independent, licensed firms'},
-            {icon:'hand-coins', label:'Free for Property Owners'},
+            {icon:'hand-coins', label:'No Cost to Get Connected'},
           ]} />
           <hr className="trustband__rule" />
           {/* "47 states" claim removed 2026-12-12 (unverified; attorney flag). Re-add only with a confirmed count. */}
-          <p className="trustband__reach">Licensed firms for your claim. Vetted contractors for your property. One free place to start.</p>
+          <p className="trustband__reach">Licensed firms for your claim. Vetted contractors for your property. One place for it all.</p>
           <a className="trustband__verify" href={C.DISCLOSURES_HREF}>
             <i data-lucide="shield-check" aria-hidden="true"></i>How we check firms when they join, and how Adjustly is paid
           </a>
+        </div>
+      </section>
+
+      {/* WHY CONTACT US FIRST — before the insurance company (Don, 2026-12-12) */}
+      <section className="section" id="call-first">
+        <div className="wrap">
+          <div className="shead">
+            <div className="shead__num">01</div>
+            <div className="shead__txt"><span className="u-eyebrow">Why call us first</span>
+              <h2>Contact us before you call your insurance company.</h2>
+              <p>The first steps after a loss can shape the whole claim. When you contact Adjustly first, we connect you with an independent, licensed public adjusting firm. That firm, not Adjustly, can prepare and present your claim properly and help establish your position from the start.</p>
+              <p className="callfirst__urgent"><strong>Don't wait.</strong> Most policies require prompt notice of a loss, so reach out right away. The firm can help you give that notice correctly.</p>
+            </div>
+          </div>
+          <div className="callfirst">
+            {CALL_FIRST.map(([ic,t,d])=>(
+              <div className="callfirst__item" key={t}>
+                <i data-lucide={ic} aria-hidden="true"></i>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="discnote">Getting connected through Adjustly costs you nothing. If you choose to hire a public adjusting firm, it charges its own fee, usually a percentage of your settlement, set in a written agreement you sign with the firm. If you have a mortgage, also notify your lender; it is usually named on claim payments. Adjustly connects you with independent, licensed firms and does not file, handle, adjust or negotiate claims. {C.NO_GUARANTEE}</p>
+          <div className="callfirst__cta">
+            <Button variant="primary" href="#start" icon="arrow-right" iconPosition="right">Contact us first</Button>
+          </div>
         </div>
       </section>
 
@@ -292,17 +338,17 @@ function App(){
       <section className="section section--tint" id="how">
         <div className="wrap">
           <div className="shead">
-            <div className="shead__num">01</div>
+            <div className="shead__num">02</div>
             <div className="shead__txt"><span className="u-eyebrow">Protect · Prepare · Recover</span>
               <h2>Four ways we help property owners.</h2>
-              <p>Most people only think about help after damage happens. Adjustly connects you with the right professionals before a loss, during a claim, after the insurer has already paid, and when it's time to repair. Licensed public adjusting firms handle claims. Vetted contractors do the work. We make the connection — free.</p>
+              <p>Most people only think about help after damage happens. Adjustly connects you with the right professionals before a loss, during a claim, after the insurer has already paid, and when it's time to repair. Licensed public adjusting firms handle claims. Vetted contractors do the work. We make the connection, at no cost to you.</p>
             </div>
           </div>
           <div className="ways">
             <div className="way">
               <span className="way__tag">Before the loss</span>
-              <h3>Free Property Risk Assessment</h3>
-              <p>Spot hidden risks and prepare before disaster strikes. A qualified professional from our Advocate network walks your property with you — completely free.</p>
+              <h3>Property Risk Assessment</h3>
+              <p>Spot hidden risks and prepare before disaster strikes. A qualified professional from our Advocate network walks your property with you, at no cost and with no obligation.</p>
               <Button variant="primary" href="risk-assessment.html" icon="arrow-right" iconPosition="right">Schedule assessment</Button>
             </div>
             <div className="way">
@@ -313,7 +359,7 @@ function App(){
             </div>
             <div className="way">
               <span className="way__tag">After the claim</span>
-              <h3>Free Claim Settlement Audit</h3>
+              <h3>Claim Settlement Audit</h3>
               <p>Already received an insurance payment? A licensed public adjusting firm in our network can review it to see whether additional compensation may still be available.</p>
               <Button variant="primary" href="settlement-audit.html" icon="arrow-right" iconPosition="right">Request your audit</Button>
             </div>
@@ -340,7 +386,7 @@ function App(){
       <section className="section" id="about">
         <div className="wrap">
           <div className="shead">
-            <div className="shead__num">02</div>
+            <div className="shead__num">03</div>
             <div className="shead__txt"><span className="u-eyebrow">Who we are</span>
               <h2>We are the homeowner's advocate.</h2>
               <p>We help property owners navigate potentially difficult times following damage to their property. Insurance companies have teams of adjusters, engineers, and consultants evaluating every claim. We make it simple to find qualified, licensed professionals for your side.</p>
@@ -367,7 +413,7 @@ function App(){
       <section className="section section--tint" id="why">
         <div className="wrap">
           <div className="shead">
-            <div className="shead__num">03</div>
+            <div className="shead__num">04</div>
             <div className="shead__txt"><span className="u-eyebrow">Why work with a public adjuster</span>
               <h2>Most property owners don't know they have the right to representation.</h2>
               <p>Insurance policies are complex legal contracts. Most people file only a few claims in a lifetime; insurance companies handle thousands every year. A licensed public adjuster works for the policyholder — never the insurance company. Here's what a public adjusting firm can do for you, and Adjustly can connect you with one.</p>
@@ -381,7 +427,7 @@ function App(){
       <section className="section" id="services">
         <div className="wrap">
           <div className="shead">
-            <div className="shead__num">04</div>
+            <div className="shead__num">05</div>
             <div className="shead__txt"><span className="u-eyebrow">Our services</span>
               <h2>Who we can connect you with.</h2>
               <p>Adjustly doesn't do the claim work itself. We connect you with independent, licensed, and qualified professionals who do — and who answer to you, not your insurance company.</p>
@@ -403,7 +449,7 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="wrap" style={{position:'relative'}}>
           <div className="shead">
-            <div className="shead__num">05</div>
+            <div className="shead__num">06</div>
             <div className="shead__txt"><span className="u-eyebrow" style={{color:'var(--sky-300)'}}>Our process</span>
               <h2>One clear path to the right professionals.</h2>
               <p>You're not walking it alone. Licensed firms handle your claim, contractors do the work, and we make the connections. Here's how it works, step by step.</p>
@@ -424,7 +470,7 @@ function App(){
       <section className="section section--tint" id="learn">
         <div className="wrap">
           <div className="shead">
-            <div className="shead__num">06</div>
+            <div className="shead__num">07</div>
             <div className="shead__txt"><span className="u-eyebrow">Education Center</span>
               <h2>Learn before you need us.</h2>
               <p>The best time to understand your policy is before a loss. Our Education Center breaks the claims process down in plain English.</p>
@@ -446,13 +492,17 @@ function App(){
         <img className="navy__mark" src={A.MARK_WHITE} alt="" style={{right:'auto', left:'-120px', top:'-100px', bottom:'auto'}} />
         <div className="wrap leadcta" style={{position:'relative'}}>
           <div className="leadcta__copy">
-            <span className="u-eyebrow">Free claim review</span>
+            <span className="u-eyebrow">Contact us first</span>
             <h2>Don't leave your insurance claim to chance.</h2>
-            <p>Tell us what happened. We'll connect you with a licensed public adjusting firm in our Advocate network, which will review your situation — free, with no obligation. Adjustly's help is always free for property owners.</p>
+            <p>Tell us what happened. We'll connect you with a licensed public adjusting firm in our Advocate network, which will review your situation with no obligation. Getting connected through Adjustly costs you nothing; if you hire the firm, it charges its own fee, set in your written agreement.</p>
             <a className="verify-link" href={C.DISCLOSURES_HREF}><i data-lucide="shield-check" aria-hidden="true"></i>How we check firms when they join, and how Adjustly is paid</a>
           </div>
           <div className="discstack">
-            <LeadForm inverse onSubmit={(e)=>A.submitLead(e,'New Adjustly lead — Free claim review (home)')} />
+            <LeadForm inverse eyebrow="Contact us first" title="Get connected with a licensed firm"
+              subtitle="Send a few details and we'll connect you with a licensed public adjusting firm in our Advocate network to review your situation, with no obligation."
+              submitLabel="Get connected"
+              note={<>No cost to get connected and no obligation. If you hire a firm, it charges its own fee under a written agreement. Adjustly connects you with licensed firms and does not file, handle, adjust or negotiate claims. By submitting you agree to our <a href="#">privacy policy</a>. This is not legal advice.</>}
+              onSubmit={(e)=>A.submitLead(e,'New Adjustly lead — Contact us first (home)')} />
             <DisclaimerCallout title={C.D1_TITLE}>{C.D1}</DisclaimerCallout>
           </div>
         </div>
