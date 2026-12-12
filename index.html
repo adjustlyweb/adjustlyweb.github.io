@@ -351,8 +351,7 @@ function App(){
               <Button variant="secondary" href="home-services-partners.html" icon="arrow-right" iconPosition="right">Find a contractor</Button>
             </div>
           </div>
-          <p className="discnote">{C.D1_SHORT}</p>
-          <p className="discnote">{C.D2_SHORT} <a href={C.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
+          <p className="discnote">{C.D1_SHORT} <a href={C.DISCLOSURES_HREF}>Read our disclosures</a>.</p>
           <div className="advocate-cta">
             <div>
               <span className="u-eyebrow">Join our Advocate network</span>
@@ -383,9 +382,6 @@ function App(){
               <span className="u-eyebrow">Our vision</span>
               <p>To become the most trusted place for homeowners and business owners to find qualified help after property damage.</p>
             </div>
-          </div>
-          <div className="discrow">
-            <DisclaimerCallout variant="info" icon="hand-coins" title={C.PAYMENT_TITLE}>{C.PAYMENT}</DisclaimerCallout>
           </div>
         </div>
       </section>
@@ -483,7 +479,6 @@ function App(){
               submitLabel="Get connected"
               note={<>No cost to get connected and no obligation. If you hire a firm, it charges its own fee under a written agreement. Adjustly connects you with licensed firms and does not file, handle, adjust or negotiate claims. By submitting you agree to our <a href="#">privacy policy</a>. This is not legal advice.</>}
               onSubmit={(e)=>A.submitLead(e,'New Adjustly lead — Contact us first (home)')} />
-            <DisclaimerCallout title={C.D1_TITLE}>{C.D1}</DisclaimerCallout>
           </div>
         </div>
       </section>
