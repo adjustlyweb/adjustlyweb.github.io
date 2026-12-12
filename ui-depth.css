@@ -1,0 +1,310 @@
+/* ============================================================
+   Adjustly — UI depth layer (2026-12-12)
+   One shared stylesheet, loaded LAST by site-common.js (after the component CSS the bundle injects),
+   so equal-specificity rules here win without !important.
+   - One grid: every section's content starts on the header's edge (container-wide + gutter).
+   - Depth: layered grounds, soft light, multi-layer elevation, glassy hairlines.
+   - Motion: slow ambient drift on dark planes, scroll reveal, hover lift. All off under reduced motion.
+   - Every colour is a brand token (or a color-mix of one), so the Commercial theme re-tones it all.
+   Wording is never touched here.
+   ============================================================ */
+
+:root {
+  --ink: var(--ink-900); /* site.css used var(--ink), which was never defined */
+  --ud-shadow-tint: var(--navy-900);
+  --ud-elev-1:
+    0 1px 1px color-mix(in srgb, var(--ud-shadow-tint) 5%, transparent),
+    0 2px 5px color-mix(in srgb, var(--ud-shadow-tint) 5%, transparent),
+    0 10px 22px -12px color-mix(in srgb, var(--ud-shadow-tint) 16%, transparent);
+  --ud-elev-2:
+    0 1px 2px color-mix(in srgb, var(--ud-shadow-tint) 6%, transparent),
+    0 8px 16px -6px color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent),
+    0 26px 48px -22px color-mix(in srgb, var(--ud-shadow-tint) 30%, transparent);
+  --ud-elev-3:
+    0 2px 4px color-mix(in srgb, var(--ud-shadow-tint) 6%, transparent),
+    0 14px 28px -10px color-mix(in srgb, var(--ud-shadow-tint) 14%, transparent),
+    0 40px 72px -32px color-mix(in srgb, var(--ud-shadow-tint) 38%, transparent);
+  --ud-hi: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --ud-edge: color-mix(in srgb, var(--ud-shadow-tint) 9%, transparent);
+  --ud-stick: 104px; /* sticky offset under the header; site-common.js measures the real value */
+  --ud-ease: cubic-bezier(.22, .61, .36, 1);
+  --ud-glow: var(--sky-500);
+}
+html[data-audience="commercial"] { --ud-glow: var(--blue-400); }
+
+/* ---------- 1. Living page ground (shows through the plain light sections) ---------- */
+body::before {
+  content: ""; position: fixed; inset: -12vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38vmax 30vmax at 12% 8%, color-mix(in srgb, var(--ud-glow) 9%, transparent), transparent 70%),
+    radial-gradient(34vmax 28vmax at 88% 46%, color-mix(in srgb, var(--blue-500) 7%, transparent), transparent 70%),
+    radial-gradient(30vmax 26vmax at 30% 92%, color-mix(in srgb, var(--ud-glow) 6%, transparent), transparent 70%);
+  animation: ud-drift-page 80s ease-in-out infinite alternate;
+}
+@keyframes ud-drift-page { to { transform: translate3d(3vmax, -2vmax, 0) rotate(2deg); } }
+
+/* ---------- 2. One grid ---------- */
+.wrap--text,
+.wrap--narrow,
+.prose.wrap--narrow { max-width: var(--container-wide); margin-inline: auto; padding-inline: var(--gutter); }
+.wrap--narrow > :not(.discstack):not(.shead):not(.adj-faq),
+.prose.wrap--narrow > * { max-width: min(70ch, 100%); }
+.wrap--text > .prose { max-width: 70ch; }
+
+/* Editorial two-column: a section head on the left (sticky), its content on the right.
+   Applied only where a wrapper starts with a section head; everything else is left-aligned on the grid. */
+@media (min-width: 1100px) {
+  :is(.wrap--text, .wrap--narrow):has(> .shead) {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    column-gap: clamp(48px, 5.5vw, 104px); align-items: start;
+  }
+  :is(.wrap--text, .wrap--narrow):has(> .shead) > .shead {
+    grid-column: 1; grid-row: 1 / span 40; position: sticky; top: calc(var(--ud-stick) + 28px); margin-bottom: 0;
+  }
+  :is(.wrap--text, .wrap--narrow):has(> .shead) > :not(.shead) { grid-column: 2; max-width: 100%; }
+  :is(.wrap--text, .wrap--narrow):has(> .shead) > .prose > :first-child,
+  :is(.wrap--text, .wrap--narrow):has(> .shead) > :not(.shead):nth-child(2) { margin-top: 0; }
+}
+
+/* Disclaimer stacks fill the grid row instead of floating in an 820px column */
+.wrap--narrow > .discstack:not(.discstack--2),
+.discrow.discstack:not(.discstack--2) { max-width: none; }
+.wrap--narrow > .discstack:not(.discstack--2),
+.wrap--narrow.discstack:not(.discstack--2),
+.discrow.discstack:not(.discstack--2) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); align-items: start;
+}
+.discrow { max-width: none; }
+.quiz ~ .discstack { margin-inline: auto; }
+
+/* Numbered section heads: the number becomes a large graded numeral set behind the heading,
+   so the heading itself starts on the grid edge like the cards below it */
+.section { position: relative; isolation: isolate; }
+.shead:not(.shead--plain) { display: block; position: relative; padding-top: clamp(52px, 5.6vw, 92px); }
+.shead:not(.shead--plain) .shead__txt { position: relative; }
+.shead__num {
+  position: absolute; left: -0.05em; top: -0.2em; z-index: -1; pointer-events: none; user-select: none;
+  font-size: clamp(5.5rem, 3rem + 7vw, 10.5rem); line-height: 1; letter-spacing: -0.05em;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--blue-500) 22%, transparent) 0%, color-mix(in srgb, var(--blue-500) 0%, transparent) 62%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.section--navy .shead__num { background-image: linear-gradient(180deg, color-mix(in srgb, var(--sky-300) 22%, transparent) 0%, color-mix(in srgb, var(--sky-300) 0%, transparent) 62%); }
+@media (forced-colors: active) { .shead__num { display: none; } }
+.shead--plain .u-eyebrow::before {
+  content: ""; display: inline-block; width: 22px; height: 2px; margin-right: 10px; vertical-align: middle;
+  border-radius: 2px; background: linear-gradient(90deg, var(--blue-500), var(--sky-500));
+}
+
+/* Sticky form column sits under the real header height */
+.formcol { top: calc(var(--ud-stick) + 20px); }
+
+/* ---------- 3. Light tinted planes: clearly a different plane, soft light, hairline edges ---------- */
+.section--tint {
+  isolation: isolate;
+  background:
+    radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--ud-glow) 11%, transparent), transparent 62%),
+    radial-gradient(60% 80% at 0% 100%, color-mix(in srgb, var(--blue-500) 7%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--ice-100) 0%, color-mix(in srgb, var(--ice-200) 60%, var(--ice-100)) 100%);
+  background-color: var(--ice-100);
+  box-shadow: inset 0 1px 0 var(--ud-edge), inset 0 2px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 var(--ud-edge);
+}
+.section--tint::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--navy-700) 13%, transparent) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(55% 70% at 92% 6%, #000 0%, transparent 72%);
+          mask-image: radial-gradient(55% 70% at 92% 6%, #000 0%, transparent 72%);
+}
+
+/* ---------- 4. Dark planes: atmosphere, slow colour-tone drift, film grain, seams ---------- */
+.phero, .section--navy, .ctaband, .trustband { isolation: isolate; }
+.phero { background-color: var(--navy-700); background-image: linear-gradient(160deg, var(--navy-600) 0%, var(--navy-700) 45%, var(--navy-900) 100%); }
+.section--navy { background-color: var(--navy-700); background-image: linear-gradient(180deg, var(--navy-800) 0%, var(--navy-700) 30%, var(--navy-700) 70%, var(--navy-900) 100%); }
+.ctaband { background-color: var(--navy-700); background-image: linear-gradient(200deg, var(--navy-600) 0%, var(--navy-700) 50%, var(--navy-800) 100%); }
+.phero::before, .section--navy::before, .ctaband::before {
+  content: ""; position: absolute; inset: -30%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(32% 42% at 78% 18%, color-mix(in srgb, var(--ud-glow) 30%, transparent), transparent 70%),
+    radial-gradient(36% 46% at 18% 86%, color-mix(in srgb, var(--blue-500) 42%, transparent), transparent 70%),
+    radial-gradient(22% 30% at 46% 40%, color-mix(in srgb, var(--blue-400) 16%, transparent), transparent 70%);
+  animation: ud-drift 34s ease-in-out infinite alternate;
+}
+.section--navy::before { animation-duration: 42s; animation-direction: alternate-reverse; }
+.ctaband::before { animation-duration: 38s; }
+@keyframes ud-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); opacity: .9; }
+  50%  { transform: translate3d(-5%, 3%, 0) scale(1.06); opacity: 1; }
+  100% { transform: translate3d(4%, -3%, 0) scale(1.02); opacity: .85; }
+}
+.phero::after, .section--navy::after, .ctaband::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .07; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.ud-paused::before { animation-play-state: paused; }
+
+/* Seams so dark bands never melt into each other or into the footer */
+.phero { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--sky-500) 30%, transparent); }
+.section--navy { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--sky-500) 22%, transparent), inset 0 -1px 0 rgba(0, 0, 0, .25); }
+.ctaband { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--sky-500) 26%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--sky-500) 22%, transparent), 0 1px 0 rgba(0, 0, 0, .3); }
+
+/* CTA band: copy on the left, actions on the right, on the same grid as everything else */
+.ctaband__inner { max-width: var(--container-wide); }
+@media (min-width: 900px) {
+  .ctaband__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(40px, 6vw, 112px); align-items: center; text-align: left; }
+  .ctaband__inner > * { grid-column: 1; }
+  .ctaband__inner > .ctaband__cta { grid-column: 2; grid-row: 1 / span 6; flex-direction: column; align-items: stretch; justify-content: center; }
+  .ctaband p { margin-inline: 0; }
+  .ctaband p:last-of-type { margin-bottom: 0; }
+}
+@media (max-width: 899px) {
+  .ctaband__inner { text-align: left; }
+  .ctaband p { margin-inline: 0; }
+  .ctaband__cta { justify-content: flex-start; }
+}
+
+/* ---------- 5. Elevation system for cards and panels ---------- */
+/* Interactive cards: rest -> hover lift with a soft light that follows the cursor */
+.adj-scard, .adj-acard, .adj-spec, .way, .pcard, .audcard, .advcard, .freecard, .rescard, .statetile:not(.statetile--home), .five__item {
+  background-color: var(--surface-card);
+  background-image: radial-gradient(380px circle at var(--ud-mx, -999px) var(--ud-my, -999px), color-mix(in srgb, var(--ud-glow) 10%, transparent), transparent 60%);
+  border-top-color: color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+  border-right-color: color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+  box-shadow: var(--ud-hi), var(--ud-elev-1);
+  transition: transform 260ms var(--ud-ease), box-shadow 260ms var(--ud-ease), border-color 200ms ease;
+}
+.adj-scard:hover, .adj-acard:hover, .adj-spec:hover, .way:hover, .pcard:hover, .audcard:hover,
+.advcard:hover, .freecard:hover, .rescard:hover, .statetile:hover, .five__item:hover,
+.adj-scard:focus-within, .adj-acard:focus-within, .way:focus-within, .pcard:focus-within, .audcard:focus-within, .rescard:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--ud-hi), var(--ud-elev-3);
+  border-top-color: color-mix(in srgb, var(--ud-glow) 45%, transparent);
+  border-right-color: color-mix(in srgb, var(--ud-glow) 45%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--ud-glow) 45%, transparent);
+}
+.statetile:hover { transform: translateY(-3px); }
+.statetile--home { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), var(--ud-elev-2); transition: transform 260ms var(--ud-ease), box-shadow 260ms var(--ud-ease); }
+.statetile--home:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), var(--ud-elev-3); }
+.adj-acard__media { background: linear-gradient(135deg, var(--ice-100) 0%, var(--ice-200) 100%); }
+
+/* Static panels: higher resting elevation, no movement */
+.quizcard, .calc__panel, .founderbox, .advocate-cta, .adj-leadform:not(.adj-leadform--inverse) {
+  background-color: var(--surface-card);
+  border-color: color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+  box-shadow: var(--ud-hi), var(--ud-elev-2);
+}
+.adj-leadform:not(.adj-leadform--inverse) { box-shadow: var(--ud-hi), var(--ud-elev-3); }
+.calc__result-panel { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 0 1px rgba(0, 0, 0, .12), 0 34px 70px -30px color-mix(in srgb, var(--navy-900) 75%, transparent); }
+@media (min-width: 641px) { .revtable { box-shadow: var(--ud-hi), var(--ud-elev-2); } }
+
+/* Dark glass form on the navy hero (it used to be flat and melt into the hero) */
+.adj-leadform--inverse {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .075) 0%, rgba(255, 255, 255, .02) 38%, transparent 100%),
+    var(--navy-800);
+  border: 1px solid color-mix(in srgb, var(--sky-300) 26%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(0, 0, 0, .18), 0 34px 70px -30px rgba(0, 0, 0, .7);
+}
+/* A panel for the hero column that has only buttons and a note */
+.phero .formcol > .phero__cta:only-child,
+.phero .formcol:not(:has(form)) {
+  padding: clamp(22px, 2.4vw, 32px); border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+  border: 1px solid color-mix(in srgb, var(--sky-300) 22%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 30px 60px -32px rgba(0, 0, 0, .6);
+}
+
+/* Disclaimer callouts: a lifted card instead of a box the same colour as its section */
+.adj-disc:not(.adj-disc--inverse) { box-shadow: var(--ud-hi), var(--ud-elev-1); }
+/* plain callouts get a white card; warning/info keep their own colours and left rail */
+.adj-disc:not(.adj-disc--inverse):not(.adj-disc--warning):not(.adj-disc--info) { background: var(--surface-card); }
+.adj-disc:not(.adj-disc--inverse) {
+  border-top-color: color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+  border-right-color: color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+}
+
+/* Process steps become cards with an accent rail (light and dark versions) */
+.steps { gap: var(--grid-gap); }
+.step {
+  padding: 24px 22px 22px; border: 1px solid color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+  border-radius: var(--radius-lg); background: var(--surface-card); box-shadow: var(--ud-hi), var(--ud-elev-1); overflow: hidden;
+  transition: transform 260ms var(--ud-ease), box-shadow 260ms var(--ud-ease);
+}
+.step::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue-500), var(--sky-500) 60%, color-mix(in srgb, var(--sky-500) 0%, transparent));
+}
+.step:hover { box-shadow: var(--ud-hi), var(--ud-elev-2); }
+:is(.section--navy, .phero) .step {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .025));
+  border-color: color-mix(in srgb, var(--sky-300) 18%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 22px 44px -26px rgba(0, 0, 0, .65);
+}
+:is(.section--navy, .phero) .step::before { background: linear-gradient(90deg, var(--sky-500), color-mix(in srgb, var(--sky-500) 0%, transparent)); }
+
+/* FAQ: separate surfaces, the open one lifts */
+.adj-faq { display: grid; gap: 10px; border: 0; }
+.adj-faq__item {
+  background: var(--surface-card); border: 1px solid color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+  border-radius: var(--radius-lg); padding-inline: clamp(16px, 2vw, 26px); box-shadow: var(--ud-hi), var(--ud-elev-1);
+  transition: box-shadow 260ms var(--ud-ease), border-color 200ms ease;
+}
+.adj-faq__item:hover { border-color: color-mix(in srgb, var(--sky-500) 35%, transparent); }
+.adj-faq__item--open { box-shadow: var(--ud-hi), var(--ud-elev-2); border-color: color-mix(in srgb, var(--sky-500) 45%, transparent); }
+.section--navy .adj-faq__item { background: rgba(255, 255, 255, .05); border-color: color-mix(in srgb, var(--sky-300) 18%, transparent); box-shadow: none; }
+
+/* Pills and checklists get a surface */
+.pill { background: var(--surface-card); border-color: color-mix(in srgb, var(--ud-shadow-tint) 11%, transparent); box-shadow: var(--ud-hi), 0 1px 2px color-mix(in srgb, var(--ud-shadow-tint) 8%, transparent); }
+.section--navy .pill { background: rgba(255, 255, 255, .07); color: #fff; border-color: color-mix(in srgb, var(--sky-300) 22%, transparent); box-shadow: none; }
+
+/* Coverage map: tiles sit in a recessed panel */
+.mapgrid {
+  padding: clamp(14px, 2vw, 26px); border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--ice-100), color-mix(in srgb, var(--ice-200) 50%, var(--ice-100)));
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent), inset 0 0 0 1px var(--ud-edge);
+}
+
+/* Hero badges that read as disabled on navy */
+.phero .adj-badge--accent, .phero .adj-badge--outline { background: color-mix(in srgb, var(--sky-300) 14%, transparent); color: var(--sky-300); border-color: color-mix(in srgb, var(--sky-300) 45%, transparent); }
+
+/* ---------- 6. Buttons: physical depth ---------- */
+.adj-btn { transition: transform 180ms var(--ud-ease), box-shadow 180ms var(--ud-ease), background-color 180ms ease, color 180ms ease, border-color 180ms ease; }
+.adj-btn--primary {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 50%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 1px 2px color-mix(in srgb, var(--ud-shadow-tint) 22%, transparent),
+              0 8px 18px -8px color-mix(in srgb, var(--blue-500) 70%, transparent);
+}
+.adj-btn--inverse { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ud-shadow-tint) 12%, transparent), 0 12px 26px -12px rgba(0, 0, 0, .55); }
+.adj-btn--primary:hover, .adj-btn--inverse:hover { transform: translateY(-1px); }
+html[data-audience="commercial"] .adj-btn--primary { background-image: none; }
+.adj-btn--primary:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 2px 4px color-mix(in srgb, var(--ud-shadow-tint) 20%, transparent), 0 14px 26px -10px color-mix(in srgb, var(--blue-500) 75%, transparent); }
+.adj-btn--primary:active, .adj-btn--inverse:active { transform: translateY(1px); box-shadow: 0 1px 2px color-mix(in srgb, var(--ud-shadow-tint) 25%, transparent); }
+
+/* ---------- 7. Scroll reveal (content is only ever hidden when JS + motion are both available) ---------- */
+html.ud-motion .ud-rv.ud-going {
+  transition: opacity 760ms var(--ud-ease) var(--ud-d, 0ms), transform 760ms var(--ud-ease) var(--ud-d, 0ms) !important;
+}
+html.ud-motion .ud-rv:not(.ud-in) { opacity: 0; transform: translate3d(0, 22px, 0); }
+
+/* ---------- 8. Resource pages: card the checklist blocks on screen only ---------- */
+@media screen {
+  .res__block, .res__step {
+    background: var(--surface-card); border: 1px solid color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+    border-radius: var(--radius-lg); padding: clamp(18px, 2vw, 28px); box-shadow: var(--ud-hi), var(--ud-elev-1);
+  }
+}
+
+/* ---------- 9. Reduced motion and print ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body::before, .phero::before, .section--navy::before, .ctaband::before { animation: none !important; }
+  .ud-rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .adj-scard, .adj-acard, .adj-spec, .way, .pcard, .audcard, .advcard, .freecard, .rescard, .statetile, .five__item,
+  .step, .adj-btn, .adj-faq__item { transition: none !important; transform: none !important; }
+}
+@media print {
+  body::before, .phero::before, .section--navy::before, .ctaband::before,
+  .phero::after, .section--navy::after, .ctaband::after, .section--tint::before { display: none !important; }
+  .ud-rv { opacity: 1 !important; transform: none !important; }
+  .shead__num { display: none; }
+}

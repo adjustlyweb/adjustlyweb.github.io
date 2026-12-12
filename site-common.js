@@ -116,6 +116,102 @@ window.ADJUSTLY_REF = (function () {
   } catch (e) {}
 })();
 
+// ---- UI depth layer (2026-12-12): shared depth/motion stylesheet, scroll reveal, card light, sticky offset ----
+(function () {
+  try {
+    var d = document, root = d.documentElement;
+    if (!d.querySelector('link[data-ud]')) {
+      // Parser-inserted while the page is loading, so it blocks first paint (no layout jump) and still lands after
+      // the component CSS the bundle injected. Falls back to appending when the document is already parsed.
+      if (d.readyState === 'loading') d.write('<link rel="stylesheet" href="./ui-depth.css?v=2" data-ud>');
+      if (!d.querySelector('link[data-ud]')) {
+        var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = './ui-depth.css?v=2'; l.setAttribute('data-ud', '');
+        d.head.appendChild(l);
+      }
+    }
+    var mm = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+    var IO = window.IntersectionObserver;
+    var motion = !!IO && !mm('(prefers-reduced-motion: reduce)');
+    if (motion) root.classList.add('ud-motion');
+
+    var REVEAL = ['.section .shead', '.section .grid > *', '.section .steps > *', '.section .split > *', '.section .ways > *',
+      '.section .services-grid > *', '.section .articles > *', '.section .discstack > *', '.section .checklist', '.section .prose',
+      '.section .pills', '.section .adj-faq', '.section .mapgrid', '.section .calc', '.ctaband__inner > *', '.section .leadcta > *'].join(',');
+    var CARDS = '.adj-scard,.adj-acard,.adj-spec,.way,.pcard,.audcard,.advcard,.freecard,.rescard,.statetile,.five__item';
+    var revealIO = motion ? new IO(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { reveal(e.target); revealIO.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 }) : null;
+    function reveal(el) {
+      if (el.classList.contains('ud-in')) return;
+      el.classList.add('ud-going'); el.classList.add('ud-in');
+      var ms = 900 + (parseInt(el.style.getPropertyValue('--ud-d'), 10) || 0);
+      setTimeout(function () { el.classList.remove('ud-going'); }, ms);
+    }
+    var planeIO = IO ? new IO(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('ud-paused', !e.isIntersecting); });
+    }) : null;
+
+    function scan() {
+      if (revealIO) {
+        var vh = window.innerHeight || 800, n = 0;
+        // anything already scrolled past (fast scroll, anchor jump) is shown at once
+        Array.prototype.forEach.call(d.querySelectorAll('.ud-rv:not(.ud-in)'), function (el) {
+          if (el.getBoundingClientRect().top < vh) reveal(el);
+        });
+        Array.prototype.forEach.call(d.querySelectorAll(REVEAL), function (el) {
+          if (el.__ud) return; el.__ud = 1;
+          if (el.closest('.phero, .hero, .lhero, .adj-header, .adj-footer, form')) return;
+          if (el.parentElement && el.parentElement.closest('.ud-rv')) return; // one level of reveal only
+          if (el.getBoundingClientRect().top < vh * 0.94) return; // never hide what is already on screen
+          var sib = 0, p = el.previousElementSibling;
+          while (p && sib < 4) { if (p.classList.contains('ud-rv')) sib++; else break; p = p.previousElementSibling; }
+          el.style.setProperty('--ud-d', (sib % 4) * 80 + 'ms');
+          el.classList.add('ud-rv'); revealIO.observe(el); n++;
+        });
+      }
+      if (planeIO) Array.prototype.forEach.call(d.querySelectorAll('.phero, .section--navy, .ctaband'), function (el) {
+        if (el.__udp) return; el.__udp = 1; planeIO.observe(el);
+      });
+      Array.prototype.forEach.call(d.querySelectorAll('.shead__num:not([aria-hidden])'), function (n) { n.setAttribute('aria-hidden', 'true'); });
+      stick();
+    }
+    var lastStick = '';
+    function stick() {
+      var h = d.querySelector('.adj-header'); if (!h) return;
+      var v = Math.round(h.getBoundingClientRect().height) + 'px';
+      if (v !== lastStick) { lastStick = v; root.style.setProperty('--ud-stick', v); }
+    }
+    var sq = false;
+    window.addEventListener('scroll', function () {
+      if (sq) return; sq = true; requestAnimationFrame(function () { sq = false; stick(); });
+    }, { passive: true });
+    var queued = false;
+    function queue() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; scan(); }); }
+    d.addEventListener('DOMContentLoaded', function () {
+      queue();
+      if (window.MutationObserver) new MutationObserver(queue).observe(d.body, { childList: true, subtree: true });
+    });
+    window.addEventListener('resize', queue, { passive: true });
+    window.addEventListener('beforeprint', function () {
+      Array.prototype.forEach.call(d.querySelectorAll('.ud-rv'), function (el) { el.classList.add('ud-in'); el.classList.remove('ud-going'); });
+    });
+
+    // Soft light that follows the pointer across cards (mouse/trackpad only)
+    if (mm('(hover: hover) and (pointer: fine)')) {
+      var raf = 0, last = null;
+      d.addEventListener('pointermove', function (e) {
+        last = e; if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0; var t = last.target, c = t && t.closest ? t.closest(CARDS) : null; if (!c) return;
+          var r = c.getBoundingClientRect();
+          c.style.setProperty('--ud-mx', (last.clientX - r.left).toFixed(0) + 'px');
+          c.style.setProperty('--ud-my', (last.clientY - r.top).toFixed(0) + 'px');
+        });
+      }, { passive: true });
+    }
+  } catch (e) {}
+})();
+
 window.ADJUSTLY = (function () {
   // Commercial theme: set html[data-audience] before first paint (header component keeps it in step).
   try {
