@@ -134,7 +134,7 @@ window.ADJUSTLY_REF = (function () {
     var motion = !!IO && !mm('(prefers-reduced-motion: reduce)');
     if (motion) root.classList.add('ud-motion');
 
-    var REVEAL = ['.section .shead', '.section .grid > *', '.section .steps > *', '.section .split > *', '.section .ways > *',
+    var REVEAL = ['.section .shead', '.section .grid > *', '.section .steps > *', '.section .split > *', '.section .ways > *', '.section .callfirst > *',
       '.section .services-grid > *', '.section .articles > *', '.section .discstack > *', '.section .checklist', '.section .prose',
       '.section .pills', '.section .adj-faq', '.section .mapgrid', '.section .calc', '.ctaband__inner > *', '.section .leadcta > *'].join(',');
     var CARDS = '.adj-scard,.adj-acard,.adj-spec,.way,.pcard,.audcard,.advcard,.freecard,.rescard,.statetile,.five__item';
