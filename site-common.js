@@ -117,6 +117,13 @@ window.ADJUSTLY_REF = (function () {
 })();
 
 window.ADJUSTLY = (function () {
+  // Commercial theme: set html[data-audience] before first paint (header component keeps it in step).
+  try {
+    var pg = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    var aud = pg === 'commercial.html' ? 'commercial' : pg === 'residential.html' ? 'residential' : localStorage.getItem('adj_audience_v1');
+    if (aud === 'commercial' || aud === 'residential') document.documentElement.setAttribute('data-audience', aud);
+  } catch (e) {}
+
   var L = './assets/logo/';
 
   // ---- Information architecture (CLAUDE.md §5), header v2 (2026-12-12). ----
