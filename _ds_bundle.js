@@ -1203,7 +1203,7 @@ const CSS = `
 .adj-header__trigger:focus-visible, .adj-header__link:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; }
 
 /* Mega panel */
-.adj-mega { position: absolute; top: calc(100% + 14px); left: 50%; width: max-content; max-width: min(760px, calc(100vw - 48px));
+.adj-mega { position: absolute; top: calc(100% + 14px); left: 50%; width: max-content; max-width: min(840px, calc(100vw - 48px));
   transform: translate(-50%, 8px) scale(.985); transform-origin: top center; opacity: 0; visibility: hidden; pointer-events: none;
   background: #fff; border-radius: 14px; border: 1px solid rgba(11,37,69,.08);
   box-shadow: 0 2px 4px rgba(11,37,69,.04), 0 24px 56px -18px rgba(11,37,69,.38);
@@ -1214,7 +1214,7 @@ const CSS = `
 .adj-header__navitem--open > .adj-mega { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0) scale(1);
   transition: opacity 160ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s; }
 .adj-mega__inner { position: relative; z-index: 1; display: flex; gap: 8px; padding: 10px; }
-.adj-mega__list { display: grid; gap: 2px; padding: 4px; grid-template-columns: repeat(var(--cols,1), minmax(250px, 1fr)); align-content: start; }
+.adj-mega__list { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; padding: 4px; grid-template-columns: repeat(var(--cols,1), minmax(min(250px, 100%), 1fr)); align-content: start; }
 .adj-mega__item { display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; border-radius: 10px; text-decoration: none; color: inherit;
   transition: background var(--dur-fast), box-shadow var(--dur-fast); }
 .adj-mega__item:hover { background: var(--paper); box-shadow: inset 0 0 0 1px var(--line-200); }
@@ -1361,6 +1361,11 @@ html[data-audience="commercial"] .adj-header__trigger:hover, html[data-audience=
 html.adj-retheme body, html.adj-retheme body * { transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease, fill 350ms ease !important; }
 @media (prefers-reduced-motion: reduce) { html.adj-retheme body, html.adj-retheme body * { transition: none !important; } }
 
+@media (max-width: 1200px) {
+  /* narrower laptops: keep every menu panel on screen; columns share the space instead of overflowing */
+  .adj-mega { max-width: min(720px, calc(100vw - 48px)); }
+  .adj-mega__list { grid-template-columns: repeat(var(--cols,1), minmax(0, 1fr)); }
+}
 @media (max-width: 1180px) {
   .adj-header__tag { display: none; }
   .adj-header__trigger, .adj-header__link { padding: 0 11px; font-size: 14.5px; }
