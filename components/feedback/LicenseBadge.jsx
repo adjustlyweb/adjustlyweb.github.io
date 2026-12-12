@@ -29,7 +29,7 @@ if (typeof document !== 'undefined' && !document.getElementById('adj-licbadge-cs
  * Never display unless the license is genuinely verifiable.
  */
 export function LicenseBadge({
-  number = 'PA-1098842', state = 'Licensed Public Adjuster',
+  number = ((typeof window !== 'undefined' && window.ADJUSTLY && window.ADJUSTLY.LICENSE) || {}).number || '', state = 'Licensed Public Adjuster',
   inverse = false, compact = false,
 }) {
   React.useEffect(() => {

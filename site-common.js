@@ -119,42 +119,89 @@ window.ADJUSTLY_REF = (function () {
 window.ADJUSTLY = (function () {
   var L = './assets/logo/';
 
-  // ---- Information architecture (CLAUDE.md §5). Dropdowns supported by SiteHeader. ----
+  // ---- Information architecture (CLAUDE.md §5), header v2 (2026-12-12). ----
+  // Top bar keeps 4 menus. The logo goes home. "Who We Serve" is the Residential / Commercial switch
+  // in the navy bar above. About / FAQ / Contact live in the footer and the mobile menu (SECONDARY_NAV).
+  // children[].audience = 'residential' | 'commercial' puts that item first (tagged "For you") for that visitor.
   var NAV = [
-    { label: 'Home', href: 'index.html' },
-    { label: 'Free Property Protection', href: 'risk-assessment.html', children: [
-      { label: 'Free Property Risk Assessment', href: 'risk-assessment.html' },
-      { label: 'Free Claim Settlement Audit', href: 'settlement-audit.html' },
+    { label: 'Free Reviews', href: 'risk-assessment.html', cols: 1, children: [
+      { label: 'Free Property Risk Assessment', href: 'risk-assessment.html', icon: 'shield-check',
+        desc: 'Spot property risks and list questions for your insurance agent before a loss.' },
+      { label: 'Free Claim Settlement Audit', href: 'settlement-audit.html', icon: 'file-search',
+        desc: 'A licensed firm takes a second look at a claim your insurer already paid.' },
+      { label: 'Do I Have a Claim?', href: 'claim-quiz.html', icon: 'circle-help',
+        desc: 'A two-minute quiz to see where you stand.' },
+    ],
+      feature: { eyebrow: 'Free · No obligation', title: 'Get a free claim review', copy: 'Tell us what happened and we\u2019ll connect you with a licensed public adjusting firm. No cost, no obligation.', cta: 'Start my review', href: 'contact.html#start' },
+      featureByAudience: {
+        residential: { eyebrow: 'Homeowners · Free', title: 'Free home claim review', copy: 'Storm, water or fire damage at home? Tell us what happened and we\u2019ll connect you with a licensed firm.', cta: 'Start my review', href: 'contact.html#start' },
+        commercial: { eyebrow: 'Businesses · Free', title: 'Free business claim review', copy: 'Property, inventory or lost income? Tell us what happened and we\u2019ll connect you with a licensed firm.', cta: 'Start my review', href: 'contact.html#start' } } },
+    { label: 'Services', href: 'services.html', cols: 2, children: [
+      { label: 'Public Adjusting Firms', href: 'services-public-adjusting.html', icon: 'shield', desc: 'What a licensed public adjusting firm does, and how we connect you.' },
+      { label: 'Settlement Review', href: 'services-claim-review.html', icon: 'clipboard-check', desc: 'A licensed firm in our network reviews a claim that was already paid.' },
+      { label: 'The Appraisal Process', href: 'services-damage-appraisal.html', icon: 'scale', desc: 'How appraisal works when you and your insurer disagree on the amount.' },
+      { label: 'Property Damage Consultation', href: 'services-consultation.html', icon: 'messages-square', desc: 'Talk through what happened and find the right help.' },
+      { label: 'Commercial Claims', href: 'services-commercial.html', icon: 'building-2', audience: 'commercial', desc: 'Licensed firms for business property and inventory claims.' },
+      { label: 'Business Interruption', href: 'business-interruption.html', icon: 'briefcase', audience: 'commercial', desc: 'Help understanding lost-income claims while your business is closed or slowed.' },
+    ],
+      feature: { eyebrow: 'Who we serve', title: 'Homes and businesses', copy: 'We connect property owners with licensed firms and vetted contractors. Never insurers.', cta: 'See who we serve', href: 'who-we-serve.html' },
+      featureByAudience: {
+        residential: { eyebrow: 'For homeowners', title: 'Help with home damage', copy: 'Fire, water, wind and storm claims on your home.', cta: 'Homeowner help', href: 'residential.html' },
+        commercial: { eyebrow: 'For businesses', title: 'Help with business losses', copy: 'Property, inventory and lost-income claims.', cta: 'Business help', href: 'commercial.html' } },
+      overview: { note: 'Not sure which service fits?', label: 'See all services', href: 'services.html' } },
+    { label: 'Learn', href: 'education.html', cols: 1, children: [
+      { label: 'Education Center', href: 'education.html', icon: 'book-open', desc: 'Plain-English guides to the claims process.' },
+      { label: 'Types of Losses', href: 'types-of-losses.html', icon: 'flame', desc: 'Fire, water, wind, hail, theft and more.' },
+      { label: 'Emergency Checklist', href: 'resource-emergency-checklist.html', icon: 'list-checks', audience: 'residential', desc: 'What to do in the first 48 hours after damage.' },
+      { label: 'Settlement Calculator', href: 'settlement-calculator.html', icon: 'calculator', desc: 'An illustrative look at how a claim adds up.' },
+      { label: 'Coverage Map', href: 'coverage-map.html', icon: 'map', desc: 'Where help is available.' },
     ] },
-    { label: 'Services', href: 'services.html', children: [
-      { label: 'Public Adjusting Firms', href: 'services-public-adjusting.html' },
-      { label: 'Appraisal Professionals', href: 'services-damage-appraisal.html' },
-      { label: 'Umpires', href: 'services-umpire.html' },
-      { label: 'Property Damage Consultation', href: 'services-consultation.html' },
-      { label: 'Claim Review', href: 'services-claim-review.html' },
-      { label: 'Commercial Claims', href: 'services-commercial.html' },
+    { label: 'Contractors', href: 'home-services-partners.html', cols: 1, children: [
+      { label: 'Find a Vetted Contractor', href: 'home-services-partners.html', icon: 'handshake', desc: 'Vetted, insured contractors in our Advocate network.' },
+      { label: 'Become an Advocate', href: 'become-an-advocate.html', icon: 'user-plus', desc: 'Firms and contractors: join the Advocate network.' },
     ] },
-    { label: 'Who We Serve', href: 'who-we-serve.html', children: [
-      { label: 'Residential', href: 'residential.html' },
-      { label: 'Commercial', href: 'commercial.html' },
-    ] },
-    { label: 'Contractors', href: 'home-services-partners.html' },
-    { label: 'Education Center', href: 'education.html' },
+  ];
+
+  // Moved out of the top bar (Dan, 2026-12-12): shown in the footer and the mobile menu.
+  var SECONDARY_NAV = [
     { label: 'About', href: 'about.html' },
     { label: 'FAQ', href: 'faq.html' },
     { label: 'Contact', href: 'contact.html' },
+    { label: 'Who We Serve', href: 'who-we-serve.html' },
   ];
 
+  // Umpire Services is linked from the Damage Appraisal page only: an umpire is neutral, and the
+  // Adjustly does not supply or appoint umpires (compliance rewrite, 2026-12-12).
+  var FOOTER = [
+    { title: 'Get help', links: [
+      ['Free Claim Review', 'contact.html#start'], ['Free Risk Assessment', 'risk-assessment.html'],
+      ['Free Settlement Audit', 'settlement-audit.html'], ['Do I Have a Claim?', 'claim-quiz.html'],
+      ['Homeowners', 'residential.html'], ['Businesses', 'commercial.html'] ] },
+    { title: 'Services', links: [
+      ['Public Adjusting Firms', 'services-public-adjusting.html'], ['Settlement Review', 'services-claim-review.html'],
+      ['The Appraisal Process', 'services-damage-appraisal.html'], ['Commercial Claims', 'services-commercial.html'],
+      ['Business Interruption', 'business-interruption.html'], ['All services', 'services.html'] ] },
+    { title: 'Company', links: [
+      ['About', 'about.html'], ['FAQ', 'faq.html'], ['Contact', 'contact.html'],
+      ['Education Center', 'education.html'], ['Find a Contractor', 'home-services-partners.html'],
+      ['Become an Advocate', 'become-an-advocate.html'], ['Disclosures', 'disclosures.html'] ] },
+  ];
   // ---- Brand assets ----
   var LOGO_NAVY = L + 'adjustly-logo-navy.png';
-  var LOGO_WHITE = L + 'adjustly-logo-white.png';
+  var LOGO_WHITE = L + 'adjustly-logo-white-480.png'; // footer size (the 8093px original is 857 KB)
   var MARK = L + 'adjustly-mark.png';
   var MARK_WHITE = L + 'adjustly-mark-white.png';
+  var MARK_HEADER = L + 'adjustly-mark-176.png'; // 32 KB, sized for the header (full mark is 390 KB)
 
   // ---- Placeholders ([BRACKETS] = confirm before public, CLAUDE.md §14) ----
   var PHONE = '[PHONE]';
   var EMAIL = '[EMAIL]';
   var CTA = { label: 'Get a Free Claim Review', href: 'contact.html#start' };
+  // Header CTA after a visitor picks Residential / Commercial in the top bar.
+  var CTA_BY_AUDIENCE = {
+    residential: { label: 'Free Home Claim Review', href: 'contact.html#start' },
+    commercial: { label: 'Free Business Claim Review', href: 'contact.html#start' },
+  };
 
   // ---- License (REAL, verifiable — Don Martin Jr., CLAUDE.md §1.5) ----
   var LICENSE = {
@@ -379,7 +426,7 @@ window.ADJUSTLY = (function () {
   }
 
   return {
-    NAV: NAV, LOGO_NAVY: LOGO_NAVY, LOGO_WHITE: LOGO_WHITE, MARK: MARK, MARK_WHITE: MARK_WHITE,
+    NAV: NAV, SECONDARY_NAV: SECONDARY_NAV, FOOTER: FOOTER, CTA_BY_AUDIENCE: CTA_BY_AUDIENCE, LOGO_NAVY: LOGO_NAVY, LOGO_WHITE: LOGO_WHITE, MARK: MARK, MARK_WHITE: MARK_WHITE, MARK_HEADER: MARK_HEADER,
     PHONE: PHONE, EMAIL: EMAIL, CTA: CTA, LICENSE: LICENSE, FORMS_ENDPOINT: FORMS_ENDPOINT,
     COMPLIANCE: COMPLIANCE,
     submitLead: submitLead,
