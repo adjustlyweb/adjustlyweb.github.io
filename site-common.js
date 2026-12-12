@@ -123,9 +123,9 @@ window.ADJUSTLY_REF = (function () {
     if (!d.querySelector('link[data-ud]')) {
       // Parser-inserted while the page is loading, so it blocks first paint (no layout jump) and still lands after
       // the component CSS the bundle injected. Falls back to appending when the document is already parsed.
-      if (d.readyState === 'loading') d.write('<link rel="stylesheet" href="./ui-depth.css?v=4" data-ud>');
+      if (d.readyState === 'loading') d.write('<link rel="stylesheet" href="./ui-depth.css?v=6" data-ud>');
       if (!d.querySelector('link[data-ud]')) {
-        var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = './ui-depth.css?v=4'; l.setAttribute('data-ud', '');
+        var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = './ui-depth.css?v=6'; l.setAttribute('data-ud', '');
         d.head.appendChild(l);
       }
     }
@@ -169,7 +169,7 @@ window.ADJUSTLY_REF = (function () {
           el.classList.add('ud-rv'); revealIO.observe(el); n++;
         });
       }
-      if (planeIO) Array.prototype.forEach.call(d.querySelectorAll('.phero, .section--navy, .ctaband'), function (el) {
+      if (planeIO) Array.prototype.forEach.call(d.querySelectorAll('.phero, .hero, .lhero, .section, .ctaband'), function (el) {
         if (el.__udp) return; el.__udp = 1; planeIO.observe(el);
       });
       Array.prototype.forEach.call(d.querySelectorAll('.shead__num:not([aria-hidden])'), function (n) { n.setAttribute('aria-hidden', 'true'); });

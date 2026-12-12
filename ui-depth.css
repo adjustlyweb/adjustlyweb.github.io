@@ -318,3 +318,740 @@ html[data-audience="commercial"] .section:not(.section--navy) .shead .u-eyebrow 
 .section--disc.section--tint::before { display: none; }
 /* "(optional)" on the dark glass form */
 .adj-leadform--inverse .adj-field__opt { color: rgba(255, 255, 255, .78); }
+
+
+/* ======================= ROUND 3 (2026-12-12): sections 11-17 ======================= */
+
+/* ---------- 11. Tool & form UI (round 3, "tools" specialist) ----------
+   Product-grade form fields, quiz option tiles, progress bar, calculator panels, state tiles.
+   Tokens only (Commercial re-tones automatically); every transition is switched off under reduced motion. */
+
+/* 11a. Light form fields: recessed well at rest, firmer edge on hover, token glow on focus.
+   The bundle's --focus-shadow is a hard-coded sky rgba, so it stayed blue on the teal Commercial theme. */
+.adj-field:not(.adj-field--inverse) .adj-field__control {
+  background-color: var(--surface-card);
+  border-color: color-mix(in srgb, var(--ud-shadow-tint) 20%, var(--slate-300));
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ud-shadow-tint) 9%, transparent), 0 1px 0 rgba(255, 255, 255, .9);
+  transition: border-color 160ms ease, box-shadow 200ms var(--ud-ease), background-color 160ms ease;
+}
+.adj-field:not(.adj-field--inverse) .adj-field__control:hover {
+  border-color: color-mix(in srgb, var(--blue-500) 45%, var(--slate-300));
+}
+.adj-field:not(.adj-field--inverse):not(.adj-field--error) .adj-field__control:focus {
+  border-color: var(--blue-500);
+  box-shadow:
+    inset 0 1px 2px color-mix(in srgb, var(--ud-shadow-tint) 6%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--ud-glow) 26%, transparent),
+    0 8px 18px -10px color-mix(in srgb, var(--blue-500) 45%, transparent);
+}
+/* Required asterisk one step darker (Commercial teal blue-500 was 4.73:1; blue-600 = 7.2 / 6.37:1) */
+.adj-field:not(.adj-field--inverse) .adj-field__req { color: var(--blue-600); }
+
+/* 11b. Dark glass form fields (hero forms on contact, landing, audit, risk) */
+.adj-field--inverse .adj-field__control {
+  background-color: color-mix(in srgb, var(--navy-900) 45%, transparent);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .28), 0 1px 0 rgba(255, 255, 255, .05);
+  transition: border-color 160ms ease, box-shadow 200ms var(--ud-ease), background-color 160ms ease;
+}
+.adj-field--inverse .adj-field__control:hover { border-color: color-mix(in srgb, var(--sky-300) 45%, transparent); }
+.adj-field--inverse:not(.adj-field--error) .adj-field__control:focus {
+  border-color: var(--sky-300);
+  background-color: color-mix(in srgb, var(--navy-900) 60%, transparent);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .3), 0 0 0 4px color-mix(in srgb, var(--sky-300) 28%, transparent);
+}
+/* Required asterisk on navy was blue-500: 2.74:1 (Res) / 3.42:1 (Com). sky-300 = 8.74 / 9.59:1 */
+.adj-leadform--inverse .adj-field__req, .adj-field--inverse .adj-field__req { color: var(--sky-300); }
+
+/* 11c. Upload boxes and checkboxes: hint text on the ice tint was slate-500 = 4.24:1; slate-600 = 6.75:1 */
+.adj-upload:not(.adj-upload--inverse) .adj-upload__hint,
+.adj-upload:not(.adj-upload--inverse) .adj-upload__opt { color: var(--slate-600); }
+.adj-upload { transition: border-color 160ms ease, background-color 160ms ease; }
+.adj-upload:not(.adj-upload--inverse):hover,
+.adj-upload:not(.adj-upload--inverse):focus-within { border-color: var(--blue-500); background-color: color-mix(in srgb, var(--ud-glow) 8%, var(--ice-100)); }
+.adj-upload input[type=file]::file-selector-button {
+  box-shadow: var(--ud-hi), 0 1px 2px color-mix(in srgb, var(--ud-shadow-tint) 12%, transparent);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.adj-upload input[type=file]:hover::file-selector-button { border-color: var(--blue-500); box-shadow: var(--ud-hi), var(--ud-elev-1); }
+.adj-check input { accent-color: var(--blue-500); }
+
+/* 11d. Quiz card: brand rail on top, raised option tiles, inset progress track with a lit fill */
+.quizcard { position: relative; overflow: hidden; }
+.quizcard::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, var(--blue-500), var(--ud-glow) 60%, color-mix(in srgb, var(--ud-glow) 0%, transparent));
+}
+.quiz__bar {
+  height: 8px; background: color-mix(in srgb, var(--ud-shadow-tint) 7%, var(--ice-100));
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ud-shadow-tint) 14%, transparent);
+}
+.quiz__bar > span {
+  min-width: 8px; /* question 1 shows a starting dot instead of an empty track */
+  background: linear-gradient(90deg, var(--blue-500), var(--ud-glow));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 0 10px color-mix(in srgb, var(--ud-glow) 45%, transparent);
+}
+.quiz__opt {
+  background-color: var(--surface-card);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, color-mix(in srgb, var(--ud-shadow-tint) 3%, transparent));
+  border: 1px solid color-mix(in srgb, var(--ud-shadow-tint) 13%, transparent);
+  box-shadow: var(--ud-hi), var(--ud-elev-1);
+  transition: transform 200ms var(--ud-ease), box-shadow 200ms var(--ud-ease), border-color 160ms ease, background-color 160ms ease;
+}
+.quiz__opt svg { transition: transform 200ms var(--ud-ease); }
+.quiz__opt:hover {
+  background-color: color-mix(in srgb, var(--ud-glow) 6%, var(--surface-card));
+  border-color: color-mix(in srgb, var(--blue-500) 60%, transparent);
+  box-shadow: var(--ud-hi), var(--ud-elev-2); transform: translateY(-2px);
+}
+.quiz__opt:hover svg { transform: scale(1.12); }
+.quiz__opt:focus-visible {
+  outline: none; border-color: var(--blue-500);
+  box-shadow: var(--ud-hi), var(--ud-elev-2), 0 0 0 4px color-mix(in srgb, var(--ud-glow) 32%, transparent);
+}
+.quiz__opt:active { transform: translateY(1px); box-shadow: inset 0 1px 3px color-mix(in srgb, var(--ud-shadow-tint) 16%, transparent); }
+.quiz__back:focus-visible { outline: 2px solid var(--focus-ring, var(--blue-600)); outline-offset: 3px; border-radius: var(--radius-xs, 3px); }
+.quiz__result-ico {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent), 0 10px 22px -10px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+/* The disclaimers under the quiz were left on the grid edge (x=88) while the 720px card is centred (x=360).
+   The existing ".quiz ~ .discstack" rule never matched (there is no .quiz element); this centres them under the card. */
+.quizcard ~ .discstack { margin-inline: auto; }
+
+/* 11e. Calculator: rail on the input panel, glow inside the result panel, lit total rows */
+.calc__panel { position: relative; overflow: hidden; }
+.calc__panel::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, var(--blue-500), var(--ud-glow) 60%, color-mix(in srgb, var(--ud-glow) 0%, transparent));
+}
+.calc__result-panel {
+  background-image:
+    radial-gradient(70% 50% at 100% 0%, color-mix(in srgb, var(--ud-glow) 22%, transparent), transparent 70%),
+    linear-gradient(170deg, var(--navy-600) 0%, var(--navy-700) 45%, var(--navy-900) 100%);
+}
+.calc__rows { box-shadow: 0 0 0 1px color-mix(in srgb, var(--sky-300) 14%, transparent), 0 16px 30px -18px rgba(0, 0, 0, .6); }
+.calc__row { background: color-mix(in srgb, var(--navy-900) 70%, var(--navy-800)); }
+.calc__row--head { background: color-mix(in srgb, var(--ud-glow) 20%, var(--navy-800)); }
+.calc__row--total {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, var(--navy-800)), color-mix(in srgb, var(--accent) 12%, var(--navy-800)));
+  box-shadow: inset 3px 0 0 var(--accent), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.calc__illusflag { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 14px -8px rgba(0, 0, 0, .55); }
+
+/* Commercial regression from block 10: the teal eyebrow override also hit eyebrows inside DARK panels that sit in
+   light sections ("Illustration" on the calculator result panel measured ~2:1). Put those back on sky-300 (brass). */
+html[data-audience="commercial"] .section:not(.section--navy) :is(.calc__result-panel, .adj-leadform--inverse) .u-eyebrow { color: var(--sky-300); }
+
+/* 11f. Coverage map tiles: keyboard focus to match hover; the founding-state tile gets a soft accent halo */
+.statetile:focus-visible { outline: 2px solid var(--focus-ring, var(--blue-600)); outline-offset: 2px; }
+.statetile--home {
+  background-image: linear-gradient(160deg, var(--navy-600), var(--navy-800));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), var(--ud-elev-2);
+}
+.maplegend__swatch--home { background: linear-gradient(160deg, var(--navy-600), var(--navy-800)); }
+.maplegend__swatch--network { box-shadow: var(--ud-hi), var(--ud-elev-1); }
+
+/* 11g. Advocate type toggle (radio cards): selected tile is lifted instead of a hard-coded navy ring */
+.adj-toggle__opt { box-shadow: var(--ud-hi), var(--ud-elev-1); transition: border-color 160ms ease, box-shadow 200ms var(--ud-ease), transform 200ms var(--ud-ease); }
+.adj-toggle__opt:hover { border-color: color-mix(in srgb, var(--blue-500) 55%, transparent); transform: translateY(-2px); box-shadow: var(--ud-hi), var(--ud-elev-2); }
+.adj-toggle__opt[aria-pressed="true"] {
+  border-color: var(--blue-500);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ud-glow) 10%, var(--surface-card)), var(--surface-card));
+  box-shadow: var(--ud-hi), var(--ud-elev-2), 0 0 0 3px color-mix(in srgb, var(--ud-glow) 24%, transparent);
+}
+.adj-toggle__opt:focus-visible { outline: 2px solid var(--focus-ring, var(--blue-600)); outline-offset: 2px; }
+
+/* 11h. Internal lead-intake: the reference strip matches the card language */
+.li-ref { background: var(--surface-card); border-color: color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent); box-shadow: var(--ud-hi), var(--ud-elev-1); }
+
+/* 11h2. --blue-700 is not defined in any token file, so site.css's form-section labels ("Submitted by") and the
+   light-form status line fell back to plain ink. Point them at the nearest real token (blue-600: 7.2 / 6.37:1 on white). */
+.adj-leadform:not(.adj-leadform--inverse) .adj-formsec,
+.li-wrap .adj-formsec,
+.adj-leadform:not(.adj-leadform--inverse) .adj-lead-status { color: var(--blue-600); }
+
+/* 11i. Reduced motion and print */
+@media (prefers-reduced-motion: reduce) {
+  .adj-field__control, .adj-upload, .adj-upload input[type=file]::file-selector-button,
+  .quiz__opt, .quiz__opt svg, .quiz__bar > span, .adj-toggle__opt { transition: none !important; transform: none !important; }
+}
+@media print {
+  .quizcard::before, .calc__panel::before { display: none; }
+  .quiz__opt, .adj-toggle__opt, .adj-field__control { box-shadow: none !important; }
+}
+
+/* ---------- 12. Long-read pages: editorial reading experience (round 3, gap #4) ----------
+   Pages: article.html, resource-*.html (article.prose.wrap--narrow), education.html / services pages (.prose),
+   disclosures.html (.disc-toc + .disc-anchor), faq.html (.adj-faq__panel-inner).
+   The reading column keeps its left edge on the shared grid: the paper sheet starts exactly on the header's
+   container edge (like every card), and the text sits inside it. Nothing is re-centred. Tokens only. */
+
+/* 12a. Shared prose rhythm (every .prose block): a slightly larger, airier body, brand links, refined lists */
+.prose p, .prose li { font-size: 1.0625rem; line-height: 1.75; }
+.prose strong { color: var(--ink-900); font-weight: 600; }
+.prose a:not([class]) {
+  color: var(--blue-600); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
+  text-decoration-color: color-mix(in srgb, var(--blue-500) 45%, transparent);
+}
+.prose a:not([class]):hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+/* bullets: a small brand diamond instead of the default disc (checklists keep their icons) */
+.prose ul:not(.checklist) { list-style: none; padding-left: 0; }
+.prose ul:not(.checklist) > li { position: relative; padding-left: 1.55em; }
+.prose ul:not(.checklist) > li::before {
+  content: ""; position: absolute; left: .3em; top: .72em; width: .42em; height: .42em; border-radius: 2px;
+  transform: rotate(45deg); background: var(--blue-500);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-500) 12%, transparent);
+}
+.prose ol > li::marker { color: var(--blue-600); font-family: var(--font-mono); font-weight: 600; font-size: .9em; }
+/* pull-quote: a lifted, tinted panel with a gradient rail and a soft quote mark (decorative, not announced) */
+.prose blockquote {
+  position: relative; isolation: isolate; margin: 2.1em 0; padding: 1.35em 1.6em 1.35em 1.75em;
+  font-family: var(--font-display); font-style: normal; font-size: clamp(1.2rem, 1.06rem + .5vw, 1.45rem); line-height: 1.45;
+  color: var(--ink-900);
+  background: linear-gradient(135deg, var(--ice-100) 0%, color-mix(in srgb, var(--ice-200) 35%, var(--surface-card)) 100%);
+  border: 1px solid var(--ud-edge); border-left: 0; border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  box-shadow: var(--ud-hi), var(--ud-elev-1);
+}
+.prose blockquote::before {
+  content: "\201C" / ""; position: absolute; right: .2em; top: .02em; z-index: -1; pointer-events: none;
+  font-family: var(--font-display); font-size: 5em; line-height: .9; color: color-mix(in srgb, var(--blue-500) 16%, transparent);
+}
+.prose blockquote::after {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px;
+  background: linear-gradient(180deg, var(--blue-500), var(--sky-500));
+}
+
+/* 12b. Article + resource columns: one reading measure (~66-72 characters per line at 17px) */
+article.prose.wrap--narrow { --ud-measure: 49rem; }
+/* (beats the 70ch rule in section 2, which is (0,4,0) and was sized in each element's own ch) */
+article.prose.wrap--narrow > :not(.discstack):not(.shead):not(.adj-faq) { max-width: min(var(--ud-measure), 100%); }
+/* the disclaimer stack ends with the text column instead of running to the far edge */
+article.prose.wrap--narrow > .discstack { max-width: min(var(--ud-measure), 100%); }
+article.prose > h2 { font-size: clamp(1.625rem, 1.18rem + 1.35vw, 2.25rem); line-height: 1.15; letter-spacing: -.012em; margin: 2.3em 0 .6em; }
+article.prose > h3 { font-size: clamp(1.2rem, 1.08rem + .45vw, 1.45rem); line-height: 1.25; margin: 1.9em 0 .45em; }
+/* small gradient rule above each article section heading (same mark as the plain section eyebrows) */
+article.prose:not(:has(.res__head)) > h2::before {
+  content: ""; display: block; width: 32px; height: 2px; margin-bottom: .75em; border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue-500), var(--sky-500));
+}
+article.prose .artmeta { margin-bottom: 1.4em; color: var(--slate-600); }
+/* (no text-transform here: it would change the rendered wording) */
+/* lede: editorial drop cap and a hairline that separates it from the body */
+article.prose:not(:has(.res__head)) > .lede {
+  color: var(--slate-600); padding-bottom: 1.15em; margin-bottom: .2em; border-bottom: 1px solid var(--ud-edge);
+}
+article.prose:not(:has(.res__head)) > .lede::first-letter {
+  float: left; font-family: var(--font-display); font-size: 3.15em; line-height: .82; margin: .07em .1em 0 0; color: var(--blue-600);
+}
+
+/* 12c. The paper sheet (article.html only; resource pages already card each block).
+   Desktop/tablet: an elevated sheet whose left edge sits on the grid edge. Phone: a full-bleed sheet, text on the gutter. */
+@media screen {
+  article.prose.wrap--narrow:not(:has(.res__block, .res__step)) {
+    --ud-pad: clamp(28px, 4.4vw, 72px);
+    position: relative; isolation: isolate;
+    padding: clamp(36px, 4.6vw, 76px) calc(var(--gutter) + var(--ud-pad));
+  }
+  article.prose.wrap--narrow:not(:has(.res__block, .res__step))::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none; top: 0; bottom: 0; left: var(--gutter);
+    width: min(calc(100% - 2 * var(--gutter)), calc(var(--ud-measure) + 2 * var(--ud-pad)));
+    border: 1px solid var(--ud-edge); border-radius: calc(var(--radius-lg) * 1.5);
+    background:
+      linear-gradient(90deg, var(--blue-500), var(--sky-500) 55%, color-mix(in srgb, var(--sky-500) 0%, transparent)) top / 100% 3px no-repeat,
+      radial-gradient(60% 40% at 100% 0%, color-mix(in srgb, var(--ud-glow) 6%, transparent), transparent 70%),
+      var(--surface-card);
+    box-shadow: var(--ud-hi), var(--ud-elev-2);
+  }
+  article.prose.wrap--narrow:not(:has(.res__block, .res__step)) > :first-child { margin-top: 0; }
+  .section:has(> article.prose.wrap--narrow):not(:has(.res__block, .res__step)) { padding-block: var(--section-y-sm, clamp(3rem, 2rem + 4vw, 5.5rem)); }
+}
+@media screen and (max-width: 759px) {
+  article.prose.wrap--narrow:not(:has(.res__block, .res__step)) { --ud-pad: 0px; }
+  article.prose.wrap--narrow:not(:has(.res__block, .res__step))::before {
+    left: 0; width: 100%; border-radius: 0; border-inline: 0;
+  }
+}
+
+/* 12d. Resource checklists: cards get the accent rail, calmer heading scale, tinted check marks */
+@media screen {
+  .res__block, .res__step { position: relative; overflow: hidden; padding: clamp(20px, 2.4vw, 36px); }
+  .res__block::before, .res__step::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; pointer-events: none;
+    background: linear-gradient(90deg, var(--blue-500), var(--sky-500) 60%, color-mix(in srgb, var(--sky-500) 0%, transparent));
+  }
+  .res__block h2 { font-size: clamp(1.375rem, 1.1rem + .9vw, 1.875rem); line-height: 1.2; max-width: 32ch; }
+  .res__step h3 { font-size: clamp(1.2rem, 1.08rem + .45vw, 1.45rem); line-height: 1.25; }
+  .res__block .checklist li svg {
+    width: 22px; height: 22px; padding: 4px; box-sizing: border-box; margin-top: 2px; border-radius: 50%;
+    background: var(--ice-100); color: var(--blue-600); box-shadow: inset 0 0 0 1px var(--ud-edge);
+  }
+  .res__ico { background: linear-gradient(180deg, var(--surface-card), var(--ice-100)); box-shadow: var(--ud-hi), var(--ud-elev-1), inset 0 0 0 1px var(--ud-edge); }
+}
+
+/* 12e. Disclosures: sticky table of contents on the left rail (same 5/8 split as the sticky section heads),
+   each disclosure an elevated sheet; below 1100px the contents become lifted chips above the sheets */
+.disc-toc a {
+  border-color: var(--ud-edge); box-shadow: var(--ud-hi), var(--ud-elev-1); color: var(--blue-600);
+  transition: transform 200ms var(--ud-ease), box-shadow 200ms var(--ud-ease), border-color 200ms ease;
+}
+.disc-toc a:hover, .disc-toc a:focus-visible { transform: translateY(-1px); border-color: color-mix(in srgb, var(--blue-500) 55%, transparent); box-shadow: var(--ud-hi), var(--ud-elev-2); }
+.disc-anchor { scroll-margin-top: calc(var(--ud-stick) + 24px); }
+@media screen {
+  .wrap--narrow > .disc-anchor {
+    padding-inline: clamp(20px, 3vw, 44px); padding-bottom: var(--space-7, 40px);
+    background: var(--surface-card); border: 1px solid var(--ud-edge); border-radius: calc(var(--radius-lg) * 1.5);
+    box-shadow: var(--ud-hi), var(--ud-elev-1);
+  }
+  .disc-anchor .shead h2 { font-size: clamp(1.625rem, 1.18rem + 1.35vw, 2.375rem); }
+  .disc-anchor .shead { margin-bottom: clamp(16px, 1.6vw, 24px); }
+}
+.verify-steps li::marker { color: var(--blue-600); font-family: var(--font-mono); font-weight: 600; }
+@media (min-width: 1100px) {
+  .wrap--narrow:has(> nav > .disc-toc) {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: clamp(48px, 5.5vw, 104px); align-items: start;
+  }
+  .wrap--narrow:has(> nav > .disc-toc) > nav {
+    grid-column: 1; grid-row: 1 / span 20; position: sticky; top: calc(var(--ud-stick) + 28px); max-width: 100%;
+    margin-top: var(--space-8, 48px); /* lines up with the first sheet, which carries an inline top margin */
+  }
+  .wrap--narrow:has(> nav > .disc-toc) > :not(nav) { grid-column: 2; max-width: 100%; }
+  .wrap--narrow:has(> nav > .disc-toc) .disc-toc {
+    flex-direction: column; flex-wrap: nowrap; gap: 8px; max-width: 320px; padding: 10px; border-radius: calc(var(--radius-lg) * 1.5);
+    background: color-mix(in srgb, var(--surface-card) 70%, transparent); border: 1px solid var(--ud-edge); box-shadow: var(--ud-hi), var(--ud-elev-1);
+  }
+  .wrap--narrow:has(> nav > .disc-toc) .disc-toc a { display: flex; padding: 10px 14px; }
+}
+
+/* 12f. FAQ answers: same reading measure and leading as the articles */
+.adj-faq__panel-inner p { max-width: 68ch; line-height: 1.7; }
+
+/* 12g. Reduced motion and print */
+@media (prefers-reduced-motion: reduce) {
+  .disc-toc a { transition: none !important; transform: none !important; }
+}
+@media print {
+  .prose blockquote { box-shadow: none; background: none; }
+  .prose blockquote::before { display: none; }
+}
+
+/* ---------- 13. One section-head rule, site-wide (round 3) ----------
+   RULE: at >=1100px a section head sits BESIDE its content (sticky left column) whenever the content is a
+   single reading column: prose, FAQ list, checklist, pill cloud, table, plus a plain CTA/callout row.
+   It sits ABOVE its content whenever the content is a multi-column layout (card grid, steps, split, map),
+   which needs the full grid width. Section 2 already did this for .wrap--text / .wrap--narrow; these blocks
+   apply the same rule to plain .wrap sections and to the disclosure blocks, chosen by CONTENT, not wrapper.
+   Layout only: no wording, no colour, no motion. */
+
+/* Landing FAQ: the inline 820px cap centred it off the grid (left edge 358px vs 88px at 1440).
+   Only the one wrapper that has both an inline max-width and a section head followed by an FAQ is touched. */
+.section > .wrap[style*="max-width"]:has(> .shead + .adj-faq) { max-width: var(--container-wide) !important; }
+
+@media (min-width: 1100px) {
+  /* (a) plain .wrap whose children are ONLY reading-column pieces (whitelist, so any card grid keeps it stacked) */
+  .section > .wrap:not(.wrap--text):has(> .shead):not(:has(> :not(.shead, .prose, .adj-faq, .pills, .checklist, .u-eyebrow, .revtable, div:not([class])))) {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    column-gap: clamp(48px, 5.5vw, 104px); align-items: start;
+  }
+  :is(
+    .section > .wrap:not(.wrap--text):has(> .shead):not(:has(> :not(.shead, .prose, .adj-faq, .pills, .checklist, .u-eyebrow, .revtable, div:not([class]))))
+  ) > .shead {
+    grid-column: 1; grid-row: 1 / span 40; position: sticky; top: calc(var(--ud-stick) + 28px); margin-bottom: 0;
+  }
+  :is(
+    .section > .wrap:not(.wrap--text):has(> .shead):not(:has(> :not(.shead, .prose, .adj-faq, .pills, .checklist, .u-eyebrow, .revtable, div:not([class]))))
+  ) > :not(.shead) { grid-column: 2; max-width: 100%; }
+
+  /* Every beside layout (old and new): the content column starts level with the heading's first line.
+     Plain heads have no top padding, so their content starts at 0 (inline 8-16px top margins removed).
+     Numbered heads carry the numeral's top padding, so the content column gets the same offset instead
+     of floating up beside the numeral. Scoped to beside layouts only, so stacked sections keep their spacing. */
+  :is(
+    :is(.wrap--text, .wrap--narrow):has(> .shead),
+    .section > .wrap:not(.wrap--text):has(> .shead):not(:has(> :not(.shead, .prose, .adj-faq, .pills, .checklist, .u-eyebrow, .revtable, div:not([class]))))
+  ) > .shead--plain + * { margin-top: 0 !important; }
+  :is(
+    :is(.wrap--text, .wrap--narrow):has(> .shead),
+    .section > .wrap:not(.wrap--text):has(> .shead):not(:has(> :not(.shead, .prose, .adj-faq, .pills, .checklist, .u-eyebrow, .revtable, div:not([class]))))
+  ) > .shead:not(.shead--plain) + * { margin-top: clamp(52px, 5.6vw, 92px) !important; }
+}
+
+/* ---------- 14. Plain light sections: a lit "paper" plane (round 3, gap #1) ----------
+   Targets only the default light band: .section that is not tint, navy or a disclaimer band.
+   Layers (back to front): the living page ground (body::before) -> a lit top lip, a cool counter-light and a faint
+   floor tone (this background) -> a slow-drifting light wash (::before) -> a faint drafting grid in the lit corner (::after).
+   Consecutive light bands alternate the lit corner (left / right) so no two read identically.
+   Text never sits on anything darker than the tint band: see contrast notes in the round-3 report. */
+.section:not(.section--tint, .section--navy, .section--disc) {
+  --ud-lx: 0%;     /* lit corner: left by default */
+  --ud-lx2: 100%;  /* the opposite side, for the cool counter-light */
+  background:
+    /* lit top lip: the band catches light where it meets the plane above */
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-card) 75%, transparent) 0, color-mix(in srgb, var(--surface-card) 0%, transparent) 160px),
+    /* cool counter-light low on the opposite side */
+    radial-gradient(55% 60% at var(--ud-lx2) 100%, color-mix(in srgb, var(--blue-500) 6%, transparent), transparent 70%),
+    /* a faint floor tone, so white cards near the bottom still sit on something */
+    linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--ice-100) 45%, transparent) 100%);
+  /* a lit top lip, like a sheet of paper laid over the page */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+/* every second light band is lit from the right (Chrome 111+, Safari 9+, Firefox 113+; older browsers keep one side) */
+.section:nth-child(even of .section:not(.section--tint, .section--navy, .section--disc)) { --ud-lx: 100%; --ud-lx2: 0%; }
+
+/* Drifting corner light: a soft wash in the lit corner whose position breathes over ~50s
+   (background-position only; the oversized layer slides about 20% of the band width) */
+.section:not(.section--tint, .section--navy, .section--disc)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(46% 62% at var(--ud-cx, 18%) 0%, color-mix(in srgb, var(--ud-glow) 11%, transparent), color-mix(in srgb, var(--ud-glow) 4%, transparent) 50%, transparent 100%);
+  background-repeat: no-repeat;
+  opacity: .5; will-change: opacity;
+  animation: ud-wash 26s ease-in-out infinite alternate; /* opacity only: composited, no repaint */
+}
+.section:nth-child(even of .section:not(.section--tint, .section--navy, .section--disc))::before { --ud-cx: 82%; animation-direction: alternate-reverse; }
+@keyframes ud-wash { to { opacity: 1; } }
+/* Faint drafting grid in the lit corner: echoes the one grid the content sits on (lines, unlike the tint's dots) */
+.section:not(.section--tint, .section--navy, .section--disc)::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--navy-700) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--navy-700) 5%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(42% 60% at var(--ud-lx) 0%, #000 0%, transparent 75%);
+          mask-image: radial-gradient(42% 60% at var(--ud-lx) 0%, #000 0%, transparent 75%);
+}
+/* Two light bands in a row: a hairline seam so they still read as two planes */
+.section:not(.section--tint, .section--navy, .section--disc) + .section:not(.section--tint, .section--navy) {
+  box-shadow: inset 0 1px 0 var(--ud-edge), inset 0 2px 0 rgba(255, 255, 255, .9);
+}
+/* The paper plane lies ABOVE the tinted plane: where they meet, the tint gets a soft contact shadow
+   tucked under the paper edge (inside the tint's top/bottom padding, never behind text). Keeps the tint's hairlines. */
+.section:not(.section--tint, .section--navy, .section--disc) + .section--tint:not(.section--disc) {
+  box-shadow: inset 0 16px 20px -16px color-mix(in srgb, var(--ud-shadow-tint) 13%, transparent),
+              inset 0 1px 0 var(--ud-edge), inset 0 -1px 0 var(--ud-edge);
+}
+.section--tint:not(.section--disc):has(+ .section:not(.section--tint, .section--navy, .section--disc)) {
+  box-shadow: inset 0 -16px 20px -16px color-mix(in srgb, var(--ud-shadow-tint) 13%, transparent),
+              inset 0 1px 0 var(--ud-edge), inset 0 2px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 var(--ud-edge);
+}
+.section:not(.section--tint, .section--navy, .section--disc) + .section--tint:not(.section--disc):has(+ .section:not(.section--tint, .section--navy, .section--disc)) {
+  box-shadow: inset 0 16px 20px -16px color-mix(in srgb, var(--ud-shadow-tint) 13%, transparent),
+              inset 0 -16px 20px -16px color-mix(in srgb, var(--ud-shadow-tint) 13%, transparent),
+              inset 0 1px 0 var(--ud-edge), inset 0 -1px 0 var(--ud-edge);
+}
+/* Contrast guard: Commercial teal inline links (#23807A-ish, 4.2:1 on paper before this patch) go one step darker
+   on the light paper plane. Plain text links only; dark panels inside light bands keep their own link colour. */
+html[data-audience="commercial"] .section:not(.section--tint, .section--navy, .section--disc) :is(p, li, li > span) > a:not([class]):not(:is(.calc__result-panel, .adj-leadform--inverse) a) { color: var(--blue-600); }
+@media (prefers-reduced-motion: reduce) {
+  .section:not(.section--tint, .section--navy, .section--disc)::before { animation: none !important; }
+}
+@media print {
+  .section:not(.section--tint, .section--navy, .section--disc) { background: none; box-shadow: none; }
+  .section:not(.section--tint, .section--navy, .section--disc)::before,
+  .section:not(.section--tint, .section--navy, .section--disc)::after { display: none !important; }
+}
+
+/* ---------- 15. Hero family (round 3): every hero variant gets the .phero depth ----------
+   .phero (interior pages) already has: drifting colour-tone atmosphere (::before), grain (::after), sky seam.
+   Here the home video hero (.hero, index.html only) and the landing hero (.lhero, landing.html only) join it.
+   Oversized pseudo-elements use FIXED px insets (a % inset follows the hero height and caused CLS before).
+   Only transform/opacity animate. Tokens only, so Commercial re-tones it. */
+
+/* 15a. Landing hero: identical ground, drift, grain and seam to .phero */
+.lhero {
+  isolation: isolate;
+  background-color: var(--navy-700);
+  background-image: linear-gradient(160deg, var(--navy-600) 0%, var(--navy-700) 45%, var(--navy-900) 100%);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--sky-500) 30%, transparent);
+}
+.lhero::before {
+  content: ""; position: absolute; inset: -180px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(32% 42% at 78% 18%, color-mix(in srgb, var(--ud-glow) 30%, transparent), transparent 70%),
+    radial-gradient(36% 46% at 18% 86%, color-mix(in srgb, var(--blue-500) 42%, transparent), transparent 70%),
+    radial-gradient(22% 30% at 46% 40%, color-mix(in srgb, var(--blue-400) 16%, transparent), transparent 70%);
+  animation: ud-drift 34s ease-in-out infinite alternate;
+}
+.lhero::after,
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.lhero::after { z-index: -1; }
+/* Same badge fix .phero got in section 5: the accent badge ("free, no obligation") read as disabled on the dark hero */
+.lhero .adj-badge--accent, .lhero .adj-badge--outline { background: color-mix(in srgb, var(--sky-300) 14%, transparent); color: var(--sky-300); border-color: color-mix(in srgb, var(--sky-300) 45%, transparent); }
+
+/* 15b. Home video hero. Stacking inside .hero (already isolation: isolate):
+   .hero__media (z 0: stills/videos, navy scrim ::after z 2, new vignette ::before z 3)
+   -> .hero::before tone drift (z 1) -> .hero::after grain (z 1) -> .hero__grid (z 1, later in DOM, so on top).
+   The tone sits over the video's right half and the lower edge only; the copy column stays under the
+   existing dark scrim, so headline contrast is unchanged or better (measured). */
+.hero::before {
+  content: ""; position: absolute; inset: -180px; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(30% 40% at 80% 22%, color-mix(in srgb, var(--ud-glow) 22%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 76% 96%, color-mix(in srgb, var(--blue-500) 26%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 14% 40%, color-mix(in srgb, var(--navy-900) 36%, transparent), transparent 70%);
+  animation: ud-drift 38s ease-in-out infinite alternate;
+}
+.hero::after { z-index: 1; }
+/* Soft vignette + bottom seam: the clip melts into the navy trust band below instead of stopping on a hard edge.
+   The first layer is a STATIC deepening under the copy column (no drift), so the moving tone and grain can never
+   push the small hero text under AA; it also lifts the pre-existing 1024px lead-text dip (4.42:1) back over 4.5. */
+.hero__media::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    linear-gradient(96deg, color-mix(in srgb, var(--navy-900) 40%, transparent) 0%, color-mix(in srgb, var(--navy-900) 34%, transparent) 36%, color-mix(in srgb, var(--navy-900) 0%, transparent) 62%),
+    radial-gradient(130% 100% at 42% 42%, transparent 58%, color-mix(in srgb, var(--navy-900) 46%, transparent) 100%),
+    linear-gradient(0deg, var(--navy-900) 0px, color-mix(in srgb, var(--navy-900) 0%, transparent) 120px);
+}
+.hero { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--sky-500) 30%, transparent); }
+/* The page's own scrim was hard-coded rgba(11,37,69,..) (= residential --navy-900), so in Commercial the video
+   stayed blue-navy under a slate-teal page. Same stops, token colour: identical in Residential, re-tones (and is
+   slightly darker, so higher contrast) in Commercial. Equal specificity; ui-depth.css loads last, so this wins. */
+.hero__media::after {
+  background:
+    linear-gradient(96deg, color-mix(in srgb, var(--navy-900) 95%, transparent) 0%, color-mix(in srgb, var(--navy-900) 88%, transparent) 22%, color-mix(in srgb, var(--navy-900) 66%, transparent) 44%, color-mix(in srgb, var(--navy-900) 34%, transparent) 64%, color-mix(in srgb, var(--navy-900) 12%, transparent) 82%, color-mix(in srgb, var(--navy-900) 3%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--navy-900) 42%, transparent) 0%, color-mix(in srgb, var(--navy-900) 0%, transparent) 40%);
+}
+@media (max-width: 860px) {
+  .hero__media::after { background: linear-gradient(180deg, color-mix(in srgb, var(--navy-900) 82%, transparent) 0%, color-mix(in srgb, var(--navy-900) 90%, transparent) 100%); }
+}
+
+/* 15c. Off-screen pause hook (the planeIO list in site-common.js observes .hero/.lhero) */
+.hero.ud-paused::before, .lhero.ud-paused::before { animation-play-state: paused; }
+
+/* 15d. Reduced motion and print */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .lhero::before { animation: none !important; }
+}
+@media print {
+  .hero::before, .hero::after, .hero__media::before, .lhero::before, .lhero::after { display: none !important; }
+}
+
+/* ---------- 16. Contrast + focus fixes (round-3 a11y audit; colour/opacity/background only, tokens only) ---------- */
+
+/* 16a. Required asterisks: blue-500 on the dark glass form was 2.4-2.6:1 (Residential) / 3.0-3.3:1 (Commercial) */
+.adj-field--inverse .adj-field__req { color: var(--sky-300); }
+/* light forms in Commercial: teal-500 is only 4.3:1 once the form sits on a tint; one step darker */
+html[data-audience="commercial"] .adj-field:not(.adj-field--inverse) .adj-field__req { color: var(--blue-600); }
+
+/* 16b. Placeholders on the dark glass form were 4.4:1 */
+.adj-field--inverse .adj-field__control::placeholder { color: var(--text-on-inverse-muted); }
+
+/* 16c. Header CTA: white on the light top of its gradient was 4.4:1 (Res) / 3.8:1 (Com). Same look, deeper stops */
+.adj-hcta,
+html[data-audience="commercial"] .adj-hcta { background: linear-gradient(180deg, var(--blue-500) 0%, var(--blue-500) 40%, var(--blue-600) 100%); }
+html[data-audience="commercial"] .adj-hcta:hover { filter: none; } /* brightness(1.06) pushed teal under 4.5:1 */
+
+/* 16d. Commercial links: teal-500 is 4.1-4.3:1 on the ice tint and glow; teal-600 is >= 5.8:1 everywhere light */
+html[data-audience="commercial"] { --text-link: var(--blue-600); --text-link-hover: var(--navy-700); }
+html[data-audience="commercial"] .section--tint .benefit__n { color: var(--blue-600); }
+
+/* 16e. Slate-500 small print over the page glow / tint (4.1-4.5:1) -> slate-600 */
+.artmeta,
+.section:not(.section--navy) .adj-track__eyebrow,
+.adj-upload:not(.adj-upload--inverse) :is(.adj-upload__opt, .adj-upload__hint) { color: var(--slate-600); }
+
+/* 16f. Dark panels inside light sections: the round-2 Commercial eyebrow guard turned these teal-on-navy (2.2:1) */
+html[data-audience="commercial"] .section :is(.calc__result-panel, .crisis, .statetile--home, .adj-leadform--inverse) .u-eyebrow { color: var(--sky-300); }
+
+/* 16g. Accent badge on the landing hero was blue-600 on navy (1.9:1); match the .phero badge treatment */
+.lhero .adj-badge--accent { background: color-mix(in srgb, var(--sky-300) 14%, transparent); color: var(--sky-300); border-color: color-mix(in srgb, var(--sky-300) 45%, transparent); }
+
+/* 16h. Secondary (outline) buttons on navy sections rendered navy-on-navy (1.0:1, invisible) - types-of-losses */
+.section--navy .adj-btn--secondary { --_fg: #fff; --_bd: color-mix(in srgb, #fff 55%, transparent); }
+.section--navy .adj-btn--secondary:hover { --_bg: #fff; --_fg: var(--navy-700); --_bd: #fff; }
+
+/* 16i. Focus ring. sky-500 on white is 2.6:1 and Commercial teal-600 on the dark planes is ~1.6:1 (WCAG 1.4.11 needs 3:1).
+   Light planes: blue-600 (>= 7:1 on white/ice). Dark planes: sky-300 (Res pale blue / Com brass, >= 8:1 on navy).
+   Light surfaces sitting inside a dark plane switch back to the light ring. */
+:root { --focus-ring: var(--blue-600); }
+:is(.phero, .hero, .lhero, .section--navy, .ctaband, .trustband, .crisis, .calc__result-panel, .statetile--home, .adj-footer, .adj-leadform--inverse) { --focus-ring: var(--sky-300); }
+:is(.phero, .hero, .lhero, .section--navy, .ctaband, .trustband, .crisis, .calc__result-panel, .adj-footer)
+  :is(.adj-leadform:not(.adj-leadform--inverse), .quizcard, .calc__panel, .adj-scard, .adj-acard, .way, .pcard, .audcard, .advcard, .freecard, .rescard, .adj-disc:not(.adj-disc--inverse)) { --focus-ring: var(--blue-600); }
+/* Form fields only changed border colour on focus (no 3:1 change on the dark form). Add the same ring as links/buttons. */
+.adj-field__control:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media (forced-colors: active) { .adj-field__control:focus-visible { outline-color: Highlight; } }
+
+/* 16j. Keyboard focus hidden under the sticky header (WCAG 2.4.11): on the home page, tabbing into the lead form
+   scrolled the first two inputs to top:-9px under the 66px header. Reserve the measured header height. */
+html { scroll-padding-top: calc(var(--ud-stick) + 16px); scroll-padding-bottom: 24px; }
+
+/* ---------- 17. Phone and tablet polish (round 3, "mobile" specialist) ---------- */
+/* Every block is media-query scoped; nothing here applies at >= 980px on a mouse/trackpad device. */
+
+/* 17a. Touch screens: no hover lift that sticks after a tap.
+   On touch, tapping a card leaves it in :hover (measured: translateY(-4px) + elev-3 persists after tap).
+   Cards stay at rest; a keyboard user on a tablet still gets the lift through :focus-visible. */
+@media (hover: none) {
+  .adj-scard:hover, .adj-acard:hover, .adj-spec:hover, .way:hover, .pcard:hover, .audcard:hover,
+  .advcard:hover, .freecard:hover, .rescard:hover, .statetile:hover, .five__item:hover,
+  .adj-scard:focus-within, .adj-acard:focus-within, .way:focus-within, .pcard:focus-within, .audcard:focus-within, .rescard:focus-within {
+    transform: none;
+    box-shadow: var(--ud-hi), var(--ud-elev-1);
+    border-top-color: color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+    border-right-color: color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+    border-bottom-color: color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+  }
+  .statetile--home:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), var(--ud-elev-2); }
+  .step:hover { box-shadow: var(--ud-hi), var(--ud-elev-1); }
+  :is(.section--navy, .phero) .step:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 22px 44px -26px rgba(0, 0, 0, .65); }
+  .adj-btn--primary:hover, .adj-btn--inverse:hover, .quiz__opt:hover, .adj-toggle__opt:hover, .disc-toc a:hover { transform: none; }
+  /* keyboard focus on a touch tablet with a keyboard keeps the lift */
+  .adj-scard:has(:focus-visible), .adj-acard:has(:focus-visible), .way:has(:focus-visible), .pcard:has(:focus-visible),
+  .audcard:has(:focus-visible), .rescard:has(:focus-visible) {
+    transform: translateY(-4px); box-shadow: var(--ud-hi), var(--ud-elev-3);
+  }
+}
+
+/* 17b. Phones: CTA-band buttons. The layer left-aligns the band below 900px; the long nowrap button
+   ("Get connected with a licensed firm") is then 14-46px wider than the column and is clipped on the right
+   by the band's overflow:hidden (claim-quiz, state, services-umpire, settlement-calculator, services-claim-review).
+   Full-width stacked buttons, allowed to wrap, match the hero CTA rhythm. */
+@media (max-width: 560px) {
+  .ctaband__cta { flex-direction: column; align-items: stretch; }
+  .ctaband__cta > .adj-btn { width: 100%; max-width: 100%; }
+  .ctaband__cta > .adj-btn,
+  .calc__cta .adj-btn {
+    white-space: normal; line-height: 1.25; text-align: center; min-height: 48px; padding-inline: 1.1em;
+  }
+}
+
+/* 17b2. Phones: hero buttons. On state / claim-quiz / services-umpire / services-claim-review the long nowrap hero
+   button is 14-46px wider than its column (narrower still inside the layer's glass CTA panel) and is clipped by the
+   hero's overflow:hidden. Let it shrink to the column and wrap; buttons that already fit are unchanged. */
+@media (max-width: 560px) {
+  .phero .adj-btn {
+    max-width: 100%; white-space: normal; line-height: 1.25; text-align: center; min-height: 48px;
+  }
+}
+
+/* 17b3. Narrow phones (<= 400px): one step down on large CTA buttons in the hero and CTA band so the common
+   "Get connected with a licensed firm" label fits on one line (at 17px it broke as "...licensed / firm"). */
+@media (max-width: 400px) {
+  :is(.phero, .ctaband) .adj-btn--lg { font-size: 1rem; padding-inline: 1em; }
+}
+
+/* 17c. Phones: the numbered watermark heads. At 375 the numeral fades out by 45% of its height, so only the
+   top sliver of the glyph shows (reads as a clipped character) above a 52px empty band. Smaller numeral,
+   longer fade so the whole figure reads, tighter band. Navy sections keep their own (already readable) fade. */
+@media (max-width: 640px) {
+  .shead:not(.shead--plain) { padding-top: 44px; }
+  .shead__num {
+    font-size: 4.5rem; top: -0.1em;
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--blue-500) 20%, transparent) 0%, color-mix(in srgb, var(--blue-500) 0%, transparent) 72%);
+  }
+  .section--navy .shead__num {
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--sky-300) 22%, transparent) 0%, color-mix(in srgb, var(--sky-300) 0%, transparent) 72%);
+  }
+}
+
+/* 17d. Tablet (641-979px): three process steps share ~220px columns; trim the card padding so the
+   headings stop breaking into 3 lines. */
+@media (min-width: 641px) and (max-width: 979px) {
+  .step { padding: 20px 16px 18px; }
+}
+
+/* 17e. Split hero below 900px: the single column was sized to the form's min-content (341px in a 333px
+   column at 375, settlement-audit), so the form card ran 8px into the right gutter. */
+@media (max-width: 900px) {
+  .phero--split .phero__inner { grid-template-columns: minmax(0, 1fr); }
+  .phero--split .phero__inner > * { min-width: 0; }
+}
+
+/* 17f. Phones and tablets: snappier scroll reveal. 760ms + up to 240ms stagger felt slow on a phone,
+   where stacked items enter one at a time anyway. */
+@media (max-width: 979px) {
+  html.ud-motion .ud-rv.ud-going { transition-duration: 520ms !important; }
+  html.ud-motion .ud-rv:not(.ud-in) { transform: translate3d(0, 14px, 0); }
+}
+@media (max-width: 640px) {
+  html.ud-motion .ud-rv.ud-going { transition-delay: 0ms !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ud-motion .ud-rv:not(.ud-in) { opacity: 1 !important; transform: none !important; }
+}
+
+/* ---------- 18. Round-3 review fixes (independent design, technical and accessibility critics) ---------- */
+
+/* 18a. Off-screen pause must beat section 14's animation shorthand (which resets play-state). Equal specificity, later. */
+.section.ud-paused::before, .phero.ud-paused::before, .ctaband.ud-paused::before { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .section:not(.section--tint, .section--navy, .section--disc)::before { animation: none !important; opacity: .75; }
+}
+
+/* 18b. Disclaimer stacks: cards inside a .wrap--narrow.discstack were capped at 70ch by section 2, so the stack ended
+   36px short of the grid edge and cards in a row had unequal heights. Full track width, equal heights. */
+.wrap--narrow.discstack > :not(.discstack):not(.shead):not(.adj-faq), .wrap--narrow > .discstack > * { max-width: none; } /* (0,5,0) beats section 2's 70ch cap */
+.discstack--2 { align-items: stretch; }
+.wrap--narrow > .discstack:not(.discstack--2), .wrap--narrow.discstack:not(.discstack--2),
+.discrow.discstack:not(.discstack--2) { align-items: stretch; }
+
+/* 18c. One secondary grid line: copy + media splits use the same 5fr/8fr split and gap as the beside-layout heads,
+   so second columns line up with the content column of the sections around them (>= 1100px). */
+@media (min-width: 1100px) {
+  .split:not(.split--even) { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: clamp(48px, 5.5vw, 104px); }
+}
+
+/* 18d. Numerals read as whole figures (the light fade ended at 45%, so they looked clipped); navy numerals were
+   overridden by a hard-coded colour in site.css and never showed the gradient. Light eyebrows move to blue-600 so
+   text over the numeral keeps AA headroom in both themes. */
+.shead__num { background-image: linear-gradient(180deg, color-mix(in srgb, var(--blue-500) 24%, transparent) 0%, color-mix(in srgb, var(--blue-500) 0%, transparent) 70%); }
+.section--navy .shead__num { color: transparent; background-image: linear-gradient(180deg, color-mix(in srgb, var(--sky-300) 26%, transparent) 0%, color-mix(in srgb, var(--sky-300) 0%, transparent) 70%); }
+.shead:not(.shead--plain) { isolation: isolate; } /* keeps the drafting grid of section 14 from painting over the numeral */
+.section:not(.section--navy) .shead .u-eyebrow { color: var(--blue-600); }
+@media (max-width: 640px) {
+  .shead__num { background-image: linear-gradient(180deg, color-mix(in srgb, var(--blue-500) 20%, transparent) 0%, color-mix(in srgb, var(--blue-500) 0%, transparent) 72%); }
+  .section--navy .shead__num { background-image: linear-gradient(180deg, color-mix(in srgb, var(--sky-300) 22%, transparent) 0%, color-mix(in srgb, var(--sky-300) 0%, transparent) 72%); }
+}
+
+/* 18e. Home trust band and the footer were the last flat dark slabs: give them the dark-plane ground (static, so no
+   extra animation), a soft light and the sky seam. */
+.trustband { isolation: isolate; background-image: linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%); }
+.trustband::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 120% at 50% 0%, color-mix(in srgb, var(--ud-glow) 14%, transparent), transparent 70%),
+    radial-gradient(30% 90% at 92% 100%, color-mix(in srgb, var(--blue-500) 18%, transparent), transparent 70%);
+}
+.adj-footer {
+  background-image:
+    radial-gradient(50% 60% at 12% 0%, color-mix(in srgb, var(--ud-glow) 10%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 38%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--sky-500) 26%, transparent);
+}
+
+/* 18f. Home hero: the "Start here" card ends on the grid edge like the header CTA above it (it stopped 243px short). */
+@media (min-width: 901px) { .hero__grid > .crisis { justify-self: end; } }
+
+/* 18g. Closing dark sections: the shield watermark fades out before the section edge instead of being cut off, and a
+   default disclaimer card sitting on a dark plane takes the inverse glass look (was a bright white card on navy). */
+.section--navy > .navy__mark {
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+}
+.section.section--navy .adj-disc.adj-disc:not(.adj-disc--inverse, .adj-disc--warning) {
+  background: color-mix(in srgb, var(--navy-900) 55%, transparent);
+  border-color: color-mix(in srgb, var(--sky-300) 22%, transparent); border-left-color: var(--sky-500);
+  color: var(--text-on-inverse-muted); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 18px 36px -24px rgba(0, 0, 0, .6);
+  --focus-ring: var(--sky-300); /* (0,5,0): must beat section 5's white plain-disclaimer rule (0,4,0) */
+}
+.section.section--navy .adj-disc.adj-disc:not(.adj-disc--inverse, .adj-disc--warning) .adj-disc__title { color: #fff; }
+.section.section--navy .adj-disc.adj-disc:not(.adj-disc--inverse, .adj-disc--warning) .adj-disc__icon { color: var(--sky-300); }
+.section.section--navy .adj-disc.adj-disc:not(.adj-disc--inverse, .adj-disc--warning) a { color: var(--sky-300); }
+
+/* 18h. Phones: stacked hero buttons share one width */
+@media (max-width: 480px) {
+  :is(.phero__cta, .hero__cta) > .adj-btn { width: 100%; justify-content: center; }
+}
+
+/* 18i. Hero lead text stays AA at every phase of the drift (split heroes dipped to 4.0:1 at 768/375) */
+.phero__lead, .lhero__lead, .phero__crumb { color: color-mix(in srgb, #fff 84%, var(--sky-300)); }
+
+/* 18j. Focus: the founding-state tile's ring is drawn on the light page, not on the tile; quiz options keep a real
+   outline so forced-colors mode shows focus. */
+.statetile--home { --focus-ring: var(--blue-600); }
+.quiz__opt:focus-visible { outline: 2px solid transparent; outline-offset: 2px; }
+@media (forced-colors: active) { .quiz__opt:focus-visible { outline-color: Highlight; } }
+
+/* 18k. Small print and reflow */
+.adj-leadform:not(.adj-leadform--inverse) .adj-leadform__note { color: var(--slate-600); }
+.grid > * { min-width: 0; }
