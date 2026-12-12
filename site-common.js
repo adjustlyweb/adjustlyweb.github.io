@@ -282,7 +282,7 @@ window.ADJUSTLY = (function () {
   ];
 
   // Umpire Services is linked from the Damage Appraisal page only: an umpire is neutral, and the
-  // Adjustly does not supply or appoint umpires (compliance rewrite, 2026-12-12).
+  // Adjustly does not supply or appoint umpires.
   var FOOTER = [
     { title: 'Get help', links: [
       ['Free Claim Review', 'contact.html#start'], ['Free Risk Assessment', 'risk-assessment.html'],
@@ -316,13 +316,12 @@ window.ADJUSTLY = (function () {
 
   // ---- License (REAL, verifiable — Don Martin Jr., CLAUDE.md §1.5) ----
   var LICENSE = {
-    // License number removed from the public site (Act 77 of 2026 review, Dan 2026-12-12).
     label: 'Pennsylvania Public Adjuster',
     // PA Insurance Department public license lookup ("Find Insurance Professional").
     verifyUrl: 'https://www.insurance.pa.gov',
   };
 
-  // ---- Compliance text (attorney position, Don Martin email 2026-12-12). ONE source of truth:
+  // ---- Disclosure text. ONE source of truth:
   //      footer, disclosures.html and page callouts all read these. Change wording here only. ----
   var COMPLIANCE = {
     ROLE: 'Adjustly is a lead generation, marketing and advertising company. We connect property owners with independent, licensed public adjusting firms and with vetted, insured contractors. Adjustly does not file, handle, adjust or negotiate insurance claims, and does not perform public adjusting services. Claim representation is provided only by the licensed public adjusting firm you choose; emergency services and repairs are performed directly by the contractor you hire.',

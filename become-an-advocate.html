@@ -64,14 +64,14 @@ const C = A.COMPLIANCE;
 const STATES = ['','Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
 const TRADES = ['Emergency water mitigation','Fire & smoke restoration','Mold remediation','Board-up & tarping','Roofing','Plumbing','Electrical','HVAC','General contracting / rebuild','Tree removal','Other'];
 // NOTE: `label` is submitted as the "Applying as" value (hidden input below) — keep the labels unchanged
-// so the backend sheet stays consistent. Only the `sub` descriptions were updated (compliance rewrite 2026-12-12).
+// so the backend sheet stays consistent.
 const TYPES = [
   { key:'claim', label:'Claim Referral Advocate', sub:'You meet property owners with damage and refer them to Adjustly, so we can connect them with a licensed public adjusting firm.' },
   { key:'contractor', label:'Contractor Advocate', sub:'Emergency service and repair contractors who want to refer owners and receive job opportunities through our network.' },
   { key:'both', label:'Both', sub:'You refer property owners to Adjustly and you are also a contractor.' },
 ];
 
-// "Who pays Adjustly" — from the attorney-reviewed model (Don Martin, 12/12/2026). Wording kept close to the source.
+// "Who pays Adjustly" table.
 const REVENUE = [
   ['briefcase','Public adjusting firms','Business generated through Adjustly’s marketing, networking, lead generation and claim preparation services that do not require licensing'],
   ['siren','Emergency service contractors','Emergency service jobs secured through Adjustly’s marketing, networking and lead generation'],

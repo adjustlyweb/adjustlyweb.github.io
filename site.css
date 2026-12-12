@@ -137,7 +137,7 @@ body { margin: 0; background: var(--surface-page); }
   padding: 20px 24px; border-radius: var(--radius-md); background:#fff; border:1px solid var(--slate-200); }
 .advocate-cta p { margin: 4px 0 0; color: var(--slate-600); max-width: 62ch; }
 
-/* ---- Compliance disclaimers (compliance rewrite 2026-12-12) ---- */
+/* ---- Disclaimers ---- */
 .discstack { display: grid; gap: var(--space-4); }
 .discstack--2 { grid-template-columns: 1fr 1fr; align-items: start; }
 @media (max-width: 760px){ .discstack--2 { grid-template-columns: 1fr; } }
