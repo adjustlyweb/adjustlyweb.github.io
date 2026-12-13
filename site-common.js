@@ -123,9 +123,9 @@ window.ADJUSTLY_REF = (function () {
     if (!d.querySelector('link[data-ud]')) {
       // Parser-inserted while the page is loading, so it blocks first paint (no layout jump) and still lands after
       // the component CSS the bundle injected. Falls back to appending when the document is already parsed.
-      if (d.readyState === 'loading') d.write('<link rel="stylesheet" href="./ui-depth.css?v=6" data-ud>');
+      if (d.readyState === 'loading') d.write('<link rel="stylesheet" href="./ui-depth.css?v=7" data-ud>');
       if (!d.querySelector('link[data-ud]')) {
-        var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = './ui-depth.css?v=6'; l.setAttribute('data-ud', '');
+        var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = './ui-depth.css?v=7'; l.setAttribute('data-ud', '');
         d.head.appendChild(l);
       }
     }
