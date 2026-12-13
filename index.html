@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Find qualified help after property damage. Adjustly connects homeowners and business owners with licensed public adjusting firms for claim representation and with vetted contractors for emergency services and repairs. Getting connected costs you nothing; any firm you hire charges its own fee.">
+<meta name="description" content="Find qualified professionals after property damage. Adjustly connects homeowners and commercial property owners with licensed public adjusting firms for claim representation and with vetted contractors for emergency services and repairs. Getting connected costs you nothing; any firm you hire charges its own fee.">
 <title>Adjustly — Property Damage Advocacy Group</title>
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./site.css">
@@ -81,15 +81,18 @@
   @media (max-width: 900px){ .articles { grid-template-columns: 1fr 1fr; } .articles > *:last-child { display:none; } }
   @media (max-width: 600px){ .articles { grid-template-columns: 1fr; } .articles > *:last-child { display:block; } }
 
-  /* 8-step process grid */
-  .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: clamp(16px,2vw,28px); }
-  @media (max-width: 900px){ .steps { grid-template-columns: 1fr 1fr; } }
+  /* 9-step process grid (3x3 desktop; last card spans both columns on tablet so it isn't orphaned) */
+  .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(16px,2vw,28px); }
+  @media (max-width: 900px){ .steps { grid-template-columns: 1fr 1fr; } .steps > .step:last-child { grid-column: 1 / -1; } }
   @media (max-width: 520px){ .steps { grid-template-columns: 1fr; } }
   .step { position: relative; padding-top: 18px; border-top: 2px solid var(--sky-300); }
   .section--navy .step { border-top-color: rgba(91,164,214,0.45); }
   .step__n { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--blue-500); letter-spacing: 0.08em; }
   .section--navy .step__n { color: var(--sky-300); }
   .step h3 { font-size: var(--fs-h5); margin: 6px 0 0; }
+  .step__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: var(--fs-sm); font-weight: 600; color: var(--sky-300); text-decoration: underline; text-underline-offset: 3px; }
+  .step__link:hover { color: #fff; }
+  .step__link svg { width: 14px; height: 14px; }
 
   .leadcta { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px,4vw,72px); align-items: center; }
   .leadcta__copy .u-eyebrow { color: var(--sky-300); }
@@ -213,8 +216,8 @@ function Hero(){
       <div className="hero__grid">
         <div>
           <span {...r(0,'u-eyebrow hero__eyebrow')}>The homeowner's advocate</span>
-          <h1 {...r(1)}>Find qualified help after property damage.</h1>
-          <p {...r(2,'u-lead hero__lead')}>Adjustly helps homeowners and business owners connect with qualified, licensed public adjusting firms for insurance claim representation and with qualified contractors for emergency services and repairs. Whether you need help finding representation, getting work started on your property, or both, we'll help you find the right professionals.</p>
+          <h1 {...r(1)}>Find qualified professionals after property damage.</h1>
+          <p {...r(2,'u-lead hero__lead')}>Adjustly helps homeowners and commercial property owners connect with qualified, licensed public adjusting firms for insurance claim representation and with qualified contractors for emergency services and repairs. Whether you need help finding representation, getting work started on your property, or both, we'll help you find the right professionals.</p>
           <div {...r(3,'hero__cta')}>
             <Button variant="primary" size="lg" href={A.CTA.href} icon="arrow-right" iconPosition="right">Contact Us First</Button>
             <Button variant="secondary" size="lg" href="home-services-partners.html">Find a Vetted Contractor</Button>
@@ -262,7 +265,7 @@ const CALL_FIRST = [
 ];
 
 const PROCESS = [
-  'Contact us first, before you call your insurer','Get your photos and documents organized','Get matched with a licensed public adjusting firm',
+  'Contact us first, before you call your insurer','Get connected with an emergency services provider from our Advocate network, if needed','Get your photos and documents organized','Get matched with a licensed public adjusting firm',
   'The firm reviews your claim, with no obligation','You decide whether to hire the firm and agree to its fee in writing','The firm represents you with your insurer',
   'Get connected with vetted contractors when it\'s time to repair','We stay available as your guide',
 ];
@@ -295,7 +298,7 @@ function App(){
             <div className="shead__num">01</div>
             <div className="shead__txt"><span className="u-eyebrow">Why call us first</span>
               <h2>Contact us before you call your insurance company.</h2>
-              <p>The first steps after a loss can shape the whole claim. When you contact Adjustly first, we connect you with an independent, licensed public adjusting firm. That firm, not Adjustly, can prepare and present your claim properly and help establish your position from the start.</p>
+              <p>The first steps after a loss can shape the whole claim. A premature or unprepared presentation of your damages can substantially compromise your settlement. When you contact Adjustly first, we connect you with an independent, licensed public adjusting firm. That firm can prepare and present your claim properly and help establish your position from the start.</p>
               <p className="callfirst__urgent"><strong>Don't wait.</strong> Most policies require prompt notice of a loss, so reach out right away. The firm can help you give that notice correctly.</p>
             </div>
           </div>
@@ -421,7 +424,7 @@ function App(){
         </div>
       </section>
 
-      {/* OUR PROCESS — 8 STEPS */}
+      {/* OUR PROCESS — 9 STEPS */}
       <section className="section section--navy">
         <img className="navy__mark" src={A.MARK_WHITE} alt="" />
         <div className="wrap" style={{position:'relative'}}>
@@ -437,6 +440,7 @@ function App(){
               <div className="step" key={i}>
                 <div className="step__n">Step {String(i+1).padStart(2,'0')}</div>
                 <h3>{t}</h3>
+                {i===1 && <a className="step__link" href="home-services-partners.html">Find emergency help <i data-lucide="arrow-right" aria-hidden="true"></i></a>}
               </div>
             ))}
           </div>
