@@ -255,7 +255,7 @@ window.ADJUSTLY = (function () {
       { label: 'Commercial Claims', href: 'services-commercial.html', icon: 'building-2', audience: 'commercial', desc: 'Licensed firms for business property and inventory claims.' },
       { label: 'Business Interruption', href: 'business-interruption.html', icon: 'briefcase', audience: 'commercial', desc: 'Help understanding lost-income claims while your business is closed or slowed.' },
     ],
-      feature: { eyebrow: 'Who we serve', title: 'Homes and businesses', copy: 'We connect property owners with licensed firms and vetted contractors. Never insurers.', cta: 'See who we serve', href: 'who-we-serve.html' },
+      feature: { eyebrow: 'Who we serve', title: 'Homes and businesses', copy: 'We connect property owners with licensed firms and vetted contractors.', cta: 'See who we serve', href: 'who-we-serve.html' },
       featureByAudience: {
         residential: { eyebrow: 'For homeowners', title: 'Help with home damage', copy: 'Fire, water, wind and storm claims on your home.', cta: 'Homeowner help', href: 'residential.html' },
         commercial: { eyebrow: 'For businesses', title: 'Help with business losses', copy: 'Property, inventory and lost-income claims.', cta: 'Business help', href: 'commercial.html' } },
