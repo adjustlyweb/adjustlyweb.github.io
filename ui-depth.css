@@ -1055,3 +1055,160 @@ html { scroll-padding-top: calc(var(--ud-stick) + 16px); scroll-padding-bottom: 
 /* 18k. Small print and reflow */
 .adj-leadform:not(.adj-leadform--inverse) .adj-leadform__note { color: var(--slate-600); }
 .grid > * { min-width: 0; }
+
+/* ======================= ROUND 4 (2026-12-12): the lower half of every page ======================= */
+/* The tops of the pages had depth; the lower halves fell back to plain text on plain bands.
+   These rules give the recurring lower-page patterns the same card, rail and glass language as the top.
+   Wording and markup are untouched: every rule is scoped to an existing pattern. Reviewed by 7 critics;
+   their fixes are folded in (no cards on cards, no stretched empty cards, no fake quote mark, flat tags). */
+
+/* ---------- 19a. Closing CTA band (25 pages): a lit glass slab instead of loose text on navy ---------- */
+.ctaband { padding-block: clamp(44px, 6vw, 96px) clamp(56px, 7.5vw, 120px); }
+.ctaband__inner {
+  width: min(100% - 2 * var(--gutter), var(--container-wide) - 2 * var(--gutter));
+  padding: clamp(28px, 4vw, 60px) clamp(22px, 4.2vw, 64px);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(60% 120% at 100% 0%, color-mix(in srgb, var(--ud-glow) 24%, transparent), transparent 62%),
+    radial-gradient(50% 90% at 0% 100%, color-mix(in srgb, var(--blue-500) 22%, transparent), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, .04) 55%, rgba(255, 255, 255, .025) 100%);
+  border: 1px solid color-mix(in srgb, var(--sky-300) 30%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 1px rgba(0, 0, 0, .14), 0 40px 80px -40px rgba(0, 0, 0, .75);
+  overflow: hidden;
+}
+/* gradient rule above the heading: the same mark the section eyebrows use */
+.ctaband__inner > h2::before {
+  content: ""; display: block; width: 32px; height: 3px; margin-bottom: 18px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--sky-500), color-mix(in srgb, var(--sky-500) 0%, transparent));
+}
+.ctaband__inner > h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.9rem); max-width: 22ch; }
+.ctaband__inner > p { font-size: clamp(1.0625rem, 1rem + .4vw, 1.25rem); line-height: 1.55; }
+.ctaband .adj-btn { justify-content: center; }
+.ctaband .adj-btn--inverse { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ud-shadow-tint) 12%, transparent), 0 14px 32px -12px color-mix(in srgb, var(--sky-500) 60%, transparent), 0 12px 26px -12px rgba(0, 0, 0, .55); }
+/* the shield watermark stays out from under the buttons */
+.ctaband > .navy__mark { opacity: .035; }
+/* when a navy section sits right above, the closing band steps up a tone so the last ask is its own plane */
+.section--navy + .ctaband { background-image: linear-gradient(200deg, var(--navy-500, var(--navy-600)) 0%, var(--navy-600) 45%, var(--navy-700) 100%); }
+@media (min-width: 900px) and (max-width: 1099px) {
+  .ctaband__inner { display: block; }
+  .ctaband__inner > .ctaband__cta { flex-direction: row; flex-wrap: wrap; margin-top: 4px; }
+}
+@media (max-width: 480px) {
+  .ctaband__inner { padding: 24px 18px; }
+}
+@media (forced-colors: active) { .ctaband__inner { border: 1px solid CanvasText; } .ctaband__inner > h2::before { display: none; } }
+
+/* ---------- 19b. Editorial prose sections (heading left, paragraphs right): the text sits on a lit paper card ---------- */
+.section:not(.section--navy) > :is(.wrap--text, .wrap--narrow):has(> .shead--plain) > .prose:not(:has(form)) {
+  position: relative; background: var(--surface-card);
+  border: 1px solid color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent); border-radius: var(--radius-lg);
+  padding: clamp(24px, 3.2vw, 48px) clamp(22px, 3.4vw, 52px);
+  box-shadow: var(--ud-hi), var(--ud-elev-2); overflow: hidden;
+}
+.section:not(.section--navy) > :is(.wrap--text, .wrap--narrow):has(> .shead--plain) > .prose:not(:has(form))::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue-500), var(--sky-500) 55%, color-mix(in srgb, var(--sky-500) 0%, transparent));
+}
+/* first paragraph is a gentle lead: one step up, not a jump, so the second paragraph doesn't read as a footnote */
+.section:not(.section--navy) > :is(.wrap--text, .wrap--narrow):has(> .shead--plain) > .prose:not(:has(form)) > p:first-child {
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); line-height: 1.6; color: var(--navy-700);
+}
+.section:not(.section--navy) > :is(.wrap--text, .wrap--narrow):has(> .shead--plain) > .prose:not(:has(form)) > p:last-child { margin-bottom: 0; }
+.section:not(.section--navy) > :is(.wrap--text, .wrap--narrow):has(> .shead--plain) > .prose:not(:has(form)) strong { color: var(--navy-700); }
+@media (max-width: 480px) {
+  .section:not(.section--navy) > :is(.wrap--text, .wrap--narrow):has(> .shead--plain) > .prose:not(:has(form)) { padding: 22px 18px; }
+}
+
+/* ---------- 19c. Navy statement sections (eyebrow, heading, one paragraph): a lit rail, a bigger heading ---------- */
+.section--navy > .wrap--narrow:not(:has(.shead, .steps, form, .adj-faq, .grid, .split)) > p {
+  position: relative; padding-left: clamp(18px, 2vw, 28px); margin-top: 22px;
+  border-left: 3px solid; border-image: linear-gradient(180deg, var(--sky-500), color-mix(in srgb, var(--sky-500) 10%, transparent)) 1;
+}
+.section--navy > .wrap--narrow:not(:has(.shead, .steps, form, .adj-faq, .grid, .split)) > h2 { font-size: clamp(2rem, 1.3rem + 2.4vw, 3.2rem); max-width: 22ch; }
+
+/* ---------- 19d. Free-standing checklists on light planes: each item is a small lifted tile with its icon on a lit chip ---------- */
+/* (never inside a card, form, split card or hero: no cards on cards) */
+.section:not(.section--navy) .checklist:not(:is([class*="card"], .founderbox, .adj-disc, .res__block, .res__step, form, .phero, .split--even) .checklist) { gap: 10px; }
+.section:not(.section--navy) .checklist:not(:is([class*="card"], .founderbox, .adj-disc, .res__block, .res__step, form, .phero, .split--even) .checklist) > li {
+  align-items: flex-start; padding: 12px 16px 12px 12px; border-radius: var(--radius-lg);
+  background: var(--surface-card); border: 1px solid color-mix(in srgb, var(--ud-shadow-tint) 9%, transparent);
+  box-shadow: var(--ud-hi), var(--ud-elev-1);
+}
+.section:not(.section--navy) .checklist:not(:is([class*="card"], .founderbox, .adj-disc, .res__block, .res__step, form, .phero, .split--even) .checklist) > li > svg {
+  box-sizing: content-box; width: 16px; height: 16px; padding: 6px; margin-top: -2px; border-radius: 50%;
+  color: var(--blue-600, var(--blue-500)); background: color-mix(in srgb, var(--ud-glow) 16%, var(--surface-card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ud-glow) 26%, transparent);
+}
+.section:not(.section--navy) .checklist:not(:is([class*="card"], .founderbox, .adj-disc, .res__block, .res__step, form, .phero, .split--even) .checklist) > li > span { padding-top: 2px; }
+/* inside split cards a checklist keeps the plain icon list but gets the same lit icon chip */
+.section:not(.section--navy) .split--even:not(:has(form)) .checklist > li > svg {
+  box-sizing: content-box; width: 14px; height: 14px; padding: 4px; margin-top: 1px; border-radius: 50%;
+  background: color-mix(in srgb, var(--ud-glow) 14%, var(--surface-card));
+}
+
+/* ---------- 19e. Tag clouds (loss types, industries): a recessed tray, flat tags with a small brand diamond ---------- */
+/* tags are not buttons: no shadow, so they never read as clickable chips */
+.section:not(.section--navy) .pills {
+  padding: clamp(16px, 2.2vw, 28px); border-radius: var(--radius-lg); gap: 10px 10px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ice-200) 55%, transparent), color-mix(in srgb, var(--ice-100) 70%, transparent));
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent), inset 0 0 0 1px var(--ud-edge);
+}
+.section:not(.section--navy) .pills .pill { box-shadow: none; }
+.pill { display: inline-flex; align-items: center; gap: 9px; }
+.pill::before {
+  content: ""; flex: none; width: 6px; height: 6px; transform: rotate(45deg); border-radius: 1px;
+  background: linear-gradient(135deg, var(--blue-500), var(--sky-500));
+}
+.pill:has(svg)::before { display: none; }
+.section--navy .pill::before { background: var(--sky-300); }
+/* a tray inside a split card would be a box in a box: there the tags sit straight on the card */
+.section:not(.section--navy) .split--even > * .pills { padding: 0; background: none; box-shadow: none; }
+@media (forced-colors: active) { .pill::before { display: none; } }
+
+/* ---------- 19f. Even two-column splits (before/after, mission/vision, what's covered): each column is a card ---------- */
+.section:not(.section--navy) .split--even:not(:has(form)) { align-items: start; }
+.section:not(.section--navy) .split--even:not(:has(form)) > * {
+  position: relative; background: var(--surface-card);
+  border: 1px solid color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent); border-radius: var(--radius-lg);
+  padding: clamp(22px, 2.8vw, 40px); box-shadow: var(--ud-hi), var(--ud-elev-1); overflow: hidden;
+}
+.section:not(.section--navy) .split--even:not(:has(form)) > *::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue-500), var(--sky-500) 60%, color-mix(in srgb, var(--sky-500) 0%, transparent));
+}
+.section:not(.section--navy) .split--even:not(:has(form)) > * > :last-child { margin-bottom: 0; }
+.shead + .split--even { margin-top: clamp(8px, 1vw, 16px); }
+@media (max-width: 480px) { .section:not(.section--navy) .split--even:not(:has(form)) > * { padding: 22px 18px; } }
+
+/* ---------- 19g. Uneven splits (heading aside + list): the aside becomes a lit paper panel ---------- */
+.section:not(.section--navy) .split:not(.split--even) > .split__aside {
+  position: relative; background: var(--surface-card); border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--ud-shadow-tint) 10%, transparent);
+  padding: clamp(22px, 2.8vw, 38px); box-shadow: var(--ud-hi), var(--ud-elev-1); overflow: hidden;
+}
+.section:not(.section--navy) .split:not(.split--even) > .split__aside::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(180deg, var(--blue-500), var(--sky-500) 60%, color-mix(in srgb, var(--sky-500) 0%, transparent));
+}
+.section:not(.section--navy) .split:not(.split--even) > .split__aside > :last-child { margin-bottom: 0; }
+
+/* ---------- 19h. Thin disclosure / note bands: one quiet ruled plate instead of a near-empty band ---------- */
+.section--disc > :is(.wrap, .wrap--narrow) > :is(.discstack, .discnote):only-child {
+  border-top: 1px solid color-mix(in srgb, var(--ud-shadow-tint) 12%, transparent); padding-top: var(--space-4);
+}
+
+/* ---------- 19i. Seams: dark planes start with a lit hairline, like the hero's bottom edge ---------- */
+.adj-footer { position: relative; }
+.adj-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sky-500) 55%, transparent) 30%, color-mix(in srgb, var(--sky-500) 55%, transparent) 70%, transparent);
+}
+
+@media print {
+  .ctaband__inner, .section .prose, .split--even > *, .split__aside, .checklist > li { box-shadow: none !important; background: none !important; }
+}
+@media (min-width: 1100px) { .section:not(.section--navy) > .wrap--narrow:has(> .shead--plain) > .prose:not(:has(form)) { max-width: 100%; } }
+/* Coverage map on phones: 1fr tracks could not shrink below a tile's content and pushed the page 4px wide */
+.mapgrid > * { min-width: 0; }
+@media (max-width: 640px) { .mapgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 380px) { .mapgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
