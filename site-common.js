@@ -123,9 +123,9 @@ window.ADJUSTLY_REF = (function () {
     if (!d.querySelector('link[data-ud]')) {
       // Parser-inserted while the page is loading, so it blocks first paint (no layout jump) and still lands after
       // the component CSS the bundle injected. Falls back to appending when the document is already parsed.
-      if (d.readyState === 'loading') d.write('<link rel="stylesheet" href="./ui-depth.css?v=7" data-ud>');
+      if (d.readyState === 'loading') d.write('<link rel="stylesheet" href="./ui-depth.css?v=8" data-ud>');
       if (!d.querySelector('link[data-ud]')) {
-        var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = './ui-depth.css?v=7'; l.setAttribute('data-ud', '');
+        var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = './ui-depth.css?v=8'; l.setAttribute('data-ud', '');
         d.head.appendChild(l);
       }
     }
@@ -137,7 +137,7 @@ window.ADJUSTLY_REF = (function () {
     var REVEAL = ['.section .shead', '.section .grid > *', '.section .steps > *', '.section .split > *', '.section .ways > *', '.section .callfirst > *',
       '.section .services-grid > *', '.section .articles > *', '.section .discstack > *', '.section .checklist', '.section .prose',
       '.section .pills', '.section .adj-faq', '.section .mapgrid', '.section .calc', '.ctaband__inner > *', '.section .leadcta > *'].join(',');
-    var CARDS = '.adj-scard,.adj-acard,.adj-spec,.way,.pcard,.audcard,.advcard,.freecard,.rescard,.statetile,.five__item';
+    var CARDS = '.adj-scard,.adj-acard,.adj-spec,.way,.pcard,.audcard,.advcard,.freecard,.rescard,.statetile,.five__item,.callfirst__item';
     var revealIO = motion ? new IO(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { reveal(e.target); revealIO.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0 }) : null;
